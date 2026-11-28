@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────
+#  MARCAS QUE SIGUE FRAGANZA
+#  Una marca por renglón.
+#  Para sumar una marca: escribila en un renglón nuevo.
+#  Para sacarla: borrá el renglón o poné un # adelante.
+#
+#  Si las tiendas escriben la marca de otra forma, agregá las
+#  variantes después de ":" separadas por coma.
+#  Ejemplo:   YSL: Yves Saint Laurent, Saint Laurent
+# ─────────────────────────────────────────────────────────────
+
+Azzaro
+Chanel
+Dior: Christian Dior, Dior Fragancias
+Dolce & Gabbana: Dolce&Gabbana, Dolce Gabbana, Dolce & Gabanna, D&G, DG
+Armani: Giorgio Armani, Emporio Armani, Armani Exchange
+Givenchy
+Hugo Boss: Boss, Hugo, Hugo Boos
+Jean Paul Gaultier: Gaultier, JPG
+Prada
+Ralph Lauren: Ralph, Polo Ralph Lauren
+Tom Ford
+Valentino
+Versace: Gianni Versace
+Viktor & Rolf: Viktor&Rolf, Viktor and Rolf
+YSL: Yves Saint Laurent, Saint Laurent, Yves Sain Lauren, Yves Saint Lauren
+Parfums de Marly: PDM, Parfum de Marly
+Mancera

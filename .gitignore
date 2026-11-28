@@ -1,0 +1,8 @@
+# Lo que NO se guarda en el historial de versiones:
+# los precios cambian todos los días y se regeneran solos con "Actualizar precios".
+datos/
+pagina/datos.js
+# Archivos que crean la Mac y Python
+.DS_Store
+__pycache__/
+*.pyc

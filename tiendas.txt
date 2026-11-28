@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────
+#  TIENDAS QUE CONSULTA FRAGANZA
+#  Formato:   Nombre | plataforma | dirección web
+#
+#  Una tienda con # adelante está APAGADA (no se consulta).
+#  Para prenderla, borrá el #.
+#
+#  Plataformas que Fraganza sabe leer: vtex, tiendanube, magento (Edition Privée)
+# ─────────────────────────────────────────────────────────────
+
+Juleriaque | vtex | https://www.juleriaque.com.ar
+
+Rouge               | vtex | https://www.perfumeriasrouge.com
+Beauty24            | vtex | https://www.beauty24.com.ar
+Fiorani             | vtex | https://www.fiorani.com
+El Balcón           | vtex | https://www.elbalcon.com
+Farmacia del Pueblo | vtex | https://www.farmaciadelpueblo.com.ar
+La Franco           | vtex | https://www.lafranco.com.ar
+Ruiz y Roca         | tiendanube | https://www.ruizyrocaperfumeria.com
+QPoint              | tiendanube | https://qpoint.com.ar
+
+# Tiendas que suma AlPerfume (no están en Perfumetto)
+Shop Gallery        | vtex | https://www.shopgallery.com
+Farmalife           | vtex | https://www.farmalife.com.ar
+Get The Look        | vtex | https://www.getthelook.com.ar
+Pigmento            | vtex | https://www.perfumeriaspigmento.com.ar
+Farmacity           | vtex | https://www.farmacity.com
+Raffe               | tiendanube | https://raffeperfumerias.com
+Simplicity          | vtex | https://www.simplicity.com.ar
+Edition Privée      | magento | https://www.editionprivee.com
+
+# Bancoperfumes: vende sobre todo decants (frasquitos de 5-10 ml), no frascos enteros. Queda afuera.
+# Bancoperfumes       | tiendanegocio | https://bancoperfumes.tiendanegocio.com
+# Parfumerie: bloquea las consultas automáticas (protección anti-robots), así que queda afuera.
+# Parfumerie          | parfumerie | https://www.parfumerie.com.ar

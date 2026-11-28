@@ -1,0 +1,417 @@
+# ─────────────────────────────────────────────────────────────
+#  NOMBRES DE REFERENCIA
+#  Catálogo de Perfumetto (consultado una vez, el 28/11/2026).
+#  Fraganza lo usa para unir perfumes repetidos y mostrar su nombre correcto.
+#  Podés agregar o corregir renglones a mano.
+#  Formato:   Marca | Nombre | Género
+# ─────────────────────────────────────────────────────────────
+
+Azzaro | Azzaro Sport Eau de Toilette | Masculino
+Azzaro | Azzaro Chrome Parfum | Masculino
+Azzaro | Chrome | Masculino
+Azzaro | Chrome Eau de Parfum | Masculino
+Azzaro | Azzaro Club Women | Femenino
+Azzaro | Azzaro pour Homme | Masculino
+Azzaro | Azzaro Pour Homme Elixir | Masculino
+Azzaro | Azzaro Pour Homme Night Time | Masculino
+Azzaro | Forever Wanted Absolu | Masculino
+Azzaro | Forever Wanted Elixir | Masculino
+Azzaro | The Most Wanted | Masculino
+Azzaro | The Most Wanted Intense | Masculino
+Azzaro | The Most Wanted Parfum | Masculino
+Azzaro | Wanted | Masculino
+Azzaro | Wanted Eau de Parfum | Masculino
+Giorgio Armani | I Will | Masculino
+Giorgio Armani | Acqua di Gio | Masculino
+Giorgio Armani | Acqua di Giò Eau de Parfum | Masculino
+Giorgio Armani | Acqua di Giò Eau de Parfum Intense | Masculino
+Giorgio Armani | Acqua di Giò Parfum | Masculino
+Giorgio Armani | Acqua di Giò Profondo Eau de Parfum (2024) | Masculino
+Giorgio Armani | Acqua di Giò Profondo Parfum | Masculino
+Giorgio Armani | Acqua di Gioia | Femenino
+Giorgio Armani | Armani Code Eau de Parfum (2024) | Masculino
+Giorgio Armani | Armani Code Eau de Toilette | Masculino
+Giorgio Armani | Armani Code Elixir | Masculino
+Giorgio Armani | Armani Code for Women | Femenino
+Giorgio Armani | Armani Code Parfum | Masculino
+Giorgio Armani | Emporio Armani He | Masculino
+Giorgio Armani | Emporio Armani Diamonds for Men | Masculino
+Giorgio Armani | Emporio Armani Stronger With You | Masculino
+Giorgio Armani | Emporio Armani Stronger With You Amber | Unisex
+Giorgio Armani | Emporio Armani Stronger With You Intensely | Masculino
+Giorgio Armani | Emporio Armani Stronger With You Powerfully | Masculino
+Giorgio Armani | Emporio Armani Stronger With You Spices | Masculino
+Giorgio Armani | Emporio Armani Because It’s You | Femenino
+Giorgio Armani | My Way | Femenino
+Giorgio Armani | My Way Floral | Femenino
+Giorgio Armani | My Way Intense | Femenino
+Giorgio Armani | My Way Nectar | Femenino
+Giorgio Armani | My Way Parfum | Femenino
+Giorgio Armani | My Way Sunny Vanilla | Femenino
+Giorgio Armani | My Way Ylang | Femenino
+Giorgio Armani | Power Of You | Femenino
+Giorgio Armani | Si | Femenino
+Giorgio Armani | Si Eau de Parfum Intense | Femenino
+Giorgio Armani | Sì Intense 2021 | Femenino
+Giorgio Armani | Sì Passione | Femenino
+Chanel | Antaeus | Masculino
+Chanel | Allure | Femenino
+Chanel | Allure Homme | Masculino
+Chanel | Allure Homme Edition Blanche | Masculino
+Chanel | Allure Homme Sport | Masculino
+Chanel | Allure Homme Sport Eau Extreme | Masculino
+Chanel | Allure Homme Sport Superleggera | Masculino
+Chanel | Allure Sensuelle | Femenino
+Chanel | Bleu de Chanel | Masculino
+Chanel | Bleu de Chanel All-Over Spray | Masculino
+Chanel | Bleu de Chanel Eau de Parfum | Masculino
+Chanel | Bleu de Chanel L'Exclusif | Masculino
+Chanel | Bleu de Chanel Parfum | Masculino
+Chanel | Chance Eau de Parfum | Femenino
+Chanel | Chance Eau de Toilette | Femenino
+Chanel | Chance Eau Fraiche | Femenino
+Chanel | Chance Eau Splendide | Femenino
+Chanel | Chance Eau Tendre | Femenino
+Chanel | Chance Eau Vive | Femenino
+Chanel | Chanel N°19 Eau de Toilette (2023) | Femenino
+Chanel | Chanel No 19 Poudre | Femenino
+Chanel | Chanel No 5 Eau de Parfum | Femenino
+Chanel | Chanel No 5 Eau de Toilette | Femenino
+Chanel | Chanel No 5 Eau Premiere (2015) | Femenino
+Chanel | Chanel No 5 L'Eau | Femenino
+Chanel | Coco Eau de Parfum | Femenino
+Chanel | Coco Eau de Toilette | Femenino
+Chanel | Coco Mademoiselle | Femenino
+Chanel | Coco Mademoiselle Crush Absolu | Femenino
+Chanel | Coco Mademoiselle Eau de Toilette | Femenino
+Chanel | Coco Mademoiselle Intense | Femenino
+Chanel | Coco Mademoiselle L'Eau Privée | Femenino
+Chanel | Coco Noir | Femenino
+Chanel | Cristalle Eau Verte | Femenino
+Chanel | Egoiste | Masculino
+Chanel | Egoiste Platinum | Masculino
+Chanel | Gabrielle | Femenino
+Chanel | Gabrielle Essence | Femenino
+Chanel | Gabrielle L'Eau | Femenino
+Chanel | Paris – Deauville | Unisex
+Chanel | Paris – Édimbourg | Unisex
+Chanel | Paris – Paris | Femenino
+Chanel | Paris – Riviera | Unisex
+Chanel | Paris – Venise | Unisex
+Chanel | N°1 de Chanel L'Eau Rouge | Femenino
+Chanel | Pour Monsieur | Masculino
+Dior | Diorella | Femenino
+Dior | Escale a Portofino | Femenino
+Dior | Dior Addict Eau de Parfum (2014) | Femenino
+Dior | Addict Peachy Glow Eau de Parfum | Femenino
+Dior | Addict Purple Glow Eau De Parfum | Femenino
+Dior | Addict Rosy Glow Eau de Parfum | Femenino
+Dior | Dior Homme 2020 | Masculino
+Dior | Dior Homme Cologne 2022 | Masculino
+Dior | Dior Homme Intense 2011 | Masculino
+Dior | Dior Homme Parfum 2025 | Masculino
+Dior | Dior Homme Sport 2021 | Masculino
+Dior | Dune Pour Homme | Masculino
+Dior | Eau Sauvage | Masculino
+Dior | Eau Sauvage Cologne | Masculino
+Dior | Eau Sauvage Extreme | Masculino
+Dior | Fahrenheit | Masculino
+Dior | Fahrenheit Le Parfum | Masculino
+Dior | Higher | Masculino
+Dior | Higher Energy | Masculino
+Dior | J'adore | Femenino
+Dior | J'Adore Infinissime | Femenino
+Dior | J'adore Intense | Femenino
+Dior | J'Adore L'Or | Femenino
+Dior | J'adore Parfum d'Eau | Femenino
+Dior | Miss Dior Blooming Bouquet | Femenino
+Dior | Miss Dior Eau de Parfum (2021) | Femenino
+Dior | Miss Dior Essence | Femenino
+Dior | Miss Dior Parfum | Femenino
+Dior | Miss Dior Parfum Roller-Pearl | Femenino
+Dior | Miss Dior Rose N'Roses | Femenino
+Dior | Hypnotic Poison | Femenino
+Dior | Hypnotic Poison Eau de Parfum | Femenino
+Dior | Poison | Femenino
+Dior | Poison Girl | Femenino
+Dior | Poison Girl Eau De Toilette | Femenino
+Dior | Pure Poison | Femenino
+Dior | Sauvage | Masculino
+Dior | Sauvage Eau de Parfum | Masculino
+Dior | Sauvage Eau Forte | Masculino
+Dior | Sauvage Elixir | Masculino
+Dior | Sauvage Extrait | Masculino
+Dior | Sauvage Parfum | Masculino
+Dolce&Gabbana | Dolce&Gabbana Pour Femme | Femenino
+Dolce&Gabbana | Dolce&Gabbana Pour Femme Intense | Femenino
+Dolce&Gabbana | Dolce&Gabbana Pour Homme (2012) | Masculino
+Dolce&Gabbana | Dolce&Gabbana Pour Homme Intenso | Masculino
+Dolce&Gabbana | Devotion Intense | Femenino
+Dolce&Gabbana | Devotion Pour Homme | Masculino
+Dolce&Gabbana | Devotion Pour Homme Parfum | Masculino
+Dolce&Gabbana | My Devotion Eau de Parfum Intense | Femenino
+Dolce&Gabbana | Dolce | Femenino
+Dolce&Gabbana | Dolce Blue Jasmine | Femenino
+Dolce&Gabbana | Dolce Garden | Femenino
+Dolce&Gabbana | Dolce Lily | Femenino
+Dolce&Gabbana | Dolce Magnolia | Femenino
+Dolce&Gabbana | Dolce Rose | Femenino
+Dolce&Gabbana | Dolce Violet | Femenino
+Dolce&Gabbana | K by Dolce & Gabbana | Masculino
+Dolce&Gabbana | K by Dolce & Gabbana Eau de Parfum | Masculino
+Dolce&Gabbana | K by Dolce & Gabbana Eau de Parfum Intense | Masculino
+Dolce&Gabbana | K by Dolce & Gabbana Parfum | Masculino
+Dolce&Gabbana | Light Blue Capri In Love Eau de Parfum | Femenino
+Dolce&Gabbana | Light Blue Capri In Love Pour Homme Eau de Parfum | Masculino
+Dolce&Gabbana | Light Blue Eau de Parfum | Femenino
+Dolce&Gabbana | Light Blue Eau de Toilette | Femenino
+Dolce&Gabbana | Light Blue Pour Homme Eau de Parfum | Masculino
+Dolce&Gabbana | Light Blue Pour Homme Eau de Toilette | Masculino
+Dolce&Gabbana | Light Blue Pour Homme Summer Vibes | Masculino
+Dolce&Gabbana | Q by Dolce & Gabbana | Femenino
+Dolce&Gabbana | Q by Dolce & Gabbana Eau de Parfum Intense | Femenino
+Dolce&Gabbana | Q by Dolce & Gabbana Parfum | Femenino
+Dolce&Gabbana | The One | Femenino
+Dolce&Gabbana | The One Eau de Parfum Intense | Femenino
+Dolce&Gabbana | The One for Men | Masculino
+Dolce&Gabbana | The One for Men Eau de Parfum | Masculino
+Dolce&Gabbana | The One For Men Eau de Parfum Intense | Masculino
+Dolce&Gabbana | The One Pour Homme Eau de Parfum | Masculino
+Dolce&Gabbana | The One Pour Homme Parfum | Masculino
+Dolce&Gabbana | The Only One | Femenino
+Dolce&Gabbana | The Only One Eau de Parfum Intense | Femenino
+Dolce&Gabbana | Velvet Amber Skin | Unisex
+Dolce&Gabbana | Velvet Amber Sun | Unisex
+Dolce&Gabbana | Velvet Desert Oud | Unisex
+Dolce&Gabbana | Velvet Desire | Femenino
+Dolce&Gabbana | Velvet Exotic Leather | Unisex
+Dolce&Gabbana | Velvet Incenso | Masculino
+Dolce&Gabbana | Velvet Mughetto | Unisex
+Dolce&Gabbana | Velvet Vetiver | Unisex
+Dolce&Gabbana | Velvet Zafferano | Unisex
+Dolce&Gabbana | Velvet Honey Santal | Unisex
+Givenchy | Amarige | Femenino
+Givenchy | Gentleman | Masculino
+Givenchy | Gentleman Eau de Parfum | Masculino
+Givenchy | Gentleman Eau de Parfum Boisée | Masculino
+Givenchy | Gentleman Eau de Parfum Reserve Privée | Masculino
+Givenchy | Gentleman Society | Masculino
+Givenchy | Gentleman Society Eau de Parfum Ambrée | Masculino
+Givenchy | Gentleman Society Eau de Parfum Extrême | Masculino
+Givenchy | Gentleman Society Sport | Masculino
+Givenchy | Gentlemen Only | Masculino
+Givenchy | Ange ou Demon | Femenino
+Givenchy | Ange Ou Demon Le Secret | Femenino
+Givenchy | Pour Homme Blue Label | Masculino
+Givenchy | Irresistible Givenchy | Femenino
+Givenchy | Irrésistible Givenchy Eau de Toilette Fraiche | Femenino
+Givenchy | Irrésistible Givenchy Rose Velvet | Femenino
+Givenchy | Irresistible Givenchy Very Floral | Femenino
+Givenchy | Irrésistible Nectar Eau de Parfum | Femenino
+Givenchy | Irresistible Nude Velvet | Femenino
+Givenchy | L'Interdit Absolu | Femenino
+Givenchy | L'Interdit Angélique Rouge | Femenino
+Givenchy | L'Interdit Eau de Parfum | Femenino
+Givenchy | L'Interdit Eau de Parfum Rouge | Femenino
+Givenchy | L'Interdit Eau de Parfum Rouge Ultime | Femenino
+Givenchy | L'Interdit Eau de Toilette | Femenino
+Givenchy | L'Interdit Narcisse Blanc | Femenino
+Givenchy | L’Interdit Elixir | Femenino
+Givenchy | L’Interdit Le Parfum | Femenino
+Givenchy | Live Irrésistible | Femenino
+Givenchy | Organza | Femenino
+Givenchy | Very Irresistible Eau de Parfum | Femenino
+Givenchy | Very Irresistible Eau de Toilette | Femenino
+Givenchy | Xeryus Rouge | Masculino
+Hugo Boss | Boss Alive Eau de Parfum | Femenino
+Hugo Boss | Boss Bottled | Masculino
+Hugo Boss | Boss Bottled Beyond | Masculino
+Hugo Boss | Boss Bottled Beyond Eau de Toilette Intense | Masculino
+Hugo Boss | Boss Bottled Beyond for Her | Femenino
+Hugo Boss | Boss Bottled Eau de Parfum | Masculino
+Hugo Boss | Boss Bottled Elixir | Masculino
+Hugo Boss | Boss Bottled Infinite | Masculino
+Hugo Boss | Boss Bottled Parfum | Masculino
+Hugo Boss | Boss Bottled Striking Lavender | Masculino
+Hugo Boss | Boss Bottled Tonic | Masculino
+Hugo Boss | Boss Bottled United | Masculino
+Hugo Boss | Bottled Absolu | Masculino
+Hugo Boss | Boss The Scent | Masculino
+Hugo Boss | Boss The Scent Eau de Parfum Intense | Masculino
+Hugo Boss | Boss The Scent Elixir For Her | Femenino
+Hugo Boss | Boss The Scent Elixir For Him | Masculino
+Hugo Boss | Boss The Scent For Her | Femenino
+Hugo Boss | Boss The Scent for Her Eau de Parfum Intense | Femenino
+Hugo Boss | Hugo Iced | Masculino
+Hugo Boss | Hugo Intense | Masculino
+Hugo Boss | Hugo Jeans Man | Masculino
+Hugo Boss | Hugo Just Different | Masculino
+Hugo Boss | Hugo Man | Masculino
+Hugo Boss | Hugo X Superman | Masculino
+Jean Paul Gaultier | Classique | Femenino
+Jean Paul Gaultier | Classique Eau de Parfum | Femenino
+Jean Paul Gaultier | Classique Pride Edition | Femenino
+Jean Paul Gaultier | Divine Couture | Femenino
+Jean Paul Gaultier | Gaultier Divine | Femenino
+Jean Paul Gaultier | Gaultier Divine Elixir | Femenino
+Jean Paul Gaultier | Gaultier Divine Le Parfum | Femenino
+Jean Paul Gaultier | La Belle | Femenino
+Jean Paul Gaultier | La Belle Flower Edition | Femenino
+Jean Paul Gaultier | La Belle Paradise Garden | Femenino
+Jean Paul Gaultier | La Belle Rosea | Femenino
+Jean Paul Gaultier | Le Beau | Masculino
+Jean Paul Gaultier | Le Beau Flower Edition | Masculino
+Jean Paul Gaultier | Le Beau Le Parfum | Masculino
+Jean Paul Gaultier | Le Beau Narcisse | Masculino
+Jean Paul Gaultier | Le Beau Paradise Garden | Masculino
+Jean Paul Gaultier | Le Male | Masculino
+Jean Paul Gaultier | Le Male Elixir | Masculino
+Jean Paul Gaultier | Le Male Elixir Absolu | Masculino
+Jean Paul Gaultier | Le Male In Blue | Masculino
+Jean Paul Gaultier | Le Male Le Parfum | Masculino
+Jean Paul Gaultier | Scandal | Femenino
+Jean Paul Gaultier | Scandal Absolu | Femenino
+Jean Paul Gaultier | Scandal Elixir | Femenino
+Jean Paul Gaultier | Scandal Intense | Femenino
+Jean Paul Gaultier | Scandal Le Parfum | Femenino
+Jean Paul Gaultier | Scandal Pour Homme | Masculino
+Jean Paul Gaultier | Scandal Pour Homme Absolu | Masculino
+Jean Paul Gaultier | Scandal Pour Homme Elixir | Masculino
+Jean Paul Gaultier | Scandal Pour Homme Intense | Masculino
+Jean Paul Gaultier | Scandal Pour Homme Le Parfum | Masculino
+Prada | Paradoxe Intense | Femenino
+Prada | Paradoxe Sweet Chemistry | Femenino
+Prada | Paradoxe | Femenino
+Prada | Paradigme | Masculino
+Prada | Luna Rossa Carbon Eau de Parfum | Masculino
+Prada | Candy | Femenino
+Prada | Luna Rossa Ocean Eau de Parfum | Masculino
+Prada | Paradigme Le Parfum | Masculino
+Ralph Lauren | Ralph Lauren Blue | Femenino
+Ralph Lauren | Polo | Masculino
+Ralph Lauren | Polo 67 | Masculino
+Ralph Lauren | Polo 67 Eau de Parfum | Masculino
+Ralph Lauren | Polo 67 Eau de Parfum Extreme | Masculino
+Ralph Lauren | Polo Black | Masculino
+Ralph Lauren | Polo Blue | Masculino
+Ralph Lauren | Polo Blue Eau de Parfum | Masculino
+Ralph Lauren | Polo Blue Parfum | Masculino
+Ralph Lauren | Polo Earth | Unisex
+Ralph Lauren | Polo Red | Masculino
+Ralph Lauren | Polo Red Parfum | Masculino
+Ralph Lauren | Polo Sport | Masculino
+Ralph Lauren | Ralph | Femenino
+Ralph Lauren | Ralph's Club | Masculino
+Ralph Lauren | Ralph's Club Eau de Toilette | Masculino
+Ralph Lauren | Ralph's Club Elixir | Masculino
+Ralph Lauren | Ralph's Club New York | Masculino
+Ralph Lauren | Ralph's Club New York Parfum | Masculino
+Ralph Lauren | Ralph's Club Parfum | Masculino
+Tom Ford | Black Orchid | Femenino
+Tom Ford | Black Orchid Parfum | Unisex
+Tom Ford | Velvet Orchid | Femenino
+Tom Ford | Eau de Grey Vetiver | Unisex
+Tom Ford | Grey Vetiver | Masculino
+Tom Ford | Café Rose | Unisex
+Tom Ford | Noir Extreme | Masculino
+Tom Ford | Eau d'Ombré Leather | Masculino
+Tom Ford | Ombré Leather (2018) | Unisex
+Tom Ford | Ombré Leather Parfum | Unisex
+Tom Ford | Ombré Leather Reserve | Masculino
+Tom Ford | Azure Lime | Unisex
+Tom Ford | Bitter Peach | Unisex
+Tom Ford | Black Lacquer | Unisex
+Tom Ford | Bois Marocain (2022) | Unisex
+Tom Ford | Eau de Soleil Blanc | Unisex
+Tom Ford | Fabulous | Unisex
+Tom Ford | Fougère d’Argent | Unisex
+Tom Ford | Myrrhe Mystère | Unisex
+Tom Ford | Rose Exposed | Unisex
+Tom Ford | Rose Prick | Unisex
+Tom Ford | Santal Blush | Femenino
+Tom Ford | Soleil Blanc | Unisex
+Tom Ford | Soleil de Feu | Femenino
+Tom Ford | Tuscan Leather | Unisex
+Tom Ford | Vanilla | Unisex
+Tom Ford | Lost Cherry | Unisex
+Tom Ford | Taormina Orange | Unisex
+Tom Ford | White Suede | Femenino
+Tom Ford | Rose D'Amalfi | Unisex
+Tom Ford | Rose de Chine | Unisex
+Tom Ford | Bois Pacifique | Masculino
+Tom Ford | Costa Azzurra | Unisex
+Valentino | Born in Roma Extradose Donna | Femenino
+Valentino | Valentino Donna Born In Roma | Femenino
+Valentino | Valentino Donna Born In Roma Coral Fantasy | Femenino
+Valentino | Valentino Donna Born in Roma Green Stravaganza | Femenino
+Valentino | Valentino Donna Born In Roma Intense | Femenino
+Valentino | Valentino Donna Born in Roma Purple Melancholia | Femenino
+Valentino | Born in Roma Extradose Uomo | Masculino
+Valentino | Valentino Uomo Born in Roma | Masculino
+Valentino | Valentino Uomo Born In Roma Coral Fantasy | Masculino
+Valentino | Valentino Uomo Born In Roma Intense | Masculino
+Valentino | Valentino Uomo Born in Roma Purple Melancholia | Masculino
+Valentino | Valentino Donna | Femenino
+Versace | Crystal Emerald | Femenino
+Versace | The Dreamer | Masculino
+Versace | Versense | Femenino
+Versace | Bright Crystal | Femenino
+Versace | Bright Crystal Absolu | Femenino
+Versace | Bright Crystal Parfum | Femenino
+Versace | Crystal Noir | Femenino
+Versace | Crystal Noir Eau de Toilette | Femenino
+Versace | Crystal Noir Parfum | Femenino
+Versace | Eros | Masculino
+Versace | Eros Eau de Parfum | Masculino
+Versace | Eros Energy | Masculino
+Versace | Eros Flame | Masculino
+Versace | Eros Najim | Masculino
+Versace | Eros Parfum | Masculino
+Versace | Eros Pour Femme | Femenino
+Versace | Blue Jeans | Masculino
+Versace | Red Jeans | Femenino
+Versace | Versace Man Eau Fraiche | Masculino
+Versace | Versace Man Eau Fraiche Extreme | Masculino
+Versace | Versace Pour Femme Dylan Blue | Femenino
+Versace | Versace Pour Femme Dylan Blush Pink | Femenino
+Versace | Versace Pour Femme Dylan Purple | Femenino
+Versace | Versace Pour Femme Dylan Turquoise | Femenino
+Versace | Versace Pour Homme | Masculino
+Versace | Versace Pour Homme Dylan Blue | Masculino
+Versace | Versace Woman | Femenino
+Versace | Yellow Diamond | Femenino
+Versace | Yellow Diamond Intense | Femenino
+Viktor&Rolf | Flowerbomb Dew | Femenino
+Viktor&Rolf | Spicebomb Dark Leather | Masculino
+Viktor&Rolf | Spicebomb | Masculino
+Viktor&Rolf | Flowerbomb | Femenino
+Viktor&Rolf | Flowerbomb Ruby Orchid | Femenino
+Viktor&Rolf | Spicebomb Metallic Musk | Masculino
+Viktor&Rolf | Flowerbomb Tiger Lily | Femenino
+Viktor&Rolf | Flowerbomb Extreme | Femenino
+Viktor&Rolf | Flowerbomb Pretty Peony | Femenino
+Viktor&Rolf | Spicebomb Infrared | Masculino
+Viktor&Rolf | Spicebomb Infrared Eau de Parfum | Masculino
+Viktor&Rolf | Good Fortune | Femenino
+Yves Saint Laurent | Black Opium | Femenino
+Yves Saint Laurent | Black Opium Glitter | Femenino
+Yves Saint Laurent | Black Opium Illicit Green | Femenino
+Yves Saint Laurent | Black Opium Over Red | Femenino
+Yves Saint Laurent | Black Opium Pink Glaze | Femenino
+Yves Saint Laurent | Libre | Femenino
+Yves Saint Laurent | Libre Eau de Toilette | Femenino
+Yves Saint Laurent | Libre Flowers & Flames | Femenino
+Yves Saint Laurent | Libre Intense | Femenino
+Yves Saint Laurent | Libre L’Eau Nue | Femenino
+Yves Saint Laurent | Libre Le Parfum | Femenino
+Yves Saint Laurent | Libre Santal Couture | Femenino
+Yves Saint Laurent | Mon Paris | Femenino
+Yves Saint Laurent | MYSLF Eau de Parfum | Masculino
+Yves Saint Laurent | MYSLF Eau de Toilette Intense | Masculino
+Yves Saint Laurent | MYSLF L’Absolu | Masculino
+Yves Saint Laurent | MYSLF Le Parfum | Masculino
+Yves Saint Laurent | Y Eau de Parfum | Masculino
+Yves Saint Laurent | Y Eau de Parfum Intense | Masculino
+Yves Saint Laurent | Y Eau de Toilette | Masculino
+Yves Saint Laurent | Y Elixir | Masculino
+Yves Saint Laurent | Y Le Parfum | Masculino

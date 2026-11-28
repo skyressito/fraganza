@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────
+#  CORRECCIONES MANUALES
+#  Fraganza intenta solo reconocer que dos publicaciones son el
+#  mismo perfume. Cuando se equivoca, lo corregís acá.
+#  Después de editar, corré:  python3 actualizar.py --solo-pagina
+#
+#  1) UNIR: dos nombres que en realidad son el mismo perfume
+#     Marca | nombre como aparece => nombre correcto
+#     Si ponés la concentración (EDP, EDT, Parfum...), solo se aplica a esa.
+#     Ejemplo:
+#     Azzaro | Most Wanted => The Most Wanted
+#
+#  2) IGNORAR: publicaciones que no querés ver
+#     ignorar: texto que aparece en el título
+#     Ejemplo:
+#     ignorar: tester
+# ─────────────────────────────────────────────────────────────
+
+Azzaro | Azzaro => Azzaro pour Homme
+Chanel | Chanel 5 => N°5
+Dior | J'adore L'Or => J'adore L'Or Essence
+Dior | Miss Dior Blooming => Miss Dior Blooming Bouquet
+Prada | Carbon => Luna Rossa Carbon
+Prada | Ocean => Luna Rossa Ocean
+
+# Le Male: algunas tiendas escriben "Le Male Parfum" o "Le Male EDP" y es Le Male Le Parfum
+Jean Paul Gaultier | Le Male EDP => Le Male Le Parfum
+Jean Paul Gaultier | Le Male EDP Intense => Le Male Le Parfum
+Jean Paul Gaultier | Le Male Parfum => Le Male Le Parfum
+Jean Paul Gaultier | Le Male Parfum Intense => Le Male Le Parfum
+
+# Acqua di Giò: "Homme" / "pour Homme" sobra (es el mismo perfume, en cualquier concentración)
+Armani | Acqua di Gio Homme => Acqua di Gio
+Armani | Acqua di Gio pour Homme => Acqua di Gio
+Armani | Acqua di Gio Homme Profondo => Acqua di Gio Profondo
+Armani | Acqua di Gio pour Homme Profondo => Acqua di Gio Profondo
+Armani | Acqua di Gio Homme Absolu => Acqua di Gio Absolu
+Armani | Acqua di Gio Absolue => Acqua di Gio Absolu
+Jean Paul Gaultier | Le Male Absolut => Le Male Absolu
+Jean Paul Gaultier | Le Male Absolu Intense => Le Male Absolu
+Armani | Acqua di Giogia => Acqua di Gioia
+
+# ── Lista de repetidos (28/11) ──
+# Armani
+Armani | Aqua di Gio => Acqua di Gio
+Armani | Aqua di Gioia => Acqua di Gioia
+Armani | Classic EDT => Classic He
+Armani | Classic He EDT => Classic He
+Armani | Code Le Parfum => Code Parfum
+Armani | Ea Stronger With You He EDT => Stronger With You EDT
+Armani | Stronger With You He EDT => Stronger With You EDT
+Armani | Will => I Will
+# Azzaro
+Azzaro | Forever Wanted Absolu Parfum => Forever Wanted Absolu
+Azzaro | Forever Wanted Absolu EDP => Forever Wanted Absolu
+Azzaro | Forever Wanted Absolu Elixir => Forever Wanted Absolu
+Azzaro | The Most Wanted EDT => The Most Wanted Intense
+Azzaro | The Most Wanted EDT Intense => The Most Wanted Intense
+Azzaro | The Most Wanted EDP Intense => The Most Wanted Intense
+Azzaro | The Most Wanted EDP => The Most Wanted Intense
+Azzaro | Wanted EDT => Wanted
+# Chanel
+Chanel | Allure Homme Sport Extreme => Allure Homme Sport Eau Extreme
+# Dior
+Dior | Dior EDP => Dior Homme Parfum
+Dior | Homme EDP => Dior Homme Parfum
+Dior | Homme Parfum => Dior Homme Parfum
+Dior | Fahrenheit Parfum => Fahrenheit Le Parfum
+Armani | Acqua di Gio Homme Profumo => Acqua di Gio Profumo
