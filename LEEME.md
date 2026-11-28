@@ -180,7 +180,7 @@ Los perfumes sin género informado (por ejemplo, Mancera) se muestran siempre.
   (Sauvage EDT / Sauvage EDP). Elixir y Extrait siempre aparecen. Los nombres salen de `referencia.txt`
   cuando el perfume está ahí; si una tienda lo escribe con un error de tipeo, Fraganza lo corrige solo.
 - **Atajos**: `/` para buscar, `Esc` para cerrar.
-- **Tema**: el botón de arriba a la derecha alterna entre claro y oscuro.
+- **Tema**: la página arranca siempre en oscuro (azul medianoche). El botón de arriba a la derecha alterna entre claro y oscuro, y se acuerda de lo que elegiste.
 
 Mi lista y los filtros que elegiste se guardan en tu navegador. Si cambiás de navegador
 o borrás los datos de navegación, se pierden.

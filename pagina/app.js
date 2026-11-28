@@ -192,7 +192,7 @@
   $('#boton-tema').onclick = () => {
     const sig = temaActual() === 'light' ? 'dark' : 'light';
     document.documentElement.dataset.theme = sig;
-    try { localStorage.setItem('fraganza.tema', sig); } catch (e) { /* */ }
+    try { localStorage.setItem('fraganza.tema2', sig); } catch (e) { /* */ }
     dibujarTema();
     dibujar();
   };
