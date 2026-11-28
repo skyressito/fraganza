@@ -196,7 +196,7 @@ En internet se esconden solas las instrucciones que solo sirven en tu Mac. Cada 
 
 ## Diseño
 
-El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo naranja liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en la carpeta `respaldo-diseno` por si querés volver atrás.
+El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo naranja liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
 
 ## Detalles de uso
 
@@ -205,3 +205,11 @@ El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo naran
 - Al quitar algo de Mi lista aparece "Deshacer" durante 5 segundos.
 - En pantallas táctiles los botones chicos tienen zona de toque de 44 px; se respeta la isla y la barra del iPhone.
 - Mientras carga una foto se ve una gotita gris; el panel arranca con la foto chica y la cambia por la grande cuando llega.
+
+## Historial de versiones
+
+La carpeta tiene un historial (git) guardado en tu Mac. Cada cambio al programa o a la página queda guardado como una versión, con una descripción de qué cambió, y se puede volver a cualquiera.
+
+- No se guardan los precios (`datos/` y `pagina/datos.js`): cambian todos los días y se regeneran solos.
+- No hace falta que hagas nada: pedile a Claude "guardá esta versión", "qué cambió la última vez" o "volvé a la versión de antes del diseño nuevo".
+- Si querés verlo vos, en la Terminal, dentro de la carpeta fraganza: `git log --oneline` muestra la lista de versiones.
