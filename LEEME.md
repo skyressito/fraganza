@@ -198,6 +198,10 @@ En internet se esconden solas las instrucciones que solo sirven en tu Mac. Cada 
 
 Colores: paleta "Grafito", grises fríos como el vidrio y el metal de un frasco (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo naranja liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
 
+## Inicio
+
+Arriba, una frase grande con cuántos perfumes hay en oferta hoy; debajo del buscador, la oferta más grande del día en primer plano. Las ofertas y "Dónde conviene" son filas que se deslizan de costado con las flechas (o con el dedo en el celular). Al final, todas las marcas: tocás una y te lleva a sus perfumes. Si Mi lista o Cambios están vacíos, van al final.
+
 ## Detalles de uso
 
 - Al abrir un perfume, el frasco "crece" de la tarjeta al panel (y vuelve al cerrar).

@@ -301,6 +301,35 @@
   }
   const recortar = (lst, seccion) => (est.todos[seccion] ? lst : lst.slice(0, EN_INICIO));
 
+  /* ── Inicio: titular grande, oferta del día y filas que se deslizan ── */
+  // Una fila de tarjetas que se desliza de costado; se mueve con las flechas (o con el dedo en el celular).
+  const enRiel = (html) => html.replace('class="grilla"', 'class="grilla riel"');
+  const flechas = () => `<span class="flechas">
+      <button class="icono flecha" data-riel="-1" aria-label="Anteriores">${I.flecha}</button>
+      <button class="icono flecha" data-riel="1" aria-label="Siguientes">${I.flecha}</button></span>`;
+  function destacado(b) {
+    if (!b) return '';
+    return `<article class="destacado" data-abrir="${esc(b.perf.clave + SEP + b.ml)}" tabindex="0" role="button" aria-label="${esc(b.perf.marca + ' ' + b.perf.nombre)}">
+      <div class="destacado__foto foto-fondo">${foto(b.imagen, false, true, porPerfume.get(b.perf.clave)?.imagen)}</div>
+      <div class="destacado__info">
+        <div class="destacado__etiqueta">La oferta más grande de hoy</div>
+        <div class="fila__marca">${esc(b.perf.marca)}</div>
+        <h2>${esc(nombreCorto(b.perf))} <span class="suave">${b.ml} ml</span></h2>
+        <div class="destacado__desc">−${pct(b.desc)}</div>
+        <div class="destacado__precio"><b>${plata(b.actual)}</b><s>${plata(b.mejor.lista)}</s></div>
+        <p class="destacado__tienda">en ${esc(b.mejor.tienda)}${b.mejor.cuotas ? ` · ${b.mejor.cuotas} cuotas sin interés` : ''} · ahorrás ${plata(b.ahorro)}</p>
+        <span class="boton boton--acento">Ver precios en todas las tiendas ${I.flecha}</span>
+      </div>
+    </article>`;
+  }
+  function titular(cantidad) {
+    const quien = est.generos.length === 1 ? ({ Masculino: ' de hombre', Femenino: ' de mujer', Unisex: ' unisex' }[est.generos[0]] || '') : '';
+    return `<h1 class="titular"><em>${nf.format(cantidad)}</em> perfumes${quien} en oferta hoy.</h1>
+      <p class="bajada">El precio más bajo de cada uno, comparado en ${tiendasConDatos.length} tiendas.</p>`;
+  }
+  const tiraMarcas = () => `<section class="bloque"><div class="seccion-cabeza"><h2>Marcas</h2></div>
+      <div class="marcas-tira">${marcas.map((m) => `<button data-ir-marca="${esc(m)}">${esc(m)}</button>`).join('')}</div></section>`;
+
   /* ══════════════ INICIO ══════════════ */
   function vistaInicio() {
     const q = est.q.trim();
@@ -315,9 +344,9 @@
       const cambios = est.cambios === 'bajaron' ? bajaronG : subieronG;
       const topOfertas = ofertasG.slice().sort((a, b) => b.desc - a.desc || b.ahorro - a.ahorro);
       const etiquetaGenero = est.generos.length ? `<span class="suave">${est.generos.join(' y ')}</span>` : '';
-      cuerpo = `
-        <section class="bloque">${miLista()}</section>
-
+      const verOfertas = topOfertas.slice(1, 13);   // la primera ya está en grande arriba
+      const secLista = `<section class="bloque">${miLista()}</section>`;
+      const secCambios = `
         <section class="bloque">
           <div class="seccion-cabeza"><h2>Cambios desde la última actualización</h2>${etiquetaGenero}</div>
           ${bajaronG.length || subieronG.length ? `
@@ -327,21 +356,26 @@
             </div>
             ${cambios.length ? gridCambios(recortar(cambios, est.cambios)) + verTodos(est.cambios, cambios.length) : `<p class="nota-suave">Nada ${est.cambios === 'bajaron' ? 'bajó' : 'subió'} desde la actualización anterior.</p>`}`
           : '<p class="nota-suave">Acá vas a ver qué bajó y qué subió cuando actualices los precios otro día.</p>'}
-        </section>
-
+        </section>`;
+      const secOfertas = `
         <section class="bloque">
-          <div class="seccion-cabeza"><h2>Mejores ofertas de hoy ${etiquetaGenero}</h2><a class="ver-todos" href="#/descuentos">Ver las ${ofertasG.length} ${I.flecha}</a></div>
-          ${topOfertas.length ? gridOfertas(topOfertas.slice(0, EN_INICIO)) : '<p class="nota-suave">Hoy no hay ofertas en las marcas que seguís.</p>'}
-        </section>
-
-        ${dondeG.length ? `
+          <div class="seccion-cabeza"><h2>Mejores ofertas de hoy ${etiquetaGenero}</h2><span class="seccion-cabeza__lado"><a class="ver-todos" href="#/descuentos">Ver las ${ofertasG.length} ${I.flecha}</a>${verOfertas.length ? flechas() : ''}</span></div>
+          ${verOfertas.length ? enRiel(gridOfertas(verOfertas)) : topOfertas.length ? '' : '<p class="nota-suave">Hoy no hay ofertas en las marcas que seguís.</p>'}
+        </section>`;
+      const secDonde = dondeG.length ? `
         <section class="bloque">
-          <div class="seccion-cabeza"><h2>Dónde conviene</h2><span class="suave">El mismo frasco, con la mayor diferencia entre tiendas</span></div>
-          ${gridDonde(recortar(dondeG, 'donde'))}${verTodos('donde', dondeG.length)}
-        </section>` : ''}`;
+          <div class="seccion-cabeza"><h2>Dónde conviene</h2><span class="seccion-cabeza__lado"><span class="suave ocultar-movil">El mismo frasco, con la mayor diferencia entre tiendas</span>${flechas()}</span></div>
+          ${enRiel(gridDonde(dondeG.slice(0, 12)))}
+        </section>` : '';
+      const hayCambios = bajaronG.length || subieronG.length;
+      // Lo que está vacío (Mi lista, Cambios) va al final, para que arriba haya perfumes
+      cuerpo = destacado(topOfertas[0])
+        + (lista.length ? secLista : '') + secOfertas + (hayCambios ? secCambios : '') + secDonde
+        + tiraMarcas() + (lista.length ? '' : secLista) + (hayCambios ? '' : secCambios);
     }
     app.innerHTML = `
       <div class="portada">
+        ${!q ? titular(ofertas.filter((b) => pasaGenero(b.perf)).length) : ''}
         ${buscador('¿Qué perfume buscás?', true)}
       </div>
       ${cuerpo}`;
@@ -511,6 +545,19 @@
     });
   }
 
+  function activarRieles() {
+    document.querySelectorAll('.riel').forEach((riel) => {
+      const [atras, adelante] = riel.closest('.bloque').querySelectorAll('[data-riel]');
+      if (!atras) return;
+      const marcar = () => {
+        atras.disabled = riel.scrollLeft <= 2;
+        adelante.disabled = riel.scrollLeft + riel.clientWidth >= riel.scrollWidth - 2;
+      };
+      riel.addEventListener('scroll', marcar, { passive: true });
+      marcar();
+    });
+  }
+
   /* ── Navegación ──────────────────────────────────────── */
   let rutaAnterior = null;
   const ruta = () => (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || 'inicio');
@@ -529,12 +576,12 @@
     document.body.classList.toggle('con-hoja', !!est.abierta);
     if (enfocado && $('#buscar')) { $('#buscar').focus(); $('#buscar').setSelectionRange(cursor, cursor); }
     activarGraficos();
-    const g = $('.hoja__foto img[data-grande]');
-    if (g) {
+    activarRieles();
+    document.querySelectorAll('.hoja__foto img[data-grande], .destacado__foto img[data-grande]').forEach((g) => {
       const url = g.dataset.grande, pre = new Image();
       pre.src = url;
       pre.decode().then(() => { grandesListas.add(url); if (g.isConnected) g.src = url; }).catch(() => {});
-    }
+    });
   }
   window.addEventListener('hashchange', dibujar);
 
@@ -555,7 +602,7 @@
     t.finished.finally(() => { document.documentElement.classList.remove('vt'); if (alTerminar) alTerminar(); });
   }
   function abrirHoja(clave, desde) {
-    const img = desde && desde.querySelector('.carta__foto img, .miniatura img');
+    const img = desde && desde.querySelector('.carta__foto img, .miniatura img, .destacado__foto img');
     if (img && conMovimiento) img.style.viewTransitionName = 'frasco';
     if (img && img.complete && img.naturalWidth) est.fotoInicial = img.currentSrc;
     transicion(() => { est.abierta = clave; est.ml = null; est.entrando = !conMovimiento; dibujar(); });
@@ -583,7 +630,13 @@
     if (d.grupo) { est[d.grupo] = est[d.grupo].includes(d.valor) ? est[d.grupo].filter((x) => x !== d.valor) : est[d.grupo].concat(d.valor); est.limite = POR_PAGINA; guardarFiltros(); dibujar(); return; }
     if ('limpiar' in d) { est.marcas = []; est.generos = GENEROS_POR_DEFECTO.slice(); guardarFiltros(); dibujar(); return; }
     if ('todosGeneros' in d) { est.generos = []; guardarFiltros(); dibujar(); return; }
+    if (d.riel) {
+      const riel = t.closest('.bloque').querySelector('.riel');
+      riel.scrollBy({ left: Number(d.riel) * riel.clientWidth * 0.9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      return;
+    }
     if ('mas' in d) { est.limite += POR_PAGINA; dibujar(); return; }
+    if (d.irMarca) { est.marcas = [d.irMarca]; guardarFiltros(); location.hash = '#/perfumes'; return; }
     if (d.abrir) abrirHoja(d.abrir, t);
   });
   // Enter sobre una tarjeta la abre (para usar con teclado).
