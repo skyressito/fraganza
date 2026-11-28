@@ -551,6 +551,7 @@
       const img = $('.hoja__foto img');
       if (img && !img.complete) await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 120))]);
     });
+    t.ready.catch(() => {});   // si la pestaña se oculta en medio, el navegador cancela la animación: no pasa nada
     t.finished.finally(() => { document.documentElement.classList.remove('vt'); if (alTerminar) alTerminar(); });
   }
   function abrirHoja(clave, desde) {

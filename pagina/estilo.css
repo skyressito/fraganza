@@ -1,81 +1,74 @@
 /* ─────────────────────────────────────────────────────────────
    FRAGANZA — estilos
+   Paleta "Grafito": grises fríos, como el vidrio y el metal de un frasco.
    Todos los colores están en estas variables. El acento es un solo naranja liso, usado en pocos lugares:
    precio, botón principal y lo seleccionado. Sin brillos ni degradés.
    ───────────────────────────────────────────────────────────── */
 
 :root {
   color-scheme: light;
-  --fondo: #fffaf6;
-  --capa: #fffdfb;
-  --capa-2: #fcefe4;
-  --texto: #2a1a10;
-  --texto-2: #7a5f4e;
-  --texto-3: #b09685;
-  --linea: #f3e3d6;
-  --linea-2: #e9ccb7;
+  --fondo: #f3f4f5;
+  --capa: #ffffff;
+  --capa-2: #e9ebed;
+  --texto: #1b1f24;
+  --texto-2: #59616b;
+  --texto-3: #959ca5;
+  --linea: #e2e5e8;
+  --linea-2: #cfd4d9;
   --acento: #f0611f;
-  --acento-tinta: #b4481a;
+  --acento-tinta: #c4470f;
   --acento-suave: rgba(240, 97, 31, .09);
-  
   --sobre-acento: #ffffff;
   --baja: #1a7f52;
   --baja-suave: rgba(26, 127, 82, .09);
   --sube: #c93b3b;
-  --sombra: 0 1px 2px rgba(80, 40, 10, .05), 0 8px 24px rgba(120, 60, 20, .08);
+  --sombra: 0 1px 2px rgba(20, 30, 40, .05), 0 8px 24px rgba(20, 30, 40, .08);
   --radio: 12px;
   --curva: cubic-bezier(0.22, 1, 0.36, 1);
-  --foto-fondo: #efefec;
-  --foto-luz: #ffffff;
   --sans: "Instrument Sans", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --mono: var(--sans); /* los precios usan la misma letra, con números del mismo ancho */
 }
 
+/* Oscuro: igual para "sigue a la Mac" y para el botón de tema */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --fondo: #120c08;
-    --capa: #1a120c;
-    --capa-2: #23180f;
-    --texto: #f7ebe1;
-    --texto-2: #c9b2a2;
-    --texto-3: #8a7262;
-    --linea: #2e2017;
-    --linea-2: #45301f;
+    --fondo: #121417;
+    --capa: #1a1d21;
+    --capa-2: #22262b;
+    --texto: #eef0f2;
+    --texto-2: #aab1b9;
+    --texto-3: #6f7780;
+    --linea: #2a2f35;
+    --linea-2: #3a4048;
     --acento: #ff8a3d;
-    --acento-tinta: #ffb98a;
+    --acento-tinta: #ffa66b;
     --acento-suave: rgba(255, 138, 61, .13);
-    
     --sobre-acento: #1a0d05;
     --baja: #4cc38a;
     --baja-suave: rgba(76, 195, 138, .1);
     --sube: #f2777a;
-    --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .4);
-    --foto-fondo: #141417;
-    --foto-luz: #2c2c33;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --fondo: #120c08;
-  --capa: #1a120c;
-  --capa-2: #23180f;
-  --texto: #f7ebe1;
-  --texto-2: #c9b2a2;
-  --texto-3: #8a7262;
-  --linea: #2e2017;
-  --linea-2: #45301f;
+  --fondo: #121417;
+  --capa: #1a1d21;
+  --capa-2: #22262b;
+  --texto: #eef0f2;
+  --texto-2: #aab1b9;
+  --texto-3: #6f7780;
+  --linea: #2a2f35;
+  --linea-2: #3a4048;
   --acento: #ff8a3d;
-  --acento-tinta: #ffb98a;
+  --acento-tinta: #ffa66b;
   --acento-suave: rgba(255, 138, 61, .13);
-  
   --sobre-acento: #1a0d05;
   --baja: #4cc38a;
   --baja-suave: rgba(76, 195, 138, .1);
   --sube: #f2777a;
-  --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .4);
-  --foto-fondo: #141417;
-  --foto-luz: #2c2c33;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
 }
 
 * { box-sizing: border-box; }
@@ -270,11 +263,11 @@ kbd { font: 11px var(--mono); border: 1px solid var(--linea-2); border-bottom-wi
 .carta:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .carta__foto { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 20px; border-bottom: 1px solid var(--linea); }
 .carta__foto img { width: 100%; height: 100%; object-fit: contain; }
-.insignia { position: absolute; top: 8px; left: 8px; background: #fff; color: #b4481a; border: 1px solid rgba(60, 30, 10, .1); font: 500 12px var(--mono); letter-spacing: -0.02em; padding: 2px 6px; border-radius: 6px; }
-.insignia span { color: #8c7566; }
+.insignia { position: absolute; top: 8px; left: 8px; background: #fff; color: #c4470f; border: 1px solid rgba(20, 30, 40, .1); font: 500 12px var(--mono); letter-spacing: -0.02em; padding: 2px 6px; border-radius: 6px; }
+.insignia span { color: #6b7380; }
 .insignia--sube { color: #c93b3b; }
 .insignia--baja { color: #1a7f52; }
-.carta__estrella { position: absolute; top: 6px; right: 6px; background: rgba(255, 255, 255, .85); color: #a08a7a; }
+.carta__estrella { position: absolute; top: 6px; right: 6px; background: rgba(255, 255, 255, .85); color: #8a939c; }
 .carta__estrella:hover { background: #fff; color: #f0611f; }
 .carta__estrella.on { color: #f0611f; }
 .carta__cuerpo { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
@@ -374,7 +367,7 @@ body.con-hoja { overflow: hidden; }
 .nota, .aviso-set, .resumen-ahorro, .lista-vacia, .nota-suave { text-wrap: pretty; }
 
 /* Mientras carga la foto: una gotita gris en el centro, en vez de un hueco vacío */
-.foto-fondo:not(.foto-ok) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c3.6 4.6 6.5 8.3 6.5 11.7a6.5 6.5 0 0 1-13 0c0-3.4 2.9-7.1 6.5-11.7z' fill='%23ece6e1'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 28px; }
+.foto-fondo:not(.foto-ok) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c3.6 4.6 6.5 8.3 6.5 11.7a6.5 6.5 0 0 1-13 0c0-3.4 2.9-7.1 6.5-11.7z' fill='%23e3e6e9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 28px; }
 .miniatura.foto-fondo:not(.foto-ok) { background-size: 14px; }
 
 /* El frasco que crece de la tarjeta al panel */
