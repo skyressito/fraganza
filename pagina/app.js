@@ -131,9 +131,40 @@
   // Mi lista: [{clave}] — clave = "perfume::ml|Botella"
   let lista = memoria.leer('lista', []);
   const enLista = (c) => lista.some((x) => x.clave === c);
+  // Al quitar un perfume aparece "Deshacer" unos segundos (como en Gmail), en vez de preguntar antes.
   function alternarLista(c) {
-    lista = enLista(c) ? lista.filter((x) => x.clave !== c) : lista.concat({ clave: c });
+    const i = lista.findIndex((x) => x.clave === c);
+    if (i < 0) { lista = lista.concat({ clave: c }); memoria.escribir('lista', lista); return; }
+    const quitado = lista[i];
+    lista = lista.filter((_, j) => j !== i);
     memoria.escribir('lista', lista);
+    avisar(`Quitaste <b>${esc(nombreDeClave(c))}</b> de Mi lista`, () => {
+      if (enLista(c)) return;
+      lista.splice(Math.min(i, lista.length), 0, quitado);
+      memoria.escribir('lista', lista);
+      dibujar();
+    });
+  }
+  function nombreDeClave(c) {
+    const perf = DATOS.perfumes.find((p) => c.startsWith(p.clave + '::'));
+    const ml = (c.split('::')[1] || '').split('|')[0];
+    return perf ? `${nombreCorto(perf)}${ml ? ` ${ml} ml` : ''}` : 'el perfume';
+  }
+
+  /* ── Aviso abajo de la pantalla, con botón Deshacer ── */
+  let esperaAviso;
+  function avisar(html, deshacer) {
+    let el = document.getElementById('aviso');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aviso'; el.className = 'aviso'; el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.innerHTML = `<span>${html}</span><button type="button">Deshacer</button>`;
+    el.querySelector('button').onclick = () => { deshacer(); el.classList.remove('visible'); };
+    requestAnimationFrame(() => el.classList.add('visible'));
+    clearTimeout(esperaAviso);
+    esperaAviso = setTimeout(() => el.classList.remove('visible'), 5000);
   }
 
   /* ── Barra superior ──────────────────────────────────── */
@@ -170,13 +201,17 @@
   /* ── Fotos ─────────────────────────────────────────────── */
   // Pide a la tienda la foto en alta resolución (VTEX: /ids/123-400-400/ ; Tiendanube: -480-0)
   const fotoGrande = (url) => (url || '').replace(/\/ids\/(\d+)-400-400\//, '/ids/$1-1000-1000/').replace('-480-0.', '-1024-1024.');
+  const grandesListas = new Set();
   function foto(url, perezosa = true, grande = false, respaldo = '') {
     if (!url) url = respaldo;
     if (!url) return '';
-    if (grande) { url = fotoGrande(url); respaldo = respaldo && fotoGrande(respaldo); }
-    const r = respaldo && respaldo !== url ? `data-respaldo="${esc(respaldo)}"` : '';
+    // La foto grande arranca con la chica (que ya está cargada) y se cambia cuando llega la de alta resolución.
+    if (grande && grandesListas.has(fotoGrande(url))) url = fotoGrande(url);   // ya la bajamos antes: directo la grande
+    const g = grande && fotoGrande(url) !== url ? ` data-grande="${esc(fotoGrande(url))}"` : '';
+    const r = (respaldo && respaldo !== url ? `data-respaldo="${esc(respaldo)}"` : '') + g;
+    if (g && est.fotoInicial) { url = est.fotoInicial; est.fotoInicial = null; }   // al abrir: la misma foto de la tarjeta, ya cargada
     // si la foto falla, prueba la foto principal del perfume; si también falla, no muestra nada
-    return `<img src="${esc(url)}" ${r} alt="" ${perezosa ? 'loading="lazy"' : ''} onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
+    return `<img src="${esc(url)}" ${r} alt="" ${perezosa ? 'loading="lazy"' : ''} onload="this.parentNode.classList.add('foto-ok')" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
   }
 
   const miniatura = (url) => `<span class="miniatura foto-fondo">${foto(url)}</span>`;
@@ -308,7 +343,6 @@
     app.innerHTML = `
       <div class="portada">
         ${buscador('¿Qué perfume buscás?', true)}
-        <p class="portada__dato">${nf.format(perfumes.length)} perfumes · ${tiendasConDatos.length} ${tiendasConDatos.length === 1 ? 'tienda' : 'tiendas'} · ${marcas.length} marcas</p>
       </div>
       ${cuerpo}`;
   }
@@ -375,8 +409,9 @@
     const b = p.botellas.find((x) => x.ml === elegido) || p.botellas[0];
     const datos = [p.perf.genero, p.perf.concentracion].filter(Boolean).join(' · ');
     return `
-      <div class="velo">
+      <div class="velo${est.entrando ? ' velo--entra' : ''}">
         <div class="hoja" role="dialog" aria-modal="true" aria-label="${esc(p.perf.nombre)}">
+          <div class="hoja__asa" aria-hidden="true"></div>
           <button class="icono hoja__cerrar" data-cerrar aria-label="Cerrar">${I.x}</button>
           <div class="hoja__grid">
             <div class="hoja__foto foto-fondo">${foto(b.imagen, false, true, p.imagen)}</div>
@@ -490,14 +525,50 @@
     else if (r === 'descuentos') vistaDescuentos();
     else vistaInicio();
     app.insertAdjacentHTML('beforeend', hoja());
+    est.entrando = false; est.fotoInicial = null;
     document.body.classList.toggle('con-hoja', !!est.abierta);
     if (enfocado && $('#buscar')) { $('#buscar').focus(); $('#buscar').setSelectionRange(cursor, cursor); }
     activarGraficos();
+    const g = $('.hoja__foto img[data-grande]');
+    if (g) {
+      const url = g.dataset.grande, pre = new Image();
+      pre.src = url;
+      pre.decode().then(() => { grandesListas.add(url); if (g.isConnected) g.src = url; }).catch(() => {});
+    }
   }
   window.addEventListener('hashchange', dibujar);
 
   /* ── Clics, teclas y campos ──────────────────────────── */
-  const cerrarHoja = () => { est.abierta = null; est.ml = null; dibujar(); };
+  // El frasco de la tarjeta "crece" hasta el panel al abrir, y vuelve a su lugar al cerrar
+  // (View Transitions; los navegadores que no lo tienen simplemente cambian sin animación).
+  const conMovimiento = !!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const enPantalla = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  function transicion(cambiar, alTerminar) {
+    if (!conMovimiento) { cambiar(); if (alTerminar) alTerminar(); return; }
+    document.documentElement.classList.add('vt');
+    const t = document.startViewTransition(async () => {
+      cambiar();
+      const img = $('.hoja__foto img');
+      if (img && !img.complete) await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 120))]);
+    });
+    t.finished.finally(() => { document.documentElement.classList.remove('vt'); if (alTerminar) alTerminar(); });
+  }
+  function abrirHoja(clave, desde) {
+    const img = desde && desde.querySelector('.carta__foto img, .miniatura img');
+    if (img && conMovimiento) img.style.viewTransitionName = 'frasco';
+    if (img && img.complete && img.naturalWidth) est.fotoInicial = img.currentSrc;
+    transicion(() => { est.abierta = clave; est.ml = null; est.entrando = !conMovimiento; dibujar(); });
+  }
+  function cerrarHoja() {
+    const antes = est.abierta;
+    let destino = null;
+    transicion(() => {
+      est.abierta = null; est.ml = null; dibujar();
+      const carta = antes && [...app.querySelectorAll('[data-abrir]')].find((x) => x.dataset.abrir === antes);
+      destino = carta && carta.querySelector('.carta__foto img, .miniatura img');
+      if (destino && enPantalla(destino)) destino.style.viewTransitionName = 'frasco';
+    }, () => { if (destino) destino.style.viewTransitionName = ''; });
+  }
   app.addEventListener('click', (e) => {
     if (e.target.classList.contains('velo') || e.target.closest('[data-cerrar]')) { cerrarHoja(); return; }
     const t = e.target.closest('button, a, input, select, label, [data-abrir]');
@@ -512,10 +583,46 @@
     if ('limpiar' in d) { est.marcas = []; est.generos = GENEROS_POR_DEFECTO.slice(); guardarFiltros(); dibujar(); return; }
     if ('todosGeneros' in d) { est.generos = []; guardarFiltros(); dibujar(); return; }
     if ('mas' in d) { est.limite += POR_PAGINA; dibujar(); return; }
-    if (d.abrir) { est.abierta = d.abrir; est.ml = null; dibujar(); }
+    if (d.abrir) abrirHoja(d.abrir, t);
   });
   // Enter sobre una tarjeta la abre (para usar con teclado).
-  app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.abrir) { est.abierta = e.target.dataset.abrir; est.ml = null; dibujar(); } });
+  app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.abrir) abrirHoja(e.target.dataset.abrir, e.target); });
+
+  // En el celular, el panel se cierra arrastrándolo hacia abajo (como en el iPhone).
+  let arrastre = null;
+  app.addEventListener('touchstart', (e) => {
+    const hojaEl = e.target.closest('.hoja');
+    if (!hojaEl || innerWidth > 560 || hojaEl.parentNode.scrollTop > 0 || e.target.closest('.grafico')) return;
+    arrastre = { y0: e.touches[0].clientY, x0: e.touches[0].clientX, t0: Date.now(), dy: 0, hojaEl, activo: false };
+  }, { passive: true });
+  app.addEventListener('touchmove', (e) => {
+    if (!arrastre) return;
+    const dy = e.touches[0].clientY - arrastre.y0, dx = e.touches[0].clientX - arrastre.x0;
+    if (!arrastre.activo) {
+      if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+      if (dy < 0 || Math.abs(dx) > Math.abs(dy)) { arrastre = null; return; }
+      arrastre.activo = true;
+      arrastre.t0 = Date.now(); arrastre.y0 = e.touches[0].clientY;
+      arrastre.hojaEl.style.transition = 'none';
+    }
+    e.preventDefault();
+    arrastre.dy = Math.max(0, e.touches[0].clientY - arrastre.y0);
+    arrastre.hojaEl.style.transform = `translateY(${arrastre.dy}px)`;
+  }, { passive: false });
+  const soltar = () => {
+    const a = arrastre; arrastre = null;
+    if (!a || !a.activo) return;
+    const velocidad = a.dy / Math.max(1, Date.now() - a.t0);
+    a.hojaEl.style.transition = 'transform .3s var(--curva)';
+    if (a.dy > 120 || velocidad > 0.5) {
+      a.hojaEl.style.transform = 'translateY(100%)';
+      a.hojaEl.parentNode.style.transition = 'opacity .3s var(--curva)';
+      a.hojaEl.parentNode.style.opacity = '0';
+      setTimeout(() => { est.abierta = null; est.ml = null; dibujar(); }, 280);
+    } else a.hojaEl.style.transform = '';
+  };
+  app.addEventListener('touchend', soltar);
+  app.addEventListener('touchcancel', soltar);
   app.addEventListener('change', (e) => {
     const d = e.target.dataset;
     if (d.ordenar) { est[d.ordenar] = e.target.value; guardarFiltros(); dibujar(); }
@@ -532,7 +639,7 @@
     if (e.key === 'Escape') {
       const b = $('#buscar');
       if (b && document.activeElement === b && b.value) { b.value = ''; est.q = ''; dibujar(); }
-      else if (est.abierta) { est.abierta = null; est.ml = null; dibujar(); }
+      else if (est.abierta) cerrarHoja();
       else if (escribiendo) document.activeElement.blur();
       $('#estado').open = false;
     }
