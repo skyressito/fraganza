@@ -250,28 +250,38 @@
   const copiaParaMedir = (u) => (/\/ids\/\d+-\d+-\d+\//.test(u) ? u.replace(/\/ids\/(\d+)-\d+-\d+\//, '/ids/$1-120-120/')
     : /-\d+-\d+\.(webp|jpe?g|png)/.test(u) ? u.replace(/-\d+-\d+\.(webp|jpe?g|png)/, '-240-0.$1')
     : u + (u.includes('?') ? '&' : '?') + 'fz=1');
-  const midiendo = new Set();
-  function encuadrar(img) {
-    const a = ajustes[claveFoto(img.currentSrc || img.src)];
-    if (a !== undefined && img.clientWidth && img.clientHeight) img.style.transform = encuadre(a, img.clientWidth, img.clientHeight);
-  }
-  window.fzFoto = function (img) {
-    img.parentNode.classList.add('foto-ok');
-    const url = img.currentSrc || img.src, clave = claveFoto(url);
-    if (clave in ajustes) { encuadrar(img); return; }
-    if (midiendo.has(clave)) return;
-    midiendo.add(clave);
+  // Se mide apenas la tarjeta se dibuja (en paralelo con la foto grande), y la foto se muestra recién
+  // cuando ya sabemos cómo encuadrarla: así nunca se ve "chica y después grande".
+  const midiendo = new Map();   // clave → funciones a llamar cuando termine la medida
+  function medirFoto(url, alTerminar) {
+    const clave = claveFoto(url);
+    if (clave in ajustes) { if (alTerminar) alTerminar(); return; }
+    if (midiendo.has(clave)) { if (alTerminar) midiendo.get(clave).push(alTerminar); return; }
+    midiendo.set(clave, alTerminar ? [alTerminar] : []);
     const m = new Image();
     m.crossOrigin = 'anonymous';
     const listo = (a) => {
-      ajustes[clave] = a; midiendo.delete(clave);
-      document.querySelectorAll('img').forEach((x) => { if (x.src && claveFoto(x.src) === clave) encuadrar(x); });
+      ajustes[clave] = a;
+      const avisar = midiendo.get(clave); midiendo.delete(clave);
+      avisar.forEach((f) => f());
       clearTimeout(esperaAjustes);
       esperaAjustes = setTimeout(() => memoria.escribir('ajustes2', ajustes), 1500);
     };
     m.onload = () => listo(medir(m));
     m.onerror = () => listo(0);
     m.src = copiaParaMedir(url);
+  }
+  function encuadrar(img) {
+    const a = ajustes[claveFoto(img.currentSrc || img.src)];
+    if (a !== undefined && img.clientWidth && img.clientHeight) img.style.transform = encuadre(a, img.clientWidth, img.clientHeight);
+    img.classList.remove('sin-medir');
+  }
+  window.fzFoto = function (img) {
+    img.parentNode.classList.add('foto-ok');
+    if (!img.classList.contains('sin-medir')) { encuadrar(img); return; }
+    // Por las dudas: si la medida tarda más de 1,5 s, la foto aparece igual
+    const reserva = setTimeout(() => img.classList.remove('sin-medir'), 1500);
+    medirFoto(img.currentSrc || img.src, () => { clearTimeout(reserva); encuadrar(img); });
   };
 
   function foto(url, perezosa = true, grande = false, respaldo = '') {
@@ -283,9 +293,11 @@
     const r = (respaldo && respaldo !== url ? `data-respaldo="${esc(respaldo)}"` : '') + g;
     if (g && est.fotoInicial) { url = est.fotoInicial; est.fotoInicial = null; }   // al abrir: la misma foto de la tarjeta, ya cargada
     // Si ya la medimos antes, el encuadre va desde el principio (así no "salta" al redibujar)
-    const t = claveFoto(url) in ajustes ? encuadre(ajustes[claveFoto(url)], 1, 1) : '';
+    const medida = claveFoto(url) in ajustes;
+    const t = medida ? encuadre(ajustes[claveFoto(url)], 1, 1) : '';
+    if (!medida) medirFoto(url);   // se empieza a medir ya, mientras carga la foto
     // si la foto falla, prueba la foto principal del perfume; si también falla, no muestra nada
-    return `<img src="${esc(url)}" ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="transform:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
+    return `<img src="${esc(url)}"${medida ? '' : ' class="sin-medir"'} ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="transform:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
   }
 
   const miniatura = (url) => `<span class="miniatura foto-fondo">${foto(url)}</span>`;

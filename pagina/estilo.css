@@ -520,3 +520,7 @@ a.pestana { text-decoration: none; }
   .marca-app__nombre { display: none; }
   .nav a { padding: 6px 7px; }
 }
+
+/* La foto aparece recién cuando ya está encuadrada (ver "Equilibrar el tamaño de los frascos" en app.js) */
+img.sin-medir { opacity: 0; }
+.carta__foto img, .hoja__foto img, .miniatura img, .pub__mini img { transition: opacity .18s var(--curva), scale .35s var(--curva); }

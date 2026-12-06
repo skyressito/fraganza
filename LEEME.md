@@ -223,7 +223,8 @@ Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de 
   que suben fotos prolijas (la lista `PREFERIDAS_FOTO` está en `pagina/app.js`). En la ficha, cada tamaño muestra su foto.
 - **Fotos parejas**: cada tienda saca la foto con distinto margen blanco. La página mide dónde está el frasco
   en cada foto y lo agranda y centra para que todos ocupen lo mismo (la foto original no se toca). Qué tan
-  grande queda se cambia en `LLENO`, en `pagina/app.js`. El descuento va en un cartel verde sobre la foto.
+  grande queda se cambia en `LLENO`, en `pagina/app.js`. Cada foto aparece recién cuando ya está acomodada,
+  así no se ve "chica y después grande". El descuento va en un cartel verde sobre la foto.
 - Al quitar algo de Mi lista aparece "Deshacer" durante 5 segundos.
 - En pantallas táctiles los botones chicos tienen zona de toque de 44 px; se respeta la isla y la barra del iPhone.
 - Mientras carga una foto se ve una gotita gris; la ficha arranca con la foto chica y la cambia por la grande cuando llega.
