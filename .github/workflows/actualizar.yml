@@ -44,5 +44,7 @@ jobs:
             echo "No hubo cambios."
           else
             git commit -m "Precios del $(date +%d/%m/%Y)"
+            # por si mientras tanto se subió algo desde la Mac
+            git pull --rebase -X theirs || git pull --no-rebase -X ours
             git push
           fi

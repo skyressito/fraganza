@@ -219,6 +219,19 @@ tienda lo publique con otro nombre.
 Mi lista y los filtros que elegiste se guardan en tu navegador. Si cambiás de navegador
 o borrás los datos de navegación, se pierden.
 
+## Actualización automática (GitHub + Netlify)
+
+Desde el 6/12/2026 la página se actualiza sola, sin tu Mac:
+
+- El proyecto está guardado (privado) en **https://github.com/skyressito/fraganza**.
+- **Todos los días a las 7:00** (hora de Argentina) GitHub corre "Actualizar precios" y guarda los precios nuevos.
+- Netlify está conectado a ese proyecto: cuando cambia, **publica la página sola** en
+  https://fraganzadescuentos.netlify.app (ya no hace falta arrastrar la carpeta).
+- Para actualizar en otro momento: en GitHub, pestaña **Actions** → **Actualizar precios** → **Run workflow**.
+  O doble clic en **Actualizar precios.command** en la Mac: trae lo último de GitHub, actualiza y lo sube.
+- Si una tienda falla, la página muestra sus últimos precios conocidos; en **Actions** se ve el detalle de cada día.
+- Cuesta $0: GitHub regala 2000 minutos por mes y cada actualización usa unos 20.
+
 ## Compartir la página con amigos (Netlify Drop)
 
 1. Traé precios nuevos (doble clic en **Actualizar precios.command**).
