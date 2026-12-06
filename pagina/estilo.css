@@ -461,28 +461,3 @@ body.con-hoja { overflow: hidden; }
 .chip.activo, .nav a.activo { color: var(--texto); }
 .chip.activo { border-color: var(--acento); }
 .titular em, .destacado__desc { color: var(--acento-tinta); }
-
-/* ---------- Toque de madera: la oferta del día va en una "vitrina" de nogal ---------- */
-:root { --madera: #8a5a2e; }                       /* nogal oscuro: se lee bien sobre fondo claro */
-:root[data-theme="dark"] { --madera: #d2a679; }    /* nogal claro: brilla sobre el azul */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --madera: #d2a679; } }
-.titular em { color: var(--madera); }
-
-.destacado {
-  border-color: #3a2414;
-  color: #f6eadb;
-  background:
-    linear-gradient(115deg, rgba(255,235,205,.10), rgba(255,235,205,0) 45%, rgba(0,0,0,.18)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='600' preserveAspectRatio='none'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.085' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0 0.05 0 0 0 1.7 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23744526'/%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E") center / cover,
-    #6e4123;
-  box-shadow: inset 0 1px 0 rgba(255,235,205,.12);
-}
-.destacado:hover { border-color: #5a3820; }
-.destacado .fila__marca, .destacado__tienda { color: #e6d2b8; }
-.destacado__etiqueta { color: #f1d6b3; }
-.destacado .destacado__desc { color: #fff6ea; }
-.destacado__precio s { color: #c9ab8b; }
-.destacado .boton--acento { background: #f6eadb; color: #3a2414; }
-.destacado .boton--acento:hover { background: #fff; }
-.destacado .destacado__foto { box-shadow: 0 1px 0 rgba(0,0,0,.25); }
-.destacado h2 .suave { color: #d9c1a3; }

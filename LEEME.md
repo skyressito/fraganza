@@ -196,7 +196,7 @@ En internet se esconden solas las instrucciones que solo sirven en tu Mac. Cada 
 
 ## Diseño
 
-Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de Bleu de Chanel (se cambian al principio de `pagina/estilo.css`). Toque de madera: la oferta del día va sobre una veta de nogal, como una vitrina, y el número del titular va en color nogal (bloque "Toque de madera" al final de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo color de acento liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
+Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de Bleu de Chanel (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo naranja liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
 
 ## Inicio
 
