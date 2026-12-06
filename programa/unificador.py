@@ -46,7 +46,7 @@ RELLENO = (r"perfumes?|fragancias?|vaporizador|vaporisateur|vapo|spray|natural|"
            r"refillable|refilliable|refilable|effilable|efillable|rellenable|recargable|refill|prefill|repuesto|rcgle|combo|duo|promo|promocion|promoción|talle|sets|"
            r"rcgb|rble|r\d{2}|"
            r"for her|for him|for woman|for women|woman|fem|masc|new|"
-           r"edition|[eé]dition|"
+           r"edition|[eé]dition|[uú]nico|"
            r"twist and|twist &|twist|travel|viaje|& spray|and spray")
 
 # Si el título tiene esto, no es un perfume (o no nos interesa).
@@ -154,7 +154,7 @@ def _presentacion(titulo: str, pistas: str) -> str:
     if re.search(r"\b(set|kit|estuche|coffret|cofre)\b", t) or "+" in titulo or \
             re.search(r"\b(estuche|set|kit)\b", comparable(pistas)):
         return "Set"
-    if re.search(r"\b(recarga|refill|repuesto)\b", t):
+    if re.search(r"\b(recarga|refill|refil|repuesto|rcg|rcble)\b", t):
         return "Recarga"
     return "Botella"
 
@@ -270,6 +270,12 @@ def _clave(marca: Marca, nombre: str, conc: str) -> str:
         palabras = sorted({w for w in comparable(nombre).split() if w not in IGNORAR_AL_COMPARAR})
     return f"{comparable(marca.nombre)}|{' '.join(palabras)}|{comparable(conc)}"
 
+
+# El título dice que es de mujer (no alcanza con la categoría de la tienda, que a veces está mal)
+DICE_MUJER = re.compile(r"\b(for her|her|woman|women|femme|mujer|donna|pour elle|w)\b")
+# Una corrección que lleva a un nombre de hombre ("Scandal Pour Homme Absolu") no se aplica
+# a lo que el título dice que es de mujer ("Scandal Absolu Her"): son perfumes distintos.
+NOMBRE_DE_HOMBRE = re.compile(r"\b(homme|uomo|men|him|man)\b")
 
 PALABRAS_GENERO = {"homme", "pour", "uomo", "man", "men", "him", "for", "femme", "donna", "woman", "her", "elle"}
 
@@ -465,6 +471,8 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
             continue
         mostrar = None
         for conc_izq, nombre_der, conc_der, texto, fijo in unir.get((comparable(marca.nombre), _palabras_clave(marca, a["nombre"])), []):
+            if NOMBRE_DE_HOMBRE.search(comparable(texto)) and DICE_MUJER.search(comparable(pub["titulo"])):
+                continue
             if conc_izq is None or conc_izq == a["concentracion"]:
                 a["nombre"] = nombre_der
                 if conc_der is not None:
@@ -477,6 +485,12 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
         if not a["nombre"]:
             a["nombre"] = minusculas(marca.nombre)
         clave = _clave(marca, a["nombre"], a["concentracion"])
+        if a["genero"] == "Femenino" and DICE_MUJER.search(comparable(pub["titulo"])):
+            # La versión de mujer de un perfume de hombre ("Scandal Elixir for Her", "Code Woman")
+            # tiene el mismo nombre una vez que se sacan "for her"/"woman". Se guarda aparte por ahora;
+            # en el paso 3b se decide si es otro perfume o el mismo.
+            m_c, n_c, c_c = clave.split("|")
+            clave = f"{m_c}|{n_c} ~f|{c_c}"
         p = perfumes.setdefault(clave, {"marca": marca.nombre, "_nombres": Counter(),
                                         "_generos": Counter(), "concentracion": a["concentracion"],
                                         "pubs": []})
@@ -494,7 +508,7 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
     # se une al correcto.
     referencia = _cargar_referencia(marcas)
     for clave in list(perfumes):
-        if clave not in perfumes or perfumes[clave].get("_mostrar"):
+        if clave not in perfumes or perfumes[clave].get("_mostrar") or " ~f|" in clave:
             continue
         marca_c, nombre_c, conc_c = clave.split("|")
         refs = referencia.get(perfumes[clave]["marca"], [])
@@ -523,6 +537,21 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
         if candidatos:
             _mover(perfumes, clave, max(candidatos, key=lambda k: len(perfumes[k]["pubs"])))
 
+    # ── 3b. Versión de mujer de un perfume de hombre ────────────────────────
+    # Si el perfume "base" es de hombre (y tiene más publicaciones), lo que las tiendas marcaron
+    # como de mujer es otro perfume (Code ≠ Code Woman) y queda aparte, con "for Her" en el nombre.
+    # Si la base es de mujer (o no existe), es el mismo perfume y se vuelve a juntar.
+    for clave in [k for k in perfumes if " ~f|" in k]:
+        base = clave.replace(" ~f|", "|")
+        if base in perfumes:
+            g = (perfumes[base]["_generos"].most_common(1) or [("", 0)])[0][0]
+            # Solo si la base es de verdad de hombre: si la parte "de mujer" tiene más publicaciones,
+            # el perfume es de mujer y alguna tienda lo marcó mal como de hombre (J'adore, L'Interdit).
+            if g == "Masculino" and len(perfumes[base]["pubs"]) >= len(perfumes[clave]["pubs"]):
+                perfumes[clave]["_para_ella"] = True
+                continue
+        _mover(perfumes, clave, base)
+
     # ── 4. Homme / pour Homme / Uomo / Femme del mismo género ────────────────
     # "Eros EDT" = "Eros pour Homme EDT"; "Light Blue" (mujer) ≠ "Light Blue pour Homme".
     _unir_por_genero(perfumes)
@@ -539,6 +568,8 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
             base = sorted(p["_nombres"].items(),
                           key=lambda kv: (_empieza_con_marca(kv[0], marca), -kv[1], len(kv[0])))[0][0]
             base, exacto = _lindo(_sin_marca_adelante(base, marca)), False
+        if p.get("_para_ella") and not re.search(r"\b(her|femme|woman|women|donna|elle|mujer)\b", comparable(base)):
+            base += " for Her"
         p["_base"], p["_exacto"] = base, exacto
         if p["concentracion"] == "fijo":
             p["concentracion"] = ""
@@ -556,6 +587,6 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
             p["nombre"] = f"{p['_base']} {p['concentracion']}"
         generos = p.pop("_generos")
         p["genero"] = generos.most_common(1)[0][0] if generos else ""
-        for k in ("_nombres", "_mostrar", "_ref", "_base", "_exacto"):
+        for k in ("_nombres", "_mostrar", "_ref", "_base", "_exacto", "_para_ella"):
             p.pop(k, None)
     return perfumes

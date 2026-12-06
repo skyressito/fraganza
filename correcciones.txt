@@ -54,10 +54,10 @@ Armani | Will => I Will
 Azzaro | Forever Wanted Absolu Parfum => Forever Wanted Absolu
 Azzaro | Forever Wanted Absolu EDP => Forever Wanted Absolu
 Azzaro | Forever Wanted Absolu Elixir => Forever Wanted Absolu
-Azzaro | The Most Wanted EDT => The Most Wanted Intense
-Azzaro | The Most Wanted EDT Intense => The Most Wanted Intense
-Azzaro | The Most Wanted EDP Intense => The Most Wanted Intense
-Azzaro | The Most Wanted EDP => The Most Wanted Intense
+Azzaro | The Most Wanted EDT => The Most Wanted EDP Intense
+Azzaro | The Most Wanted EDT Intense => The Most Wanted EDP Intense
+Azzaro | The Most Wanted EDP Intense => The Most Wanted EDP Intense
+Azzaro | The Most Wanted EDP => The Most Wanted EDP Intense
 Azzaro | Wanted EDT => Wanted
 # Chanel
 Chanel | Allure Homme Sport Extreme => Allure Homme Sport Eau Extreme
@@ -67,3 +67,110 @@ Dior | Homme EDP => Dior Homme Parfum
 Dior | Homme Parfum => Dior Homme Parfum
 Dior | Fahrenheit Parfum => Fahrenheit Le Parfum
 Armani | Acqua di Gio Homme Profumo => Acqua di Gio Profumo
+
+# ── Lista de repetidos de hombre (6/12) ──
+# Armani
+Armani | Code Man Le Parfum => Code Parfum
+# Azzaro: el negro es The Most Wanted EDP Intense; el ámbar, The Most Wanted Parfum
+Azzaro | The Most Wanted Intense => The Most Wanted EDP Intense
+Azzaro | The Most Wanted Parfum => The Most Wanted Parfum
+# Dior
+Dior | Homme EDC => Dior Homme Cologne
+Dior | Homme EDP Intense => Dior Homme Intense
+# Dolce & Gabbana: "Edición 2025" y "2026" son botellas nuevas del mismo perfume
+Dolce & Gabbana | The One Ph Parfum => The One Parfum
+Dolce & Gabbana | The One pour Homme 2026 EDP => The One EDP
+Dolce & Gabbana | Light Blue Homme Edicion 2025 EDT => Light Blue pour Homme EDT
+# Givenchy: "Gentlemen" y "Gentleman Unico" son el Gentleman EDT; Gentlemen Only es otro perfume
+Givenchy | Gentlemen EDT => Gentleman EDT
+Givenchy | Gentleman Reserve Prive Givenchy Gentleman Reserve Pr EDP => Gentleman Reserve Privée EDP
+# Hugo Boss
+Hugo Boss | S The Scent EDT => Boss The Scent EDT
+Hugo Boss | Hb Boss Bottled Elixir => Boss Bottled Elixir
+Hugo Boss | Botled Hugo Boss Botled EDT => Boss Bottled EDT
+Hugo Boss | The Scent Hugo Boss The Scent Intemse EDP Intense => Boss The Scent EDP Intense
+Hugo Boss | Bottled Absolu EDP => Boss Bottled Absolu
+Hugo Boss | Bottled Absolu Parfum => Boss Bottled Absolu
+Hugo Boss | Bottled Absolu Parfum Intense => Boss Bottled Absolu
+Hugo Boss | Hugo Boss EDP Intense => Hugo EDP Intense
+Hugo Boss | Hugo Boss EDT => Hugo EDT
+Hugo Boss | Boss Bottled Beyond EDT => Boss Bottled Beyond EDT Intense
+# Farmalife vende imitaciones con etiqueta "BOOS" (no son Hugo Boss)
+ignorar: boos
+ignorar: boss acqua para hombre
+ignorar: boss black para hombre
+ignorar: boss red para hombre
+ignorar: boss forever for women
+ignorar: boss midnight for women
+# Jean Paul Gaultier: La Franco escribe los nombres cortados ("Le Male J P Gaultier le Male Parf")
+Jean Paul Gaultier | Le Beau EDP => Le Beau EDT
+Jean Paul Gaultier | Le Bleu EDT => Le Beau EDT
+Jean Paul Gaultier | Le Bleu EDP => Le Beau EDT
+Jean Paul Gaultier | Le Beau EDP Intense => Le Beau Le Parfum
+Jean Paul Gaultier | Le Beau J P Gaultier Le Beau Int EDP Intense => Le Beau Le Parfum
+Jean Paul Gaultier | Le Beau Paradise EDP => Le Beau Paradise Garden EDP
+Jean Paul Gaultier | Le Baeu Paradise Garden J P Gaultier Le Beau Paradis Gar => Le Beau Paradise Garden EDP
+Jean Paul Gaultier | Le Male J P Gaultier Le Male => Le Male EDT
+Jean Paul Gaultier | Le Male J P Gaultier Le Male Parf Elixir => Le Male Elixir
+Jean Paul Gaultier | Le Male J P Gaultier Le Male Int Parfum Intense => Le Male Le Parfum
+Jean Paul Gaultier | Le Male Absolu J P Gaultier Le Male Abso Elixir => Le Male Elixir Absolu
+Jean Paul Gaultier | Le Male Absolu Elixir => Le Male Elixir Absolu
+Jean Paul Gaultier | Gautier Le Male Pride EDT => Le Male Pride EDT
+Jean Paul Gaultier | Le Male Pride 2026 EDT => Le Male Pride EDT
+Jean Paul Gaultier | Le Male On Board x Jean Paul Gaultier Le Male On Board EDT => Le Male On Board EDT
+# Scandal de hombre: Pour Homme (EDT), Le Parfum (EDP Intense), Absolu, Elixir e Intense
+Jean Paul Gaultier | Scandal pour Homme EDP Intense => Scandal Pour Homme Le Parfum
+Jean Paul Gaultier | Scandal pour Homme Parfum => Scandal Pour Homme Le Parfum
+Jean Paul Gaultier | Scandal J P Gaultier Scandal EDT => Scandal Pour Homme EDT
+Jean Paul Gaultier | Scandal pour Homme Absolu EDP => Scandal Pour Homme Absolu
+Jean Paul Gaultier | Scandal pour Homme Absolu Parfum => Scandal Pour Homme Absolu
+Jean Paul Gaultier | Scandal Absolu pour Homme Concentre Parfum => Scandal Pour Homme Absolu
+Jean Paul Gaultier | Scandal Absolu J P Gaultier Scandal Absolu Parf Parfum => Scandal Pour Homme Absolu
+Jean Paul Gaultier | Scandal Absolu EDP => Scandal Pour Homme Absolu
+Jean Paul Gaultier | Scandal Homme EDP Intense => Scandal Pour Homme Intense
+Jean Paul Gaultier | Scandal Elixir => Scandal Pour Homme Elixir
+# Parfums de Marly: perfume para el pelo
+ignorar: hair parfum
+# Prada
+Prada | Paradigme Parfum => Paradigme Le Parfum
+# Ralph Lauren
+Ralph Lauren | Big Pony EDT => Big Pony 1
+Ralph Lauren | Big Pony Blue EDT => Big Pony 1
+Ralph Lauren | Polo Big Pony 1 EDT => Big Pony 1
+Ralph Lauren | Ralph Lauren Polo EDT => Polo EDT
+Ralph Lauren | Polo pour Homme EDT => Polo EDT
+Ralph Lauren | Polo Green EDT => Polo EDT
+Ralph Lauren | Polo Verde EDT => Polo EDT
+Ralph Lauren | Polo Est 67 EDT => Polo 67 EDT
+Ralph Lauren | Polo Est 67 EDP => Polo 67 EDP
+Ralph Lauren | Edtralph Lauren Polo Blue => Polo Blue EDT
+Ralph Lauren | Blue EDP => Polo Blue EDP
+Ralph Lauren | Blue Parfum => Polo Blue Parfum
+Ralph Lauren | Red Extreme EDP => Polo Red Extreme
+Ralph Lauren | Club EDP => Ralph's Club EDP
+Ralph Lauren | Ralph S Club Ralph Lauren Ralph's Club EDP => Ralph's Club EDP
+# Valentino
+Valentino | Born in Roma Coral EDT => Born in Roma Coral Fantasy Uomo
+Valentino | Born in Roma Coral Uomo EDP => Born in Roma Coral Fantasy Uomo
+Valentino | Uomo Coral Fantasy EDT => Born in Roma Coral Fantasy Uomo
+Valentino | Valentino Uomo Born in Roma Coral Fantasy EDT => Born in Roma Coral Fantasy Uomo
+Valentino | Born in Roma Uomo Purple EDT => Born in Roma Purple Melancholia Uomo
+Valentino | Born in Roma Purple Melancholia EDT => Born in Roma Purple Melancholia Uomo
+Valentino | Born in Roma Coral Fantasy EDT => Born in Roma Coral Fantasy Uomo
+Valentino | Valentino Uomo Born in Roma Purple Melancholia EDT => Born in Roma Purple Melancholia Uomo
+Valentino | Born in Roma Uomo Rendez Vous Ruby EDP => Born in Roma Ruby Uomo
+Valentino | Uomo Born in Roma Ruby EDT => Born in Roma Ruby Uomo
+Valentino | Born in Roma Green EDT => Born in Roma Green Stravaganza Uomo
+Valentino | Uomo Parfum => Born in Roma Extradose Uomo
+Valentino | Born in Roma Extradose Uomo Parfum => Born in Roma Extradose Uomo
+Valentino | Valentino Uomo Born in Roma => Born in Roma Uomo
+Valentino | Uomo EDP Intense => Uomo Intense
+# Versace
+Versace | Eros Najim EDP => Eros Najim
+Versace | Eros Najim Parfum => Eros Najim
+# YSL
+YSL | Myslf Absolu Le Parfum => MYSLF L'Absolu
+YSL | MYSLF L'Absolu Parfum => MYSLF L'Absolu
+YSL | MYSLF Parfum => MYSLF Le Parfum
+YSL | Yves Saint Laurent EDP => Y EDP
+

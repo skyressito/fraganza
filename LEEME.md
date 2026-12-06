@@ -134,11 +134,16 @@ El nombre de la derecha es el que se muestra. Tres formas:
 No importa el orden de las palabras ni si repetís la marca. Si ponés la concentración
 (`Jean Paul Gaultier | Le Male EDP => Le Male Le Parfum`), solo se aplica a esa; si no la ponés, a todas.
 
+Si una tienda dice en el título que es la versión de mujer ("Code Woman", "Scandal Elixir for Her") de un
+perfume de hombre, Fraganza la separa sola y la muestra con "for Her" al final. Las correcciones que llevan a un
+nombre de hombre ("... => Scandal Pour Homme Absolu") no se aplican a esas publicaciones de mujer.
+
 Fraganza ya une sola las variantes que solo difieren en "Homme", "pour Homme", "Uomo" o "Femme"
 cuando son del mismo género (Eros EDT = Eros pour Homme EDT), y las deja separadas si uno es
 de hombre y otro de mujer (Light Blue ≠ Light Blue pour Homme). Después corré `python3 actualizar.py --solo-pagina`.
 
 ### Se cuela algo que no es perfume (una crema, un desodorante)
+(o una imitación: las "Boos" de Farmalife están ignoradas así)
 Agregá en `correcciones.txt`:
 
 ```
@@ -221,6 +226,8 @@ Colores: paleta "Ink Navy + Pearl": azul tinta Ink Navy (#141B2D) y blanco perla
 ## Detalles de uso
 
 - Al pasar el mouse por una tarjeta, la foto se acerca un poquito.
+- **Qué foto se muestra**: se usa la foto aunque esa tienda hoy no tenga stock, y las tiendas que a veces suben la caja
+  o el neceser de regalo (El Balcón, Pigmento, Farmalife, QPoint) quedan al final de la lista de preferidas.
 - **Qué foto se muestra**: en las tarjetas, siempre la del tamaño estándar del perfume (el más cercano a 100 ml;
   la botella se diseña para ese tamaño). Entre tiendas se prefiere la foto de Rouge, Beauty24, Juleriaque, etc.,
   que suben fotos prolijas (la lista `PREFERIDAS_FOTO` está en `pagina/app.js`). En la ficha, cada tamaño muestra su foto.

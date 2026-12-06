@@ -122,7 +122,8 @@ def exportar(db: sqlite3.Connection, marcas: List[Marca], corr: Correcciones,
             corridas[tienda] = {"momento": momento, "ok": bool(ok), "cantidad": cant, "error": err}
 
     datos = {
-        "actualizado": datetime.now().isoformat(timespec="minutes"),
+        # Cuándo se trajeron los precios por última vez (no cuándo se rearmó la página)
+        "actualizado": max((c["momento"] for c in corridas.values()), default=datetime.now().isoformat(timespec="minutes"))[:16],
         "ultimaFecha": ultima_fecha,
         "marcas": [m.nombre for m in marcas],
         "tiendas": corridas,

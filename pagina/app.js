@@ -60,9 +60,10 @@
   }
 
   // De qué tienda tomar la foto: primero las que suben fotos prolijas (fondo blanco, el frasco solo);
-  // al final las que a veces suben fotos de otro producto.
-  const PREFERIDAS_FOTO = ['Rouge', 'Beauty24', 'Juleriaque', 'Fiorani', 'El Balcón', 'Shop Gallery', 'Pigmento', 'Farmalife',
-    'Get The Look', 'Simplicity', 'Farmacity', 'La Franco', 'Farmacia del Pueblo', 'Ruiz y Roca', 'Raffe', 'QPoint', 'Edition Privée'];
+  // al final las que a veces suben la caja, el neceser de regalo ("regalo por compra") o fotos de otro producto.
+  // Se usa la foto aunque esa tienda hoy no tenga stock: la foto del frasco sigue sirviendo.
+  const PREFERIDAS_FOTO = ['Rouge', 'Beauty24', 'Juleriaque', 'Fiorani', 'Farmacia del Pueblo', 'Shop Gallery', 'La Franco',
+    'Raffe', 'Ruiz y Roca', 'Farmacity', 'Simplicity', 'Get The Look', 'Lymage', 'El Balcón', 'Pigmento', 'Farmalife', 'QPoint', 'Edition Privée'];
   const rangoFoto = (t) => { const i = PREFERIDAS_FOTO.indexOf(t); return i < 0 ? 99 : i; };
   const mejorFoto = (pubs) => (pubs.filter((x) => x.imagen).sort((a, b) => rangoFoto(a.tienda) - rangoFoto(b.tienda))[0] || {}).imagen;
   // El tamaño "estándar" de un perfume: el más cercano a 100 ml (si empatan, el más grande; ej. Le Male 75/125 → 125).
@@ -96,7 +97,7 @@
         enMinimo: fechas.length >= 3 && mejor.final <= Math.min(...conPrecio),
         setBarato: setsMismoTamano.length ? menor(setsMismoTamano) : null,
         caro: tiendasDistintas > 1 ? mayor(disp) : null,
-        imagen: mejorFoto(disp) || mejorFoto(pubs) || perf.imagen,
+        imagen: mejorFoto(pubs) || perf.imagen,
       };
       botellas.push(b);
       propias.push(b);
