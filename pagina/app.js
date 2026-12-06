@@ -2,7 +2,7 @@
    FRAGANZA — la página
    Lee window.DATOS (lo arma actualizar.py en datos.js).
    Pantallas: Inicio (#/), listado con tres pestañas (#/perfumes, #/descuentos,
-   #/bajaron) y la ficha de cada perfume (#/perfume/<clave>/<ml>).
+   #/bajaron), la ficha de cada perfume (#/perfume/<clave>/<ml>) y Perfumerías (#/perfumerias).
    Solo se muestran BOTELLAS con stock. Los sets aparecen únicamente
    como aviso cuando están más baratos que la botella del mismo tamaño.
    Mi lista y los filtros se guardan en este navegador.
@@ -193,6 +193,77 @@
   // Pide a la tienda la foto en alta resolución (VTEX: /ids/123-400-400/ ; Tiendanube: -480-0)
   const fotoGrande = (url) => (url || '').replace(/\/ids\/(\d+)-400-400\//, '/ids/$1-1000-1000/').replace('-480-0.', '-1024-1024.');
   const grandesListas = new Set();
+
+  /* ── Equilibrar el tamaño de los frascos ──
+     Cada tienda saca la foto con distinto margen blanco: en unas el frasco ocupa toda la foto y en otras
+     queda chiquito en el medio. Al cargar cada foto se mide (en una copia de 64 px) dónde está el frasco,
+     y se agranda y centra para que todos ocupen más o menos lo mismo. La foto original no se toca.
+     Las medidas se guardan en el navegador para no repetir la cuenta. */
+  const LLENO = 0.86;   // qué parte del recuadro ocupa el frasco (0.86 = 86 %)
+  const ajustes = memoria.leer('ajustes2', {});
+  let esperaAjustes;
+  function medir(img) {
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!iw || !ih) return 0;
+    const N = 64, s = N / Math.max(iw, ih), w = Math.max(1, Math.round(iw * s)), h = Math.max(1, Math.round(ih * s));
+    const c = medir.lienzo || (medir.lienzo = document.createElement('canvas'));
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    let d;
+    try { d = ctx.getImageData(0, 0, w, h).data; } catch (e) { return 0; }   // la tienda no deja leer la foto: queda como está
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (d[i + 3] < 24 || (d[i] > 243 && d[i + 1] > 243 && d[i + 2] > 243)) continue;   // transparente o casi blanco = fondo
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    if (x1 < 0) return 0;
+    const r = (v) => Math.round(v * 1000) / 1000;
+    return [r(x0 / w), r(y0 / h), r((x1 + 1) / w), r((y1 + 1) / h), r(iw / ih)];
+  }
+  // Cuánto agrandar y correr la foto dentro de un recuadro de bw × bh
+  function encuadre(a, bw, bh) {
+    if (!a) return '';
+    const s0 = Math.min(bw / a[4], bh / 1), rw = a[4] * s0, rh = s0, ox = (bw - rw) / 2, oy = (bh - rh) / 2;
+    const L = ox + a[0] * rw, T = oy + a[1] * rh, R = ox + a[2] * rw, B = oy + a[3] * rh;
+    if ((R - L) / bw > 0.97 && (B - T) / bh > 0.97) return '';   // foto sin margen (ej. una foto de ambiente): se deja igual
+    const k = Math.max(0.8, Math.min(LLENO * bw / (R - L), LLENO * bh / (B - T), 2.6));
+    if (Math.abs(k - 1) < 0.03) return '';
+    const tx = (bw / 2 - (L + R) / 2) / bw * 100, ty = (bh / 2 - (T + B) / 2) / bh * 100;
+    return `scale(${k.toFixed(3)}) translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%)`;
+  }
+  // La misma foto en otro tamaño (la chica de la tarjeta y la grande de la ficha) comparte la medida
+  const claveFoto = (u) => u.replace(/\/ids\/(\d+)-\d+-\d+\//, '/ids/$1/').replace(/-\d+-\d+\.(webp|jpe?g|png)/, '.$1');
+  // Para medir se pide una copia chica aparte (así la foto que se ve nunca queda bloqueada)
+  const copiaParaMedir = (u) => (/\/ids\/\d+-\d+-\d+\//.test(u) ? u.replace(/\/ids\/(\d+)-\d+-\d+\//, '/ids/$1-120-120/')
+    : /-\d+-\d+\.(webp|jpe?g|png)/.test(u) ? u.replace(/-\d+-\d+\.(webp|jpe?g|png)/, '-240-0.$1')
+    : u + (u.includes('?') ? '&' : '?') + 'fz=1');
+  const midiendo = new Set();
+  function encuadrar(img) {
+    const a = ajustes[claveFoto(img.currentSrc || img.src)];
+    if (a !== undefined && img.clientWidth && img.clientHeight) img.style.transform = encuadre(a, img.clientWidth, img.clientHeight);
+  }
+  window.fzFoto = function (img) {
+    img.parentNode.classList.add('foto-ok');
+    const url = img.currentSrc || img.src, clave = claveFoto(url);
+    if (clave in ajustes) { encuadrar(img); return; }
+    if (midiendo.has(clave)) return;
+    midiendo.add(clave);
+    const m = new Image();
+    m.crossOrigin = 'anonymous';
+    const listo = (a) => {
+      ajustes[clave] = a; midiendo.delete(clave);
+      document.querySelectorAll('img').forEach((x) => { if (x.src && claveFoto(x.src) === clave) encuadrar(x); });
+      clearTimeout(esperaAjustes);
+      esperaAjustes = setTimeout(() => memoria.escribir('ajustes2', ajustes), 1500);
+    };
+    m.onload = () => listo(medir(m));
+    m.onerror = () => listo(0);
+    m.src = copiaParaMedir(url);
+  };
+
   function foto(url, perezosa = true, grande = false, respaldo = '') {
     if (!url) url = respaldo;
     if (!url) return '';
@@ -201,8 +272,10 @@
     const g = grande && fotoGrande(url) !== url ? ` data-grande="${esc(fotoGrande(url))}"` : '';
     const r = (respaldo && respaldo !== url ? `data-respaldo="${esc(respaldo)}"` : '') + g;
     if (g && est.fotoInicial) { url = est.fotoInicial; est.fotoInicial = null; }   // al abrir: la misma foto de la tarjeta, ya cargada
+    // Si ya la medimos antes, el encuadre va desde el principio (así no "salta" al redibujar)
+    const t = claveFoto(url) in ajustes ? encuadre(ajustes[claveFoto(url)], 1, 1) : '';
     // si la foto falla, prueba la foto principal del perfume; si también falla, no muestra nada
-    return `<img src="${esc(url)}" ${r} alt="" ${perezosa ? 'loading="lazy"' : ''} onload="this.parentNode.classList.add('foto-ok')" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
+    return `<img src="${esc(url)}" ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="transform:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
   }
 
   const miniatura = (url) => `<span class="miniatura foto-fondo">${foto(url)}</span>`;
@@ -428,6 +501,15 @@
   const porMl = (precio, ml) => `$ ${nf.format(Math.round(precio / ml))} el ml`;
 
   const unir = (lst) => (lst.length < 2 ? lst.join('') : `${lst.slice(0, -1).join(', ')} y ${lst[lst.length - 1]}`);
+  // Datos de cada perfumería que se cargan a mano en perfumerias.js (envío gratis, página de beneficios)
+  const INFO = window.PERFUMERIAS || {};
+  const envioGratisDesde = (tienda) => (INFO[tienda] && INFO[tienda].envioGratis) || null;
+  // "12 cuotas sin interés · Envío gratis" (envío gratis si el precio llega al mínimo de esa tienda)
+  function beneficiosDe(x) {
+    const e = envioGratisDesde(x.tienda);
+    const partes = [x.cuotas ? `${x.cuotas} cuotas sin interés` : '', e && x.final >= e ? 'Envío gratis' : ''].filter(Boolean);
+    return partes.length ? `<small class="pub__cuotas">${partes.join(' · ')}</small>` : '';
+  }
   const botonTienda = (x, verde) => `<a class="boton ir-tienda ${verde ? 'ir-tienda--mejor' : ''}" href="${esc(x.link)}" target="_blank" rel="noopener">Ir a ${esc(x.tienda)} ${I.flecha}</a>`;
   // Sets en stock de un perfume (una por tienda, la más barata), del más barato al más caro
   const setsDe = (p) => unaPorTienda(p.perf.pubs.filter((x) => x.presentacion === 'Set' && x.disponible));
@@ -457,7 +539,7 @@
         const mejor = mejores.includes(x);
         return `<div class="pub ${mejor ? 'pub--mejor' : ''}">
           <div class="pub__tienda"><b>${esc(x.tienda)}</b>${mejor ? ' <span class="sello sello--verde">mejor precio</span>' : ''}
-            ${x.cuotas ? `<small class="pub__cuotas">${x.cuotas} cuotas sin interés</small>` : ''}</div>
+            ${beneficiosDe(x)}</div>
           <div class="pub__precio">${descuento(x) ? `<s>${plata(x.lista)}</s>` : ''}<b>${plata(x.final)}</b><small>${porMl(x.final, b.ml)}</small></div>
           ${botonTienda(x, mejor)}</div>`;
       }).join('')}</div>
@@ -474,7 +556,7 @@
         <span class="pub__mini foto-fondo">${foto(x.imagen)}</span>
         <div class="pub__tienda"><b>${esc(x.tienda)}</b> <span class="sello sello--gris">set</span>
           <small class="pub__titulo">${esc(x.titulo)}</small>
-          ${x.cuotas ? `<small class="pub__cuotas">${x.cuotas} cuotas sin interés</small>` : ''}</div>
+          ${beneficiosDe(x)}</div>
         <div class="pub__precio">${descuento(x) ? `<s>${plata(x.lista)}</s>` : ''}<b>${plata(x.final)}</b></div>
         ${botonTienda(x, false)}</div>`).join('')}</div>`;
   }
@@ -518,6 +600,33 @@
         ${deMarca.length ? `<section class="bloque"><div class="seccion-cabeza"><h2>Más de ${esc(p.perf.marca)}</h2>
           ${deMarca.length > 8 ? `<button class="ver-todos" data-ir-marca="${esc(p.perf.marca)}">Ver los ${deMarca.length} ${I.flecha}</button>` : ''}</div>${gridPerfumes(deMarca.slice(0, 8))}</section>` : ''}
       </div>`;
+  }
+
+  /* ══════════════ PERFUMERÍAS: cada tienda, con su envío gratis y sus beneficios ══════════════ */
+  function vistaPerfumerias() {
+    const estado = DATOS.tiendas || {};
+    const lst = Object.keys(estado).map((t) => {
+      const conStock = perfumes.filter((p) => p.botellas.some((b) => b.pubs.some((x) => x.tienda === t)));
+      const pubs = botellas.flatMap((b) => b.pubs.filter((x) => x.tienda === t));
+      const web = pubs.length ? new URL(pubs[0].link).origin : null;
+      const cuotas = Math.max(0, ...pubs.map((x) => x.cuotas || 0));
+      const masBarata = botellas.filter((b) => b.pubs.length > 1 && b.mejor.tienda === t).length;
+      return { t, n: conStock.length, web, cuotas, masBarata, info: INFO[t] || {}, ok: estado[t].ok, momento: estado[t].momento };
+    }).sort((a, b) => b.n - a.n);
+    app.innerHTML = `
+      <div class="titulo"><h1>Perfumerías</h1><span class="suave">${lst.length} tiendas comparadas</span></div>
+      <p class="bajada-chica">Fraganza compara los precios de estas perfumerías. El envío gratis es el monto mínimo de compra de cada tienda y puede cambiar: confirmalo en la tienda antes de pagar.</p>
+      <div class="tiendas">${lst.map((x) => `
+        <article class="tienda">
+          <div class="tienda__cabeza"><h3>${esc(x.t)}</h3><span class="punto ${x.ok ? '' : 'punto--mal'}" title="${x.ok ? 'Consultada ' + (x.momento ? cuando(x.momento) : '') : 'Falló la última consulta'}"></span></div>
+          <p class="tienda__dato">${nf.format(x.n)} perfumes con stock${x.masBarata ? ` · la más barata en ${nf.format(x.masBarata)} frascos` : ''}</p>
+          ${x.info.envioGratis ? `<p class="tienda__envio">Envío gratis desde ${plata(x.info.envioGratis)}</p>` : '<p class="tienda__dato tenue">Envío gratis: sin datos</p>'}
+          ${x.cuotas ? `<p class="tienda__dato">Hasta ${x.cuotas} cuotas sin interés</p>` : ''}
+          <div class="tienda__enlaces">
+            ${x.web ? `<a class="abrir" href="${esc(x.web)}" target="_blank" rel="noopener">Ir a la tienda ${I.externo}</a>` : ''}
+            ${x.info.beneficios ? `<a class="abrir" href="${esc(x.info.beneficios)}" target="_blank" rel="noopener">Ver beneficios ${I.externo}</a>` : ''}
+          </div>
+        </article>`).join('')}</div>`;
   }
 
   /* ── Gráfico: el mejor precio de cada día (una sola línea) ── */
@@ -572,7 +681,7 @@
   }
 
   /* ── Navegación ──────────────────────────────────────── */
-  // Direcciones: #/ (inicio) · #/perfumes · #/descuentos · #/bajaron · #/perfume/<clave>/<ml>
+  // Direcciones: #/ (inicio) · #/perfumes · #/descuentos · #/bajaron · #/perfume/<clave>/<ml> · #/perfumerias
   const partes = () => location.hash.replace(/^#\/?/, '').split('/');
   const ruta = () => (partes()[0].split('?')[0] || 'inicio');
   const linkFicha = (clave, ml) => `#/perfume/${encodeURIComponent(clave)}${ml ? '/' + ml : ''}`;
@@ -600,6 +709,7 @@
     else if (r === 'perfumes') vistaListado('todos');
     else if (r === 'descuentos') vistaListado('descuento');
     else if (r === 'bajaron') vistaListado('bajaron');
+    else if (r === 'perfumerias') vistaPerfumerias();
     else vistaInicio();
     est.fotoInicial = null;
     if (irA != null) window.scrollTo(0, irA);

@@ -65,6 +65,11 @@ Una consulta completa a las 17 tiendas con las 17 marcas tarda unos 15 minutos.
 Editá `marcas.txt`. Si una tienda escribe la marca distinto, agregá la variante después de `:`
 (por ejemplo, `YSL: Yves Saint Laurent, Saint Laurent`).
 
+### Cambiar el envío gratis de una tienda
+
+Los montos de envío gratis y los links de beneficios están en `pagina/perfumerias.js` (se cargan a mano;
+los primeros salieron de la lista de AlPerfume del 5/12/2026). Cambiá el número de la tienda y guardá.
+
 ### Prender una tienda
 En `tiendas.txt`, borrá el `#` del principio del renglón.
 
@@ -173,11 +178,14 @@ Siempre hay **una tarjeta por perfume**, aunque cada tienda lo publique con otro
   - Los tamaños arriba, grandes. Los que no tienen stock en ninguna tienda aparecen tachados. Si hay sets en stock,
     a la derecha aparece **Set**: muestra cada set con su foto, la tienda y el nombre que le pone esa tienda.
   - Una frase con cuánto ahorrás y dónde.
-  - Cada tienda en su propio recuadro, de la más barata a la más cara, con las cuotas sin interés, el
-    **precio por ml** y el botón **Ir a [tienda]**. Las más baratas van en verde con el sello **mejor precio**
+  - Cada tienda en su propio recuadro, de la más barata a la más cara, con las cuotas sin interés, **Envío gratis**
+    (si el precio llega al mínimo de esa tienda), el **precio por ml** y el botón **Ir a [tienda]** a la derecha
+    (abajo en el celular). Las más baratas van en verde con el sello **mejor precio**
     (todas las que empatan; si todas cuestan lo mismo, ninguna lleva el sello).
   - El gráfico del mejor precio de los últimos 6 meses.
   - **Más de la línea** (ej. Sauvage EDT, EDP, Parfum, Elixir) y **Más de la marca**.
+- **Perfumerías** (`#/perfumerias`): cada tienda con cuántos perfumes tiene, en cuántos frascos es la más barata,
+  desde cuánto el envío es gratis, hasta cuántas cuotas y links a la tienda y a su página de beneficios.
 - **Mi lista**: en la ficha tocá **Seguir este perfume** (o la ☆ de una tarjeta). Muestra el precio de hoy y
   cuánto subió o bajó desde la actualización anterior.
 - **Marcas**:
@@ -209,7 +217,10 @@ Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de 
 ## Detalles de uso
 
 - Al abrir un perfume, el frasco "crece" de la tarjeta a la ficha (y vuelve al volver).
-- Al pasar el mouse por una tarjeta, la foto se acerca un poquito. El descuento va en un cartel verde sobre la foto.
+- Al pasar el mouse por una tarjeta, la foto se acerca un poquito.
+- **Fotos parejas**: cada tienda saca la foto con distinto margen blanco. La página mide dónde está el frasco
+  en cada foto y lo agranda y centra para que todos ocupen lo mismo (la foto original no se toca). Qué tan
+  grande queda se cambia en `LLENO`, en `pagina/app.js`. El descuento va en un cartel verde sobre la foto.
 - Al quitar algo de Mi lista aparece "Deshacer" durante 5 segundos.
 - En pantallas táctiles los botones chicos tienen zona de toque de 44 px; se respeta la isla y la barra del iPhone.
 - Mientras carga una foto se ve una gotita gris; la ficha arranca con la foto chica y la cambia por la grande cuando llega.

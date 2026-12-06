@@ -446,9 +446,9 @@ a.pestana { text-decoration: none; }
 
 /* Al pasar el mouse por una tarjeta, la foto se acerca un poquito */
 .carta__foto { overflow: hidden; }
-.carta__foto img { transition: transform .35s var(--curva); }
+.carta__foto img { transition: scale .35s var(--curva); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .carta:hover .carta__foto img { transform: scale(1.07); }
+  .carta:hover .carta__foto img { scale: 1.07; }
 }
 
 /* ── Ficha más grande ── */
@@ -489,4 +489,34 @@ a.pestana { text-decoration: none; }
   .pub--set { grid-template-columns: 56px minmax(0, 1fr) !important; }
   .pub--set .pub__mini { width: 56px; height: 56px; }
   .pub--set .pub__precio { grid-column: 2; text-align: left; }
+}
+
+/* ── Botón de la tienda a la derecha cuando hay lugar (abajo en el celular) ── */
+.pubs--tarjetas { container-type: inline-size; }
+@container (min-width: 500px) {
+  .pubs--tarjetas .pub, .hoja__info .pubs--tarjetas .pub { grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px 20px; }
+  .pubs--tarjetas .ir-tienda { grid-column: auto; padding: 0 20px; min-width: 150px; }
+  .pub--set { grid-template-columns: 72px minmax(0, 1fr) auto auto !important; }
+}
+
+/* ── Perfumerías ── */
+.bajada-chica { color: var(--texto-2); font-size: 14px; max-width: 64ch; margin: 8px 0 24px; text-wrap: pretty; }
+.tiendas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.tienda { background: var(--capa); border: 1px solid var(--linea); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 4px; }
+.tienda__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.tienda h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.tienda__dato { margin: 0; font-size: 13px; color: var(--texto-2); }
+.tienda__envio { margin: 0; font-size: 14px; font-weight: 500; color: var(--verde-tinta); }
+.tienda__enlaces { display: flex; gap: 16px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
+@media (max-width: 560px) { .nav a { padding-left: 8px; padding-right: 8px; } }
+/* La columna de las tiendas, un poco más ancha que la foto */
+@media (min-width: 761px) { .ficha .hoja__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .ficha .hoja__info { padding-right: 0; } }
+@container (min-width: 500px) {
+  .pubs--tarjetas .pub, .hoja__info .pubs--tarjetas .pub { grid-template-columns: minmax(150px, 1fr) auto auto; }
+}
+@container (min-width: 500px) { .pubs--tarjetas .ir-tienda { min-width: 180px; } }
+/* Celular chico: en la barra de arriba queda solo la gotita, así entran las tres secciones */
+@media (max-width: 430px) {
+  .marca-app__nombre { display: none; }
+  .nav a { padding: 6px 7px; }
 }
