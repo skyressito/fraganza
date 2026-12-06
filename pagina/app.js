@@ -414,20 +414,20 @@
       perf: p.perf, imagen: p.imagen,
       insignia: p.maxDesc ? `hasta −${pct(p.maxDesc)}` : '',
       detalleTxt: tamanosDe(p),
-      precio: `<span class="tenue desde">Desde</span> ${plata(p.desde)}`, pie: beneficiosCarta(rep.mejor),
+      precio: `<span class="tenue desde">Desde</span> ${plata(p.desde)}`,
     });
     if (ver === 'descuento') return tarjeta({
       perf: p.perf, ml: rep.ml, imagen: p.imagen, estrellaDe: rep.clave,
       insignia: `−${pct(rep.desc)} <span>(${plata(rep.ahorro)})</span>`,
       detalleTxt: `${rep.ml} ml · ${esc(rep.mejor.tienda)}`,
       extra: sellos(rep),
-      precio: plata(rep.actual), debajo: `<s>${plata(rep.mejor.lista)}</s>`, pie: beneficiosCarta(rep.mejor),
+      precio: plata(rep.actual), debajo: `<s>${plata(rep.mejor.lista)}</s>`,
     });
     return tarjeta({
       perf: p.perf, ml: rep.ml, imagen: p.imagen, estrellaDe: rep.clave,
       insignia: `▼ ${pct(rep.cambio)} <span>(${plata(rep.anterior - rep.actual)})</span>`, insigniaClase: 'insignia--baja',
       detalleTxt: `<span class="carta__linea--baja">Bajó ${cuandoBajo()}</span> · ${rep.ml} ml · ${esc(rep.mejor.tienda)}`,
-      precio: plata(rep.actual), debajo: `antes ${plata(rep.anterior)}`, pie: beneficiosCarta(rep.mejor),
+      precio: plata(rep.actual), debajo: `antes ${plata(rep.anterior)}`,
     });
   }
   const gridItems = (items, ver) => (items.length ? grilla(items.map((i) => cartaItem(i, ver))) : sinResultados);
@@ -612,12 +612,6 @@
     const e = envioGratisDesde(x.tienda);
     const partes = [x.cuotas ? `${x.cuotas} cuotas sin interés` : '', e && x.final >= e ? 'Envío gratis' : ''].filter(Boolean);
     return partes.length ? `<small class="pub__cuotas">${partes.join(' · ')}</small>` : '';
-  }
-  // En las tarjetas: "18 cuotas sin interés" y "Envío gratis" en verde, debajo del precio
-  function beneficiosCarta(x) {
-    const e = envioGratisDesde(x.tienda);
-    const partes = [x.cuotas ? `${x.cuotas} cuotas sin interés` : '', e && x.final >= e ? 'Envío gratis' : ''].filter(Boolean);
-    return partes.length ? `<div class="carta__benef">${partes.join(' · ')}</div>` : '';
   }
   const botonTienda = (x, verde) => `<a class="boton ir-tienda ${verde ? 'ir-tienda--mejor' : ''}" href="${esc(x.link)}" target="_blank" rel="noopener">Ir a ${esc(x.tienda)} ${I.flecha}</a>`;
   // Sets en stock de un perfume (una por tienda, la más barata), del más barato al más caro
