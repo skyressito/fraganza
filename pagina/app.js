@@ -62,8 +62,7 @@
   // De qué tienda tomar la foto: primero las que suben fotos prolijas (fondo blanco, el frasco solo);
   // al final las que a veces suben la caja, el neceser de regalo ("regalo por compra") o fotos de otro producto.
   // Se usa la foto aunque esa tienda hoy no tenga stock: la foto del frasco sigue sirviendo.
-  // Juleriaque va primera: tiene una foto distinta para cada tamaño (Rouge y Beauty24 a veces repiten la del más chico).
-  const PREFERIDAS_FOTO = ['Juleriaque', 'Rouge', 'Beauty24', 'Fiorani', 'Farmacia del Pueblo', 'Shop Gallery', 'La Franco',
+  const PREFERIDAS_FOTO = ['Rouge', 'Beauty24', 'Juleriaque', 'Fiorani', 'Farmacia del Pueblo', 'Shop Gallery', 'La Franco',
     'Raffe', 'Ruiz y Roca', 'Farmacity', 'Simplicity', 'Get The Look', 'Lymage', 'El Balcón', 'Pigmento', 'Farmalife', 'QPoint', 'Edition Privée'];
   const rangoFoto = (t) => { const i = PREFERIDAS_FOTO.indexOf(t); return i < 0 ? 99 : i; };
   // Cómo se elige la foto de un tamaño, en este orden:
@@ -75,9 +74,11 @@
   //   4. que tenga stock.
   const EDICION_ESPECIAL = /holiday|navidad|xmas|edici[oó]n limitada|limited|collector|regalo|gift/i;
   const mejorFoto = (pubs, todas) => {
+    // La misma foto a veces se sube con otro número pero el mismo nombre de archivo ("ll8238200c_1.jpg" en 60 y 100 ml)
+    const archivo = (u) => u.split('?')[0].split('/').pop();
     const tamanosDeFoto = {};
-    (todas || pubs).forEach((x) => { if (x.imagen) (tamanosDeFoto[x.tienda + ' ' + x.imagen] ||= new Set()).add(x.ml); });
-    const puntaje = (x) => [EDICION_ESPECIAL.test(x.titulo) ? 1 : 0, (tamanosDeFoto[x.tienda + ' ' + x.imagen] || new Set()).size > 1 ? 1 : 0, rangoFoto(x.tienda), x.disponible ? 0 : 1];
+    (todas || pubs).forEach((x) => { if (x.imagen) (tamanosDeFoto[x.tienda + ' ' + archivo(x.imagen)] ||= new Set()).add(x.ml); });
+    const puntaje = (x) => [EDICION_ESPECIAL.test(x.titulo) ? 1 : 0, (tamanosDeFoto[x.tienda + ' ' + archivo(x.imagen)] || new Set()).size > 1 ? 1 : 0, rangoFoto(x.tienda), x.disponible ? 0 : 1];
     const comparar = (a, b) => { const pa = puntaje(a), pb = puntaje(b); for (let i = 0; i < pa.length; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i]; return 0; };
     return (pubs.filter((x) => x.imagen).sort(comparar)[0] || {}).imagen;
   };

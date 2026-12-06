@@ -316,3 +316,17 @@ YSL | Libre Leau Nue => Libre L'Eau Nue
 YSL | Libre L'Eau Nue de Peau => Libre L'Eau Nue
 YSL | Libre Berry Crush Fruitee => Libre Berry Crush
 
+# ── Respuestas sobre los femeninos (6/12) ──
+# Los tres J'adore "Intense" son el mismo
+Dior | J'adore EDP Intense => J'adore Intense
+Dior | J'adore Parfum Intense => J'adore Intense
+Dior | J'adore Intense => J'adore Intense
+# "Revamp" es como llama Raffe a la versión nueva del Miss Dior EDP (mismos tamaños)
+Dior | Miss Dior Revamp => Miss Dior EDP
+# El Code de mujer: algunas tiendas lo llaman "Code Woman" y otras "Code Donna" (mismos precios)
+Armani | Code EDP => Code Donna EDP
+Armani | Code Donna EDP => Code Donna EDP
+# Le Male Strass Collector es el Le Male Collector EDT
+Jean Paul Gaultier | Le Male Strass Collector EDP => Le Male Collector EDT
+
+Armani | Code Armani Code => Code Donna EDP

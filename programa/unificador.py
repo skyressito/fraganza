@@ -281,6 +281,7 @@ DICE_MUJER = re.compile(r"\b(for her|her|woman|women|femme|mujer|donna|pour elle
 # Una corrección que lleva a un nombre de hombre ("Scandal Pour Homme Absolu") no se aplica
 # a lo que el título dice que es de mujer ("Scandal Absolu Her"): son perfumes distintos.
 NOMBRE_DE_HOMBRE = re.compile(r"\b(homme|uomo|men|him|man)\b")
+NOMBRE_DE_MUJER = re.compile(r"\b(donna|femme|woman|her|elle)\b")
 DICE_HOMBRE = re.compile(r"\b(for him|him|homme|men|man|uomo|hombre|masculino|m (?:edp|edt|parfum|elixir))\b")
 
 PALABRAS_GENERO = {"homme", "pour", "uomo", "man", "men", "him", "for", "femme", "donna", "woman", "her", "elle"}
@@ -487,6 +488,10 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
         candidatas = [e for e in unir.get((comparable(marca.nombre), _palabras_clave(marca, a["nombre"])), [])
                       if e[0] is None or e[0] == a["concentracion"]]
         titulo_c = comparable(pub["titulo"])
+        # Una corrección que lleva a un nombre de mujer ("Code Donna") solo se aplica a lo que el título
+        # dice que es de mujer ("Code Woman"); el resto ("Code EDP" de hombre) sigue como está.
+        if not DICE_MUJER.search(titulo_c):
+            candidatas = [e for e in candidatas if not NOMBRE_DE_MUJER.search(comparable(e[3]))]
         if len({bool(NOMBRE_DE_HOMBRE.search(comparable(e[3]))) for e in candidatas}) > 1:
             # Hay una corrección para la versión de hombre y otra para la de mujer del mismo nombre
             # ("Scandal EDP Intense" → Scandal Intense / Scandal Pour Homme Intense): decide el título.
