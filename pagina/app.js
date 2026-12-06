@@ -113,33 +113,6 @@
   });
   const porClave = new Map(botellas.map((b) => [b.clave, b]));
   const porPerfume = new Map(perfumes.map((p) => [p.perf.clave, p]));
-
-  /* ── Fotos elegidas a mano (pagina/fotos.js): "Marca | Nombre => link" o "Marca | Nombre | 50 ml => link" ── */
-  const fotosNoEncontradas = [];
-  (function () {
-    const normal = (t) => sinAcentos(t).replace(/\s*\|\s*/g, '|').replace(/\s+/g, ' ').trim();
-    const indice = new Map();
-    perfumes.forEach((p) => {
-      indice.set(normal(`${p.perf.marca} | ${nombreCorto(p.perf)}`), p);
-      indice.set(normal(`${p.perf.marca} | ${p.perf.nombre}`), p);
-    });
-    String(window.FOTOS_A_MANO || '').split('\n').forEach((linea) => {
-      linea = linea.trim();
-      if (!linea || linea.startsWith('#')) return;
-      const [izq, url] = linea.split('=>').map((x) => (x || '').trim());
-      if (!izq || !/^https?:\/\//.test(url || '')) { fotosNoEncontradas.push(`${linea} (falta el link de la foto o la flecha =>)`); return; }
-      const partes = izq.split('|').map((x) => x.trim());
-      const t = partes.length >= 3 && partes[partes.length - 1].match(/^(\d+)\s*ml$/i);
-      if (t) partes.pop();
-      const p = indice.get(normal(partes.join(' | ')));
-      if (!p) { fotosNoEncontradas.push(`${izq} (no encontré ese perfume)`); return; }
-      const b = t ? p.botellas.find((x) => x.ml === Number(t[1])) : p.botellas.slice().sort(porEstandar)[0];
-      if (t && !b) { fotosNoEncontradas.push(`${izq} (ese tamaño no tiene stock)`); return; }
-      if (!t) p.imagen = url;   // tarjetas
-      if (b) b.imagen = url;    // ficha de ese tamaño
-    });
-  })();
-  const enMiMac = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
   const marcas = [...new Set(perfumes.map((p) => p.perf.marca))].sort((a, b) => a.localeCompare(b));
   const tiendasConDatos = [...new Set(botellas.flatMap((b) => b.pubs.map((x) => x.tienda)))];
 
@@ -760,8 +733,6 @@
     else if (r === 'bajaron') vistaListado('bajaron');
     else if (r === 'perfumerias') vistaPerfumerias();
     else vistaInicio();
-    // Si en fotos.js hay una línea que no se entiende, se avisa arriba (solo en tu Mac, no en internet)
-    if (fotosNoEncontradas.length && enMiMac) app.insertAdjacentHTML('afterbegin', `<div class="aviso-fotos"><b>fotos.js:</b> revisá ${fotosNoEncontradas.length === 1 ? 'esta línea' : 'estas líneas'}<ul>${fotosNoEncontradas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`);
     est.fotoInicial = null;
     if (irA != null) window.scrollTo(0, irA);
     if (enfocado && $('#buscar')) { $('#buscar').focus(); $('#buscar').setSelectionRange(cursor, cursor); }

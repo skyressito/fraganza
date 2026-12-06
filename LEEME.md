@@ -65,16 +65,6 @@ Una consulta completa a las 17 tiendas con las 17 marcas tarda unos 15 minutos.
 Editá `marcas.txt`. Si una tienda escribe la marca distinto, agregá la variante después de `:`
 (por ejemplo, `YSL: Yves Saint Laurent, Saint Laurent`).
 
-### Elegir a mano la foto de un perfume
-
-Si la foto de un perfume se ve mal, abrí `pagina/fotos.js` (con TextEdit) y agregá una línea:
-
-    Marca | Nombre => link de la foto
-
-Para conseguir el link: clic derecho sobre la foto que te guste (en la tienda o en Fraganza) → "Copiar dirección
-de imagen". El nombre va como aparece en Fraganza. Para cambiar solo un tamaño: `Marca | Nombre | 50 ml => link`.
-Guardá y recargá la página. Si una línea está mal escrita, la página te avisa arriba cuál (solo en tu Mac).
-
 ### Cambiar el envío gratis de una tienda
 
 Los montos de envío gratis y los links de beneficios están en `pagina/perfumerias.js` (se cargan a mano;
