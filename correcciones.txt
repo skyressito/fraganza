@@ -330,3 +330,16 @@ Armani | Code Donna EDP => Code Donna EDP
 Jean Paul Gaultier | Le Male Strass Collector EDP => Le Male Collector EDT
 
 Armani | Code Armani Code => Code Donna EDP
+
+# ── Lymage (6/12): escribe algunos nombres distinto ──
+Valentino | Born in Rome Uomo EDP Intense => Born in Roma Uomo EDP Intense
+Valentino | Born in Rome Uomo EDT => Born in Roma Uomo EDT
+Valentino | Valentino Donna Born in Rome => Born in Roma Donna
+Valentino | Valentino Donna Born in Rome Extradose EDP => Born in Roma Extradose Donna
+Valentino | Valentino Donna Born in Rome Intense => Born in Roma Donna EDP Intense
+YSL | Myself Ysl => MYSLF EDP
+YSL | Libre Intense => Libre EDP Intense
+Dior | Miss Dior 2026 => Miss Dior EDP
+Dolce & Gabbana | Devotion Intense => Devotion EDP Intense
+Givenchy | L'Interdit Le Parfum => L'Interdit Parfum
+
