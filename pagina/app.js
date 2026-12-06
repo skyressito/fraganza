@@ -59,6 +59,16 @@
     return s;
   }
 
+  // De qué tienda tomar la foto: primero las que suben fotos prolijas (fondo blanco, el frasco solo);
+  // al final las que a veces suben fotos de otro producto.
+  const PREFERIDAS_FOTO = ['Rouge', 'Beauty24', 'Juleriaque', 'Fiorani', 'El Balcón', 'Shop Gallery', 'Pigmento', 'Farmalife',
+    'Get The Look', 'Simplicity', 'Farmacity', 'La Franco', 'Farmacia del Pueblo', 'Ruiz y Roca', 'Raffe', 'QPoint', 'Edition Privée'];
+  const rangoFoto = (t) => { const i = PREFERIDAS_FOTO.indexOf(t); return i < 0 ? 99 : i; };
+  const mejorFoto = (pubs) => (pubs.filter((x) => x.imagen).sort((a, b) => rangoFoto(a.tienda) - rangoFoto(b.tienda))[0] || {}).imagen;
+  // El tamaño "estándar" de un perfume: el más cercano a 100 ml (si empatan, el más grande; ej. Le Male 75/125 → 125).
+  // La botella se diseña para ese tamaño; las de 50 ml o menos suelen ser versiones achicadas.
+  const porEstandar = (a, b) => Math.abs(a.ml - 100) - Math.abs(b.ml - 100) || b.ml - a.ml;
+
   // BOTELLA = un perfume en un tamaño (ej. Sauvage EDP 100 ml), con el mejor precio entre tiendas.
   const botellas = [];
   const perfumes = [];
@@ -86,7 +96,7 @@
         enMinimo: fechas.length >= 3 && mejor.final <= Math.min(...conPrecio),
         setBarato: setsMismoTamano.length ? menor(setsMismoTamano) : null,
         caro: tiendasDistintas > 1 ? mayor(disp) : null,
-        imagen: mejor.imagen || perf.imagen,
+        imagen: mejorFoto(disp) || mejorFoto(pubs) || perf.imagen,
       };
       botellas.push(b);
       propias.push(b);
@@ -97,7 +107,7 @@
       perf, botellas: propias, agotados: agotados.sort((a, b) => a - b),
       desde: Math.min(...propias.map((b) => b.actual)),
       maxDesc: Math.max(...propias.map((b) => b.desc)),
-      imagen: (propias.find((b) => b.imagen) || {}).imagen || perf.imagen,
+      imagen: (propias.slice().sort(porEstandar).find((b) => b.imagen) || {}).imagen || perf.imagen,   // foto del tamaño estándar
       buscar: sinAcentos(`${perf.marca} ${perf.nombre} ${abreviar(perf.concentracion)}`),
     });
   });
@@ -358,14 +368,14 @@
       precio: `<span class="tenue desde">Desde</span> ${plata(p.desde)}`,
     });
     if (ver === 'descuento') return tarjeta({
-      perf: p.perf, ml: rep.ml, imagen: rep.imagen, estrellaDe: rep.clave,
+      perf: p.perf, ml: rep.ml, imagen: p.imagen, estrellaDe: rep.clave,
       insignia: `−${pct(rep.desc)} <span>(${plata(rep.ahorro)})</span>`,
       detalleTxt: tamanosDe(p),
       extra: `<div class="carta__linea">${rep.ml} ml · ${esc(rep.mejor.tienda)}</div>${sellos(rep)}`,
       precio: plata(rep.actual), debajo: `<s>${plata(rep.mejor.lista)}</s>`,
     });
     return tarjeta({
-      perf: p.perf, ml: rep.ml, imagen: rep.imagen, estrellaDe: rep.clave,
+      perf: p.perf, ml: rep.ml, imagen: p.imagen, estrellaDe: rep.clave,
       insignia: `▼ ${pct(rep.cambio)} <span>(${plata(rep.anterior - rep.actual)})</span>`, insigniaClase: 'insignia--baja',
       detalleTxt: tamanosDe(p),
       extra: `<div class="carta__linea carta__linea--baja">Bajó ${cuandoBajo()} · ${rep.ml} ml · ${esc(rep.mejor.tienda)}</div>`,

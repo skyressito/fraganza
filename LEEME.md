@@ -218,6 +218,9 @@ Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de 
 
 - Al abrir un perfume, el frasco "crece" de la tarjeta a la ficha (y vuelve al volver).
 - Al pasar el mouse por una tarjeta, la foto se acerca un poquito.
+- **Qué foto se muestra**: en las tarjetas, siempre la del tamaño estándar del perfume (el más cercano a 100 ml;
+  la botella se diseña para ese tamaño). Entre tiendas se prefiere la foto de Rouge, Beauty24, Juleriaque, etc.,
+  que suben fotos prolijas (la lista `PREFERIDAS_FOTO` está en `pagina/app.js`). En la ficha, cada tamaño muestra su foto.
 - **Fotos parejas**: cada tienda saca la foto con distinto margen blanco. La página mide dónde está el frasco
   en cada foto y lo agranda y centra para que todos ocupen lo mismo (la foto original no se toca). Qué tan
   grande queda se cambia en `LLENO`, en `pagina/app.js`. El descuento va en un cartel verde sobre la foto.
