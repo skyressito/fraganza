@@ -4,6 +4,8 @@
 [build]
   publish = "pagina"
   command = ""
+  # No volver a publicar en Netlify: la redirección ya quedó publicada y cada publicación gasta créditos.
+  ignore = "exit 0"
 
 [[redirects]]
   from = "/*"
