@@ -1,0 +1,4 @@
+# Netlify publica la carpeta "pagina" tal cual (no hay que compilar nada).
+[build]
+  publish = "pagina"
+  command = ""

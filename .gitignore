@@ -1,7 +1,6 @@
-# Lo que NO se guarda en el historial de versiones:
-# los precios cambian todos los días y se regeneran solos con "Actualizar precios".
-datos/
-pagina/datos.js
+# Lo que NO se guarda en el historial de versiones.
+# (Los precios —datos/precios.db y pagina/datos.js— SÍ se guardan: así la actualización
+#  automática de GitHub conserva el historial de precios y Netlify publica lo último.)
 # Archivos que crean la Mac y Python
 .DS_Store
 __pycache__/
