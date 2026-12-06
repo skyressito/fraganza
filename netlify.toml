@@ -1,4 +1,12 @@
-# Netlify publica la carpeta "pagina" tal cual (no hay que compilar nada).
+# La página se mudó a GitHub Pages: https://skyressito.github.io/perfumetro/
+# (en el plan gratis de Netlify cada publicación gasta créditos y con 2 actualizaciones por día no alcanzaban).
+# Este archivo solo hace que el link viejo de Netlify mande al nuevo.
 [build]
   publish = "pagina"
   command = ""
+
+[[redirects]]
+  from = "/*"
+  to = "https://skyressito.github.io/perfumetro/:splat"
+  status = 301
+  force = true
