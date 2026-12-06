@@ -626,3 +626,19 @@ img.sin-medir { opacity: 0; }
 @media (max-width: 560px) {
   .grilla, .grilla--5 { grid-template-columns: 1fr 1fr; gap: 12px; }
 }
+
+/* Inicio: solo el buscador, bien grande, y los dos accesos debajo */
+.hero { padding: 64px 0 56px; }
+.hero .buscador { max-width: 760px; }
+.hero .buscador--grande input { height: 72px; font-size: 20px; padding-left: 60px; padding-right: 140px; }
+.hero .buscador--grande svg { left: 24px; width: 22px; height: 22px; }
+.hero .buscador--grande .buscador__boton { right: 9px; height: calc(100% - 18px); padding: 0 32px; font-size: 16px; }
+.hero .accesos { max-width: 760px; margin-top: 16px; }
+.acceso { padding: 18px 22px; }
+.acceso svg { grid-row: auto; }
+@media (max-width: 560px) {
+  .hero { padding: 32px 0 28px; }
+  .hero .buscador--grande input { height: 60px; font-size: 17px; padding-left: 48px; padding-right: 112px; }
+  .hero .buscador--grande svg { left: 18px; }
+  .hero .buscador--grande .buscador__boton { padding: 0 18px; font-size: 15px; height: calc(100% - 14px); right: 7px; }
+}

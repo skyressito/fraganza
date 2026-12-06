@@ -162,7 +162,7 @@ y el nombre de Fraganza, más los accesos a perfumes y descuentos. Siempre hay *
 tienda lo publique con otro nombre.
 
 - **Inicio** (`#/`):
-  - Una franja arriba con el **buscador**: los resultados aparecen recién al tocar **Buscar** (o Enter).
+  - Una franja arriba con el **buscador** grande, sin textos: los resultados aparecen recién al tocar **Buscar** (o Enter).
     Busca en todas las marcas, sin usar los filtros del listado.
   - Dos accesos: **Explorar perfumes** y **Ver todos los descuentos**.
   - **Bajaron hoy**: los que más bajaron de precio desde la actualización anterior (los que subieron no se muestran).
@@ -171,7 +171,7 @@ tienda lo publique con otro nombre.
   - **Mi lista**, si tenés perfumes guardados.
 - **Listado**: filtros a la izquierda (en el celular, con el botón **Filtros**):
   - **Mostrar**: Todos (`#/perfumes`), En descuento (`#/descuentos`) o Bajaron de precio (`#/bajaron`).
-  - **Género**, **Marca**, **Tamaño** y **Concentración**. Los filtros puestos aparecen arriba como pastillas;
+  - **Género**, **Marca** y **Tamaño**. Los filtros puestos aparecen arriba como pastillas;
     cada una se saca con su ✕, o todas con **Borrar todo**.
   - **Ordenar por**: mayor baja en % o en $, mayor descuento, mayor ahorro en $, precio de menor a mayor o al revés,
     menor precio por ml y marca (A–Z). Cada pestaña se acuerda de cómo la ordenaste.

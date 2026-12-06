@@ -125,14 +125,13 @@
     marcas: g.marcas || [],
     generos: g.generos || GENEROS_POR_DEFECTO.slice(),
     tamanos: g.tamanos || [],   // filtro de tamaño del listado (ej. [100])
-    concs: g.concs || [],       // filtro de concentración (ej. ['EDP'])
     orden: g.orden || {},   // cómo ordenaste cada pestaña del listado
     limite: POR_PAGINA,
     filtrosAbiertos: false,   // en el celular, si se ven los filtros
     todasLasTiendas: false,   // en la ficha, si se ven todas las perfumerías o solo las 3 más baratas
     rango: 'todo',            // en la ficha, cuánto tiempo muestra el gráfico
   };
-  const guardarFiltros = () => memoria.escribir('filtros3', { marcas: est.marcas, generos: est.generos, tamanos: est.tamanos, concs: est.concs, orden: est.orden });
+  const guardarFiltros = () => memoria.escribir('filtros3', { marcas: est.marcas, generos: est.generos, tamanos: est.tamanos, orden: est.orden });
 
   // Mi lista: [{clave}] — clave = "perfume::ml|Botella"
   let lista = memoria.leer('lista', []);
@@ -319,7 +318,7 @@
   // En el inicio la búsqueda no usa el filtro de marcas (ese filtro solo se ve en el listado).
   const pasaFiltros = (perf, texto, conGenero = true, conMarcas = true) => {
     const q = sinAcentos(est.q).trim().split(/\s+/).filter(Boolean);
-    return q.every((w) => texto.includes(w)) && (!conMarcas || ((!est.marcas.length || est.marcas.includes(perf.marca)) && (!est.concs.length || est.concs.includes(concDe(perf))))) && (!conGenero || pasaGenero(perf));
+    return q.every((w) => texto.includes(w)) && (!conMarcas || (!est.marcas.length || est.marcas.includes(perf.marca))) && (!conGenero || pasaGenero(perf));
   };
   const textoDe = (perf) => porPerfume.get(perf.clave).buscar;
   const botonMas = (total) => (total > est.limite ? `<div class="mas"><button class="boton" data-mas>Mostrar más <span class="tenue num">${est.limite}/${total}</span></button></div>` : '');
@@ -433,7 +432,6 @@
   function vistaInicio() {
     const q = est.q.trim();
     const deGenero = perfumes.filter((p) => pasaGenero(p.perf));
-    const nDesc = itemsDe('descuento', deGenero).length;
     let cuerpo;
     if (q) {
       const lst = perfumes.filter((p) => pasaFiltros(p.perf, p.buscar, true, false)).sort((a, b) => a.perf.marca.localeCompare(b.perf.marca) || a.perf.nombre.localeCompare(b.perf.nombre));
@@ -456,12 +454,10 @@
     }
     app.innerHTML = `
       <section class="hero">
-        <p class="hero__antetitulo">${tiendasConDatos.length} perfumerías en un solo lugar</p>
-        <h1 class="hero__titulo">El mejor precio de tu perfume</h1>
-        ${buscador('Ej.: Sauvage, Le Male, Bleu de Chanel', true)}
+        ${buscador('', true)}
         <div class="accesos">
-          <a class="acceso" href="#/perfumes"><b>Explorar perfumes</b><span>${nf.format(deGenero.length)} con stock</span>${I.flecha}</a>
-          <a class="acceso" href="#/descuentos"><b>Ver todos los descuentos</b><span>${nf.format(nDesc)} rebajados hoy</span>${I.flecha}</a>
+          <a class="acceso" href="#/perfumes"><b>Explorar perfumes</b>${I.flecha}</a>
+          <a class="acceso" href="#/descuentos"><b>Ver todos los descuentos</b>${I.flecha}</a>
         </div>
       </section>
       ${cuerpo}`;
@@ -493,13 +489,7 @@
   };
   const GENEROS = ['Masculino', 'Femenino', 'Unisex'];
   const TAMANOS = [...new Set(botellas.map((b) => b.ml))].filter((ml) => botellas.filter((b) => b.ml === ml).length >= 5).sort((a, b) => a - b);
-  const concDe = (perf) => (perf.concentracion ? abreviar(perf.concentracion) : 'Sin dato');
-  const CONCENTRACIONES = (() => {
-    const n = {};
-    perfumes.forEach((p) => { const c = concDe(p.perf); n[c] = (n[c] || 0) + 1; });
-    return Object.keys(n).filter((c) => c !== 'Sin dato' && n[c] >= 3).sort((a, b) => n[b] - n[a]);
-  })();
-  const cuantosFiltros = () => est.marcas.length + est.tamanos.length + est.concs.length + (est.generos.join() !== GENEROS_POR_DEFECTO.join() ? 1 : 0);
+  const cuantosFiltros = () => est.marcas.length + est.tamanos.length + (est.generos.join() !== GENEROS_POR_DEFECTO.join() ? 1 : 0);
 
   function lateral(ver, cuentas) {
     const caja = (grupo, v, etiqueta, act) => `<label class="casilla"><input type="checkbox" data-grupo="${grupo}" data-valor="${esc(v)}" ${act ? 'checked' : ''}><span>${esc(etiqueta)}</span></label>`;
@@ -509,7 +499,6 @@
       ${grupo('Género', GENEROS.map((x) => caja('generos', x, x, est.generos.includes(x))).join(''))}
       ${grupo(`Marca${est.marcas.length ? ` <span class="cuenta">${est.marcas.length}</span>` : ''}`, `<div class="filtro__lista">${marcas.map((m) => caja('marcas', m, m, est.marcas.includes(m))).join('')}</div>`)}
       ${grupo(`Tamaño${est.tamanos.length ? ` <span class="cuenta">${est.tamanos.length}</span>` : ''}`, `<div class="filtro__chips">${TAMANOS.map((ml) => `<button class="chip ${est.tamanos.includes(ml) ? 'activo' : ''}" data-grupo="tamanos" data-valor="${ml}">${ml} ml</button>`).join('')}</div>`, est.tamanos.length > 0)}
-      ${grupo(`Concentración${est.concs.length ? ` <span class="cuenta">${est.concs.length}</span>` : ''}`, CONCENTRACIONES.map((c) => caja('concs', c, c, est.concs.includes(c))).join(''), est.concs.length > 0)}
     </aside>`;
   }
 
@@ -525,7 +514,6 @@
       ...(est.generos.join() !== GENEROS_POR_DEFECTO.join() ? est.generos.map((x) => `<button class="pastilla" data-grupo="generos" data-valor="${esc(x)}">${esc(x)} ${I.x}</button>`) : []),
       ...est.marcas.map((m) => `<button class="pastilla" data-grupo="marcas" data-valor="${esc(m)}">${esc(m)} ${I.x}</button>`),
       ...est.tamanos.map((ml) => `<button class="pastilla" data-grupo="tamanos" data-valor="${ml}">${ml} ml ${I.x}</button>`),
-      ...est.concs.map((c) => `<button class="pastilla" data-grupo="concs" data-valor="${esc(c)}">${esc(c)} ${I.x}</button>`),
     ];
     app.innerHTML = `
       <div class="titulo"><h1>${VISTAS[ver].titulo}</h1></div>
@@ -829,7 +817,7 @@
   });
 
   /* ── Clics, teclas y campos ──────────────────────────── */
-  // Prende o apaga un valor de un filtro (marcas, géneros, tamaños, concentraciones)
+  // Prende o apaga un valor de un filtro (marcas, géneros, tamaños)
   function alternarFiltro(grupo, valor) {
     const v = grupo === 'tamanos' ? Number(valor) : valor;
     est[grupo] = est[grupo].includes(v) ? est[grupo].filter((x) => x !== v) : est[grupo].concat(v);
@@ -849,7 +837,7 @@
     if ('borrarBusqueda' in d) { est.q = ''; est.limite = POR_PAGINA; dibujar(); return; }
     if ('volver' in d) { volver(); return; }
     if (d.grupo) { alternarFiltro(d.grupo, d.valor); return; }
-    if ('limpiar' in d) { est.marcas = []; est.tamanos = []; est.concs = []; est.q = ''; est.generos = GENEROS_POR_DEFECTO.slice(); guardarFiltros(); dibujar(); return; }
+    if ('limpiar' in d) { est.marcas = []; est.tamanos = []; est.q = ''; est.generos = GENEROS_POR_DEFECTO.slice(); guardarFiltros(); dibujar(); return; }
     if ('todosGeneros' in d) { est.generos = []; guardarFiltros(); dibujar(); return; }
     if ('mas' in d) { est.limite += POR_PAGINA; dibujar(); return; }
     if (d.irMarca) { est.marcas = [d.irMarca]; est.q = ''; guardarFiltros(); location.hash = '#/perfumes'; return; }
