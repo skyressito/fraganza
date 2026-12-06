@@ -657,3 +657,45 @@ img.sin-medir { opacity: 0; }
 .carta__precio b { color: var(--texto); }
 .marca-app svg { color: var(--acento); }
 .boton--acento:hover { opacity: .88; }
+
+/* ═════════ Menos plano: fotos en perla, títulos con serifa y profundidad ═════════ */
+
+/* A · Fotos sobre Pearl White: el blanco de cada foto se funde con el fondo perla (multiply),
+   así todas se ven de una misma familia, como el beige de AlPerfume */
+:root { --perla: #f4f1ea; }
+.foto-fondo, .ficha .hoja__foto, .ficha__izq .hoja__foto { background-color: var(--perla); }
+.foto-fondo img { mix-blend-mode: multiply; }
+.foto-fondo:not(.foto-ok) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c3.6 4.6 6.5 8.3 6.5 11.7a6.5 6.5 0 0 1-13 0c0-3.4 2.9-7.1 6.5-11.7z' fill='%23dcd6ca'/%3E%3C/svg%3E"); }
+.carta__foto { border-bottom: 0; }
+.carta__estrella { background: rgba(255, 253, 248, .85); }
+
+/* B · Letra con serifa (Fraunces) para títulos y nombres de perfumes */
+:root { --serif: "Fraunces", Georgia, "Times New Roman", serif; }
+.carta__nombre, .seccion-cabeza h2, .titulo h1, .ficha__der h1, .historial h2, .tienda h3 {
+  font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; font-optical-sizing: auto;
+}
+.carta__nombre { font-weight: 500; font-size: 17px; line-height: 1.2; }
+.seccion-cabeza h2 { font-size: 30px; }
+.titulo h1 { font-size: 38px; }
+.ficha__der h1 { font-size: 52px; letter-spacing: -0.02em; }
+.historial h2 { font-size: 24px; }
+.tienda h3 { font-size: 20px; }
+@media (max-width: 560px) {
+  .carta__nombre { font-size: 15px; }
+  .seccion-cabeza h2 { font-size: 24px; }
+  .titulo h1 { font-size: 30px; }
+  .ficha__der h1 { font-size: 34px; }
+}
+
+/* C · Profundidad: tarjetas un poco más claras que el fondo, que "flotan" con una sombra suave */
+:root { --sombra-carta: 0 1px 2px rgba(20, 27, 45, .06), 0 8px 20px rgba(20, 27, 45, .07); --sombra-alta: 0 2px 4px rgba(20, 27, 45, .08), 0 16px 32px rgba(20, 27, 45, .12); --brillo-borde: inset 0 1px 0 rgba(255, 255, 255, .7); }
+:root[data-theme="dark"] { --capa: #1d2641; --sombra-carta: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 24px rgba(0, 0, 0, .35); --sombra-alta: 0 2px 6px rgba(0, 0, 0, .4), 0 18px 36px rgba(0, 0, 0, .45); --brillo-borde: inset 0 1px 0 rgba(255, 255, 255, .06); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --capa: #1d2641; --sombra-carta: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 24px rgba(0, 0, 0, .35); --sombra-alta: 0 2px 6px rgba(0, 0, 0, .4), 0 18px 36px rgba(0, 0, 0, .45); --brillo-borde: inset 0 1px 0 rgba(255, 255, 255, .06); } }
+.carta, .pubs--tarjetas .pub, .historial, .tienda, .acceso, .tarjeta {
+  box-shadow: var(--sombra-carta), var(--brillo-borde);
+}
+.carta { transition: transform .25s var(--curva), box-shadow .25s var(--curva), border-color .15s var(--curva); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carta:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta), var(--brillo-borde); }
+  .acceso:hover { box-shadow: var(--sombra-alta), var(--brillo-borde); }
+}
