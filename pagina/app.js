@@ -62,10 +62,25 @@
   // De qué tienda tomar la foto: primero las que suben fotos prolijas (fondo blanco, el frasco solo);
   // al final las que a veces suben la caja, el neceser de regalo ("regalo por compra") o fotos de otro producto.
   // Se usa la foto aunque esa tienda hoy no tenga stock: la foto del frasco sigue sirviendo.
-  const PREFERIDAS_FOTO = ['Rouge', 'Beauty24', 'Juleriaque', 'Fiorani', 'Farmacia del Pueblo', 'Shop Gallery', 'La Franco',
+  // Juleriaque va primera: tiene una foto distinta para cada tamaño (Rouge y Beauty24 a veces repiten la del más chico).
+  const PREFERIDAS_FOTO = ['Juleriaque', 'Rouge', 'Beauty24', 'Fiorani', 'Farmacia del Pueblo', 'Shop Gallery', 'La Franco',
     'Raffe', 'Ruiz y Roca', 'Farmacity', 'Simplicity', 'Get The Look', 'Lymage', 'El Balcón', 'Pigmento', 'Farmalife', 'QPoint', 'Edition Privée'];
   const rangoFoto = (t) => { const i = PREFERIDAS_FOTO.indexOf(t); return i < 0 ? 99 : i; };
-  const mejorFoto = (pubs) => (pubs.filter((x) => x.imagen).sort((a, b) => rangoFoto(a.tienda) - rangoFoto(b.tienda))[0] || {}).imagen;
+  // Cómo se elige la foto de un tamaño, en este orden:
+  //   1. que la publicación no sea una edición especial (Holiday, Navidad, edición limitada, collector...),
+  //      porque esas suelen mostrar la caja de regalo;
+  //   2. que la tienda no use esa misma foto para otros tamaños (Rouge pone la foto del de 60 ml también en el
+  //      de 100 ml: es una foto genérica, no la del frasco de ese tamaño);
+  //   3. la tienda (PREFERIDAS_FOTO);
+  //   4. que tenga stock.
+  const EDICION_ESPECIAL = /holiday|navidad|xmas|edici[oó]n limitada|limited|collector|regalo|gift/i;
+  const mejorFoto = (pubs, todas) => {
+    const tamanosDeFoto = {};
+    (todas || pubs).forEach((x) => { if (x.imagen) (tamanosDeFoto[x.tienda + ' ' + x.imagen] ||= new Set()).add(x.ml); });
+    const puntaje = (x) => [EDICION_ESPECIAL.test(x.titulo) ? 1 : 0, (tamanosDeFoto[x.tienda + ' ' + x.imagen] || new Set()).size > 1 ? 1 : 0, rangoFoto(x.tienda), x.disponible ? 0 : 1];
+    const comparar = (a, b) => { const pa = puntaje(a), pb = puntaje(b); for (let i = 0; i < pa.length; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i]; return 0; };
+    return (pubs.filter((x) => x.imagen).sort(comparar)[0] || {}).imagen;
+  };
   // El tamaño "estándar" de un perfume: el más cercano a 100 ml (si empatan, el más grande; ej. Le Male 75/125 → 125).
   // La botella se diseña para ese tamaño; las de 50 ml o menos suelen ser versiones achicadas.
   const porEstandar = (a, b) => Math.abs(a.ml - 100) - Math.abs(b.ml - 100) || b.ml - a.ml;
@@ -97,7 +112,7 @@
         enMinimo: fechas.length >= 3 && mejor.final <= Math.min(...conPrecio),
         setBarato: setsMismoTamano.length ? menor(setsMismoTamano) : null,
         caro: tiendasDistintas > 1 ? mayor(disp) : null,
-        imagen: mejorFoto(pubs) || perf.imagen,
+        imagen: mejorFoto(pubs, perf.pubs.filter((x) => x.presentacion === 'Botella')) || perf.imagen,
       };
       botellas.push(b);
       propias.push(b);

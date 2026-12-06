@@ -161,7 +161,11 @@ def obtener(tienda: Tienda, marcas: List[Marca]) -> List[dict]:
 
 def _publicaciones_de(tienda: Tienda, marca: Marca, p: dict, nombre: str) -> List[dict]:
     categorias = " ".join(_texto(c.get("name")) if isinstance(c, dict) else str(c) for c in p.get("categories") or [])
-    imagen = ((p.get("images") or [{}])[0].get("src") or "").replace("-1024-1024", "-480-0")
+    # Se saltean las fotos de promoción ("regalo por compra", neceser, caja) si hay otra del frasco solo
+    fotos = [im for im in (p.get("images") or []) if im.get("src")]
+    buena = next((im for im in fotos if not re.search(r"plantilla|regalo|promo|banner|kit|neceser|pouch|bolso|gift|navidad|holiday",
+                                                     f"{im.get('alt') or ''} {im.get('src')}", re.I)), fotos[0] if fotos else {})
+    imagen = (buena.get("src") or "").replace("-1024-1024", "-480-0")
     salida = []
     for v in p.get("variants") or []:
         final = float(v.get("price") or 0)

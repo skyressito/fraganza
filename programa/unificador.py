@@ -167,6 +167,11 @@ def _genero(titulo: str, pistas: str) -> str:
             return "Masculino"
         if re.search(r"femen|mujer|\bwomen\b|\bher\b|femme|\bwoman\b", t):
             return "Femenino"
+        # Raffe marca el género con una letra: "LA BELLE INTENSE W EDP", "BOSS GREEN M EDT"
+        if re.search(r"\bw (?:edp|edt|parfum|elixir)\b", t):
+            return "Femenino"
+        if re.search(r"\bm (?:edp|edt|parfum|elixir)\b", t):
+            return "Masculino"
     return ""
 
 
@@ -272,7 +277,7 @@ def _clave(marca: Marca, nombre: str, conc: str) -> str:
 
 
 # El título dice que es de mujer (no alcanza con la categoría de la tienda, que a veces está mal)
-DICE_MUJER = re.compile(r"\b(for her|her|woman|women|femme|mujer|donna|pour elle|w)\b")
+DICE_MUJER = re.compile(r"\b(for her|her|woman|women|femme|mujer|donna|pour elle|femenin[oa]|w)\b")
 # Una corrección que lleva a un nombre de hombre ("Scandal Pour Homme Absolu") no se aplica
 # a lo que el título dice que es de mujer ("Scandal Absolu Her"): son perfumes distintos.
 NOMBRE_DE_HOMBRE = re.compile(r"\b(homme|uomo|men|him|man)\b")
@@ -319,7 +324,8 @@ def _separar(texto: str):
     if "leparfum" in t:
         return re.sub(r"\s+", " ", t).strip(), ""
     conc, t = _concentracion(t)
-    if conc and re.search(r"\bintense\b|\bintenso\b", t):
+    # igual que en analizar(): "Intense" se suma solo a EDP, EDT y Parfum ("Bottled Intense Elixir" es un Elixir)
+    if conc in ("Eau de Parfum", "Eau de Toilette", "Parfum") and re.search(r"\bintense\b|\bintenso\b", t):
         conc += " Intense"
         t = re.sub(r"\bintense\b|\bintenso\b", " ", t)
     return re.sub(r"\s+", " ", t).strip(), conc
@@ -460,6 +466,11 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
             unir.setdefault((comparable(m.nombre), _palabras_clave(m, nombre_izq)), []).append(
                 (conc_izq, nombre_der, conc_der, correcto.strip(), fijo))
 
+    # Las correcciones que dicen la concentración van antes que las generales del mismo nombre
+    # ("Born in Roma Uomo EDP => ..." antes que "Valentino Uomo Born in Roma => ...").
+    for lista_c in unir.values():
+        lista_c.sort(key=lambda e: e[0] is None)
+
     for pub in pubs:
         marca = por_nombre.get(pub["marca"])
         if marca is None:
@@ -470,6 +481,8 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
         if a is None:
             continue
         mostrar = None
+        if not a["nombre"]:
+            a["nombre"] = minusculas(marca.nombre)   # "Intenso EDP": el nombre es la marca
         for conc_izq, nombre_der, conc_der, texto, fijo in unir.get((comparable(marca.nombre), _palabras_clave(marca, a["nombre"])), []):
             if NOMBRE_DE_HOMBRE.search(comparable(texto)) and DICE_MUJER.search(comparable(pub["titulo"])):
                 continue

@@ -92,8 +92,8 @@ Hugo Boss | The Scent Hugo Boss The Scent Intemse EDP Intense => Boss The Scent 
 Hugo Boss | Bottled Absolu EDP => Boss Bottled Absolu
 Hugo Boss | Bottled Absolu Parfum => Boss Bottled Absolu
 Hugo Boss | Bottled Absolu Parfum Intense => Boss Bottled Absolu
-Hugo Boss | Hugo Boss EDP Intense => Hugo EDP Intense
-Hugo Boss | Hugo Boss EDT => Hugo EDT
+Hugo Boss | Hugo Boss EDP Intense => Hugo Intense
+Hugo Boss | Hugo Boss EDT => Hugo Man EDT
 Hugo Boss | Boss Bottled Beyond EDT => Boss Bottled Beyond EDT Intense
 # Farmalife vende imitaciones con etiqueta "BOOS" (no son Hugo Boss)
 ignorar: boos
@@ -164,7 +164,7 @@ Valentino | Born in Roma Green EDT => Born in Roma Green Stravaganza Uomo
 Valentino | Uomo Parfum => Born in Roma Extradose Uomo
 Valentino | Born in Roma Extradose Uomo Parfum => Born in Roma Extradose Uomo
 Valentino | Valentino Uomo Born in Roma => Born in Roma Uomo
-Valentino | Uomo EDP Intense => Uomo Intense
+Valentino | Uomo EDP Intense => Born in Roma Uomo EDP Intense
 # Versace
 Versace | Eros Najim EDP => Eros Najim
 Versace | Eros Najim Parfum => Eros Najim
@@ -174,3 +174,28 @@ YSL | MYSLF L'Absolu Parfum => MYSLF L'Absolu
 YSL | MYSLF Parfum => MYSLF Le Parfum
 YSL | Yves Saint Laurent EDP => Y EDP
 
+# ── Segunda tanda de hombre (6/12) ──
+# Dolce & Gabbana: "DG PH Intenso", "Intenso EDP" e "Intenso pour Homme" son el mismo
+Dolce & Gabbana | Dg Ph EDP Intense => Intenso pour Homme
+Dolce & Gabbana | Dolce Gabbana EDP Intense => Intenso pour Homme
+Dolce & Gabbana | Dolce&Gabbana pour Homme EDP Intense => Intenso pour Homme
+# Hugo Boss (comparado con Perfumetto)
+Hugo Boss | Hugo EDP Intense => Hugo Intense
+Hugo Boss | Hugo EDT => Hugo Man EDT
+Hugo Boss | Green EDT => Hugo Man EDT
+Hugo Boss | Hugo Superman EDP => Hugo X Superman
+Hugo Boss | Hugo X Superman EDP => Hugo X Superman
+Hugo Boss | Boss Bottled Intense Elixir => Boss Bottled Elixir
+Hugo Boss | The Scent Intense Elixir => Boss The Scent Elixir
+Hugo Boss | Boss The Scent Parfum Intense => Boss The Scent Elixir
+Hugo Boss | Boss The Scent Elixir => Boss The Scent Elixir
+Hugo Boss | Boss Bottled Unlimit EDT => Boss Bottled Unlimited EDT
+# Jean Paul Gaultier: La Belle EDP Intense es La Belle Le Parfum (de mujer)
+Jean Paul Gaultier | La Belle EDP Intense => La Belle Le Parfum
+Jean Paul Gaultier | La Belle J P Gaultier La Belle EDP Intense => La Belle Le Parfum
+# Valentino: por precio, el "EDP" de QPoint y el "Parfum" de El Balcón son el EDT
+Valentino | Born in Roma Uomo EDP => Born in Roma Uomo EDT
+Valentino | Born in Roma Uomo Parfum => Born in Roma Uomo EDT
+# Versace: QPoint lo escribe "Eros Najim Pour Homme"
+Versace | Eros Najim pour Homme Parfum => Eros Najim
+Versace | Dylan Blue Versace Ph Dylan Blue => Versace Pour Homme Dylan Blue EDT

@@ -50,6 +50,19 @@ def _paginas(tienda: Tienda, filtro: str) -> Iterable[dict]:
             return
 
 
+# Algunas tiendas ponen primero una "plantilla" de promoción (el regalo por compra, el neceser, la caja):
+# se saltea y se usa la primera foto que es solo el frasco.
+_FOTO_PROMO = re.compile(r"plantilla|regalo|promo|banner|kit|neceser|necesser|pouch|bolso|gift|navidad|holiday", re.I)
+
+
+def _mejor_imagen(imagenes: list) -> str:
+    for im in imagenes:
+        texto = f"{im.get('imageText') or ''} {im.get('imageLabel') or ''} {im.get('imageUrl') or ''}"
+        if im.get("imageUrl") and not _FOTO_PROMO.search(texto):
+            return im["imageUrl"]
+    return (imagenes[0].get("imageUrl", "") if imagenes else "")
+
+
 def _imagen_chica(url: str) -> str:
     # VTEX deja pedir la foto ya achicada: /ids/123/ -> /ids/123-400-400/
     return re.sub(r"/ids/(\d+)/", r"/ids/\1-400-400/", url or "")
@@ -102,7 +115,7 @@ def _publicaciones_de(tienda: Tienda, marca: Marca, p: dict) -> List[dict]:
             "titulo": it.get("nameComplete") or it.get("name") or p.get("productName"),
             "pistas": " | ".join(x for x in pistas if x),
             "link": p.get("link") or f"{tienda.url}/{p.get('linkText')}/p",
-            "imagen": _imagen_chica((it.get("images") or [{}])[0].get("imageUrl", "")),
+            "imagen": _imagen_chica(_mejor_imagen(it.get("images") or [])),
             "lista": max(lista, final),
             "final": final,
             "disponible": bool(oferta.get("IsAvailable")),
