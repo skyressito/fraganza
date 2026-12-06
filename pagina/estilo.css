@@ -844,7 +844,7 @@ body {
   background-image:
     linear-gradient(to right, var(--punto-fondo) 1px, transparent 1px),
     linear-gradient(to bottom, var(--punto-fondo) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-size: 18px 18px;
   background-attachment: fixed;
 }
 :root { --punto-fondo: rgba(20, 27, 45, .06); }
