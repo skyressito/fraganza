@@ -756,3 +756,68 @@ img.sin-medir { opacity: 0; }
 .rango-precio__campos label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--texto-3); }
 .rango-precio__campos input { color: var(--texto); width: 100%; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--linea-2); background: var(--capa); font-size: 13px; font-variant-numeric: tabular-nums; }
 .rango-precio__campos input:focus { outline: none; border-color: var(--texto-3); }
+
+/* ── PRUEBA · Vidrio líquido (estilo Liquid Glass de Apple) ──
+   Solo en lo que flota encima del contenido: la barra de arriba (una cápsula de vidrio),
+   las etiquetas y la estrella sobre las fotos, y el buscador y botones del inicio.
+   Las tarjetas quedan sólidas para que se lean bien. Para sacarlo: borrar este bloque entero. */
+:root {
+  --vidrio: rgba(255, 253, 248, .55);
+  --vidrio-fuerte: rgba(255, 253, 248, .72);
+  --vidrio-borde: rgba(255, 255, 255, .75);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px rgba(255, 255, 255, .35);
+  --vidrio-sombra: 0 8px 32px rgba(20, 27, 45, .12), 0 1px 3px rgba(20, 27, 45, .08);
+  --vidrio-filtro: blur(18px) saturate(180%);
+}
+:root[data-theme="dark"] {
+  --vidrio: rgba(36, 46, 74, .45);
+  --vidrio-fuerte: rgba(36, 46, 74, .62);
+  --vidrio-borde: rgba(255, 255, 255, .14);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .05), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  --vidrio-sombra: 0 10px 36px rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .3);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --vidrio: rgba(36, 46, 74, .45);
+  --vidrio-fuerte: rgba(36, 46, 74, .62);
+  --vidrio-borde: rgba(255, 255, 255, .14);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .05), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  --vidrio-sombra: 0 10px 36px rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .3);
+} }
+
+/* Barra de arriba: cápsula de vidrio flotante; al scrollear se ven pasar las fotos por detrás */
+.barra-sup { background: none; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 10px 12px 0; pointer-events: none; }
+.barra-sup__fila {
+  pointer-events: auto; height: 52px; padding-left: 20px; padding-right: 10px; border-radius: 999px;
+  background: var(--vidrio); border: 1px solid var(--vidrio-borde);
+  backdrop-filter: var(--vidrio-filtro); -webkit-backdrop-filter: var(--vidrio-filtro);
+  box-shadow: var(--vidrio-sombra), var(--vidrio-brillo);
+}
+@media (max-width: 560px) { .barra-sup { padding: 8px 8px 0; } .barra-sup__fila { padding-left: 14px; padding-right: 6px; height: 48px; } }
+
+/* Etiqueta de descuento sobre la foto: pastilla de vidrio verde */
+.carta .insignia {
+  background: rgba(23, 148, 79, .9); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 3px 10px;
+  backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 4px 12px rgba(23, 148, 79, .25);
+}
+/* Estrella sobre la foto: botoncito redondo de vidrio */
+.carta__estrella {
+  border-radius: 999px; background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .7);
+  backdrop-filter: blur(10px) saturate(180%); -webkit-backdrop-filter: blur(10px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 12px rgba(20, 27, 45, .12);
+}
+.carta__estrella:hover { background: rgba(255, 255, 255, .7); }
+
+/* Inicio: buscador y botones de vidrio sobre el brillo */
+.hero .buscador--grande input {
+  background: var(--vidrio); border: 1px solid var(--vidrio-borde);
+  backdrop-filter: var(--vidrio-filtro); -webkit-backdrop-filter: var(--vidrio-filtro);
+  box-shadow: var(--vidrio-sombra), var(--vidrio-brillo);
+}
+.hero .buscador--grande input:focus { border-color: var(--vidrio-borde); box-shadow: var(--vidrio-sombra), var(--vidrio-brillo), 0 0 0 4px var(--acento-suave); }
+.hero .acceso {
+  background: var(--vidrio); border: 1px solid var(--vidrio-borde);
+  backdrop-filter: var(--vidrio-filtro); -webkit-backdrop-filter: var(--vidrio-filtro);
+  box-shadow: var(--vidrio-sombra), var(--vidrio-brillo);
+}
+.hero .acceso:hover { background: var(--vidrio-fuerte); }
