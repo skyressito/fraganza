@@ -177,7 +177,8 @@ tienda lo publique con otro nombre.
     cada una se saca con su ✕, o todas con **Borrar todo**.
   - **Ordenar por**: mayor baja en % o en $, mayor descuento, mayor ahorro en $, precio de menor a mayor o al revés,
     menor precio por ml y marca (A–Z). Cada pestaña se acuerda de cómo la ordenaste.
-  - Las tarjetas muestran las cuotas sin interés y el envío gratis en verde, debajo del precio.
+  - Las tarjetas van con poca información y el precio grande: marca (chica, en mayúsculas), nombre, tamaño y tienda
+    (o los tamaños, en "Todos"), el precio y debajo, en verde, las cuotas sin interés y el envío gratis.
 - **Ficha del perfume** (`#/perfume/...`): es una página propia, con su link para mandarle a un amigo.
   Arriba está el camino (Inicio › Marca › Perfume); el botón atrás o `Esc` te dejan donde estabas. Tiene:
   - A la izquierda, la foto y **Seguir este perfume**.
@@ -199,7 +200,7 @@ tienda lo publique con otro nombre.
   (Sauvage EDT / Sauvage EDP). Elixir y Extrait siempre aparecen. Los nombres salen de `referencia.txt`
   cuando el perfume está ahí; si una tienda lo escribe con un error de tipeo, Fraganza lo corrige solo.
 - **Atajos**: `/` para buscar, `Esc` para borrar la búsqueda o volver desde una ficha.
-- **Tema**: la página arranca siempre en oscuro (Ink Navy). El botón de arriba a la derecha alterna entre claro y oscuro, y se acuerda de lo que elegiste.
+- **Tema**: la página arranca siempre en oscuro (Ink Navy). Al cambiar de tema, los colores se funden suavemente. El botón de arriba a la derecha alterna entre claro y oscuro, y se acuerda de lo que elegiste.
 
 Mi lista y los filtros que elegiste se guardan en tu navegador. Si cambiás de navegador
 o borrás los datos de navegación, se pierden.

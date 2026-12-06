@@ -194,12 +194,20 @@
     $('#boton-tema').innerHTML = t === 'light' ? I.sol : I.luna;
     $('#boton-tema').title = t === 'light' ? 'Modo claro (tocá para oscuro)' : 'Modo oscuro (tocá para claro)';
   }
+  // Al cambiar de tema, los colores se funden de uno al otro (si el navegador lo permite y no pediste menos movimiento)
   $('#boton-tema').onclick = () => {
     const sig = temaActual() === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = sig;
-    try { localStorage.setItem('fraganza.tema2', sig); } catch (e) { /* */ }
-    dibujarTema();
-    dibujar();
+    const cambiar = () => {
+      document.documentElement.dataset.theme = sig;
+      try { localStorage.setItem('fraganza.tema2', sig); } catch (e) { /* */ }
+      dibujarTema();
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cambiando-tema');
+      const t = document.startViewTransition(cambiar);
+      t.ready.catch(() => {});
+      t.finished.finally(() => document.documentElement.classList.remove('cambiando-tema'));
+    } else cambiar();
   };
 
   /* ── Piezas comunes ──────────────────────────────────── */
@@ -387,15 +395,14 @@
     if (ver === 'descuento') return tarjeta({
       perf: p.perf, ml: rep.ml, imagen: p.imagen, estrellaDe: rep.clave,
       insignia: `−${pct(rep.desc)} <span>(${plata(rep.ahorro)})</span>`,
-      detalleTxt: tamanosDe(p),
-      extra: `<div class="carta__linea">${rep.ml} ml · ${esc(rep.mejor.tienda)}</div>${sellos(rep)}`,
+      detalleTxt: `${rep.ml} ml · ${esc(rep.mejor.tienda)}`,
+      extra: sellos(rep),
       precio: plata(rep.actual), debajo: `<s>${plata(rep.mejor.lista)}</s>`, pie: beneficiosCarta(rep.mejor),
     });
     return tarjeta({
       perf: p.perf, ml: rep.ml, imagen: p.imagen, estrellaDe: rep.clave,
       insignia: `▼ ${pct(rep.cambio)} <span>(${plata(rep.anterior - rep.actual)})</span>`, insigniaClase: 'insignia--baja',
-      detalleTxt: tamanosDe(p),
-      extra: `<div class="carta__linea carta__linea--baja">Bajó ${cuandoBajo()} · ${rep.ml} ml · ${esc(rep.mejor.tienda)}</div>`,
+      detalleTxt: `<span class="carta__linea--baja">Bajó ${cuandoBajo()}</span> · ${rep.ml} ml · ${esc(rep.mejor.tienda)}`,
       precio: plata(rep.actual), debajo: `antes ${plata(rep.anterior)}`, pie: beneficiosCarta(rep.mejor),
     });
   }
@@ -566,7 +573,7 @@
   function beneficiosCarta(x) {
     const e = envioGratisDesde(x.tienda);
     const partes = [x.cuotas ? `${x.cuotas} cuotas sin interés` : '', e && x.final >= e ? 'Envío gratis' : ''].filter(Boolean);
-    return partes.length ? `<div class="carta__benef">${partes.map((t) => `<span>${t}</span>`).join('')}</div>` : '';
+    return partes.length ? `<div class="carta__benef">${partes.join(' · ')}</div>` : '';
   }
   const botonTienda = (x, verde) => `<a class="boton ir-tienda ${verde ? 'ir-tienda--mejor' : ''}" href="${esc(x.link)}" target="_blank" rel="noopener">Ir a ${esc(x.tienda)} ${I.flecha}</a>`;
   // Sets en stock de un perfume (una por tienda, la más barata), del más barato al más caro
