@@ -1,11 +1,11 @@
 # ─────────────────────────────────────────────────────────────
-#  TIENDAS QUE CONSULTA FRAGANZA
+#  TIENDAS QUE CONSULTA PERFÚMETRO
 #  Formato:   Nombre | plataforma | dirección web
 #
 #  Una tienda con # adelante está APAGADA (no se consulta).
 #  Para prenderla, borrá el #.
 #
-#  Plataformas que Fraganza sabe leer: vtex, tiendanube, magento (Edition Privée)
+#  Plataformas que Perfúmetro sabe leer: vtex, tiendanube, magento (Edition Privée)
 #  (revisado contra AlPerfume y Perfumetto el 6/12/2026)
 # ─────────────────────────────────────────────────────────────
 

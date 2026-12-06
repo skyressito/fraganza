@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-#  MARCAS QUE SIGUE FRAGANZA
+#  MARCAS QUE SIGUE PERFÚMETRO
 #  Una marca por renglón.
 #  Para sumar una marca: escribila en un renglón nuevo.
 #  Para sacarla: borrá el renglón o poné un # adelante.

@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   FRAGANZA — la página
+   PERFÚMETRO — la página
    Lee window.DATOS (lo arma actualizar.py en datos.js).
    Pantallas: Inicio (#/), listado con tres pestañas (#/perfumes, #/descuentos,
    #/bajaron), la ficha de cada perfume (#/perfume/<clave>/<ml>) y Perfumerías (#/perfumerias).
@@ -30,7 +30,7 @@
   const menor = (lst) => lst.reduce((a, b) => (b.final < a.final ? b : a));
   const mayor = (lst) => lst.reduce((a, b) => (b.final > a.final ? b : a));
   const memoria = {
-    leer(k, def) { try { const v = localStorage.getItem('fraganza.' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
+    leer(k, def) { try {  /* las claves guardadas siguen con el nombre viejo 'fraganza.' para no borrar las listas y filtros de nadie */ const v = localStorage.getItem('fraganza.' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     escribir(k, v) { try { localStorage.setItem('fraganza.' + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } },
   };
   const I = {
@@ -341,7 +341,7 @@
   const celdaCambio = (b) => (b.cambio == null || b.cambio > -0.005 ? '<span class="tenue">—</span>' : `<span class="baja">▼ ${pct(b.cambio)}</span>`);
   function sellos(b) {
     const s = [];
-    if (b.enMinimo) s.push('<span class="sello sello--acento" title="El precio más bajo que registró Fraganza">mínimo</span>');
+    if (b.enMinimo) s.push('<span class="sello sello--acento" title="El precio más bajo que registró Perfúmetro">mínimo</span>');
     if (b.setBarato) s.push(`<span class="sello sello--gris" title="Hay un set de ${b.ml} ml a ${plata(b.setBarato.final)} en ${esc(b.setBarato.tienda)}">set más barato</span>`);
     return s.length ? `<span class="senales">${s.join('')}</span>` : '';
   }
@@ -687,7 +687,7 @@
     const deLinea = perfumes.filter((o) => o !== p && o.perf.marca === p.perf.marca && claveLinea(o.perf) === kLinea);
     const deMarca = perfumes.filter((o) => o !== p && o.perf.marca === p.perf.marca && !deLinea.includes(o) && pasaGenero(o.perf))
       .sort((x, y) => y.maxDesc - x.maxDesc || x.desde - y.desde);
-    document.title = `${nombreCorto(p.perf)} · ${p.perf.marca} · fraganza`;
+    document.title = `${nombreCorto(p.perf)} · ${p.perf.marca} · perfúmetro`;
     app.innerHTML = `
       <div class="ficha">
         <nav class="migas" aria-label="Estás en"><a href="#/">Inicio</a> › <button data-ir-marca="${esc(p.perf.marca)}">${esc(p.perf.marca)}</button> › <span>${esc(nombreCorto(p.perf))}</span></nav>
@@ -731,7 +731,7 @@
     }).sort((a, b) => b.n - a.n);
     app.innerHTML = `
       <div class="titulo"><h1>Perfumerías</h1><span class="suave">${lst.length} tiendas comparadas</span></div>
-      <p class="bajada-chica">Fraganza compara los precios de estas perfumerías. El envío gratis es el monto mínimo de compra de cada tienda y puede cambiar: confirmalo en la tienda antes de pagar.</p>
+      <p class="bajada-chica">Perfúmetro compara los precios de estas perfumerías. El envío gratis es el monto mínimo de compra de cada tienda y puede cambiar: confirmalo en la tienda antes de pagar.</p>
       <div class="tiendas">${lst.map((x) => `
         <article class="tienda">
           <div class="tienda__cabeza"><h3>${esc(x.t)}</h3><span class="punto ${x.ok ? '' : 'punto--mal'}" title="${x.ok ? 'Consultada ' + (x.momento ? cuando(x.momento) : '') : 'Falló la última consulta'}"></span></div>

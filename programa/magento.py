@@ -2,7 +2,7 @@
 
 Edition Privée tiene una página por marca:  /fragrances/by-brand/<marca>
 (su robots.txt pide no recorrer el buscador ni los filtros, pero estas páginas sí
-están permitidas). Fraganza:
+están permitidas). Perfúmetro:
   1. lee /fragrances/by-brand para saber qué marcas vende,
   2. entra solo a las páginas de tus marcas,
   3. de cada producto saca nombre, precio, foto y si se puede comprar.

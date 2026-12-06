@@ -1,6 +1,6 @@
-"""FRAGANZA — junta los precios de hoy y abre la página.
+"""PERFÚMETRO — junta los precios de hoy y abre la página.
 
-Cómo usarlo (en la Terminal, dentro de la carpeta fraganza):
+Cómo usarlo (en la Terminal, dentro de la carpeta perfumetro):
     python3 actualizar.py                 → consulta todas las tiendas y abre la página
     python3 actualizar.py --solo-pagina   → no consulta nada; rearma la página
                                             (útil después de editar correcciones.txt)
@@ -69,7 +69,7 @@ def main():
         pedidas = [x.strip().lower() for x in sys.argv[sys.argv.index("--solo") + 1].split(",")]
         a_consultar = [t for t in tiendas if t.nombre.lower() in pedidas]
         args.discard(sys.argv[sys.argv.index("--solo") + 1])
-    print(f"\nFRAGANZA · marcas: {', '.join(m.nombre for m in marcas)}")
+    print(f"\nPERFÚMETRO · marcas: {', '.join(m.nombre for m in marcas)}")
     db = historial.conectar()
 
     fallaron = []

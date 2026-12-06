@@ -1,4 +1,4 @@
-# Fraganza: guía de uso
+# Perfúmetro: guía de uso
 
 Comparador personal de precios de perfumes. Todo corre en tu compu, sin servidores ni pagos.
 
@@ -15,10 +15,10 @@ Se abre una ventana negra (la Terminal) que va mostrando cada tienda:
   🔎 Rouge ... ❌ falló: la tienda respondió con error 503
 ```
 
-Cuando termina, se abre Fraganza en tu navegador. Si una tienda falla, las demás siguen y la página
+Cuando termina, se abre Perfúmetro en tu navegador. Si una tienda falla, las demás siguen y la página
 muestra los últimos precios que se conocían de esa tienda (en el Inicio, abajo, figura "Falló la última vez").
 
-¿Solo querés mirar, sin consultar las tiendas? Doble clic en **`Abrir Fraganza.command`**.
+¿Solo querés mirar, sin consultar las tiendas? Doble clic en **`Abrir Perfumetro.command`**.
 
 > La primera vez, macOS puede decir que no puede abrir el archivo. En ese caso: clic derecho → **Abrir** → **Abrir**.
 > Pasa una sola vez.
@@ -26,7 +26,7 @@ muestra los últimos precios que se conocían de esa tienda (en el Inicio, abajo
 ### Desde la Terminal (opcional)
 
 ```
-cd ~/Desktop/fraganza
+cd ~/Desktop/perfumetro
 python3 actualizar.py                  # consulta todo y abre la página
 python3 actualizar.py --solo-pagina    # rearma la página sin consultar (tras editar correcciones.txt)
 python3 actualizar.py --revisar        # muestra en texto cómo agrupó cada perfume
@@ -81,9 +81,9 @@ En `tiendas.txt`, borrá el `#` del principio del renglón.
 
 1. **Leer las tiendas.** Las perfumerías hechas con **VTEX** (Juleriaque, Rouge, Beauty24, Fiorani, El Balcón,
    Farmacia del Pueblo y La Franco) tienen una "puerta" pública que da la lista de productos en
-   un formato ordenado. Fraganza la usa en vez de leer la página visual, que es más frágil.
+   un formato ordenado. Perfúmetro la usa en vez de leer la página visual, que es más frágil.
    Las tiendas **Tiendanube** (Ruiz y Roca, QPoint, Raffe) no tienen esa puerta, pero su página de búsqueda
-   trae adentro un bloque ordenado con los productos. Fraganza busca cada marca y lee ese bloque.
+   trae adentro un bloque ordenado con los productos. Perfúmetro busca cada marca y lee ese bloque.
    Entre consulta y consulta espera 1,5 segundos para no molestar a la tienda.
 2. **Unificar.** Cada tienda escribe distinto ("The Most Wanted EDP Intense 100 ml",
    "AZZARO Most Wanted Intense Eau de Parfum for men 100 ML"). El unificador saca los ml,
@@ -114,7 +114,7 @@ https://www.juleriaque.com.ar/api/catalog_system/pub/brand/list
 ```
 
 Buscá cómo escribe la marca (por ejemplo, `"name":"YVES SAINT LAURENT"`) y agregá esa forma en `marcas.txt`.
-(Eso vale para las tiendas VTEX. En las Tiendanube, Fraganza busca la marca por nombre en el buscador de la tienda.)
+(Eso vale para las tiendas VTEX. En las Tiendanube, Perfúmetro busca la marca por nombre en el buscador de la tienda.)
 
 ### Un perfume aparece separado en dos (o mal nombrado)
 Corré `python3 actualizar.py --revisar` para ver cómo quedó agrupado y sumá una línea en `correcciones.txt`:
@@ -132,7 +132,7 @@ El nombre de la derecha es el que se muestra. Tres formas:
 | `Azzaro \| Wanted EDT => Wanted` | Junta todo en UN perfume y lo muestra exactamente así |
 
 Si un mismo nombre corresponde a un perfume de hombre y a otro de mujer, podés poner las dos líneas y
-Fraganza elige según lo que dice el título de cada tienda ("for Him", "Homme", "Men" → la de hombre):
+Perfúmetro elige según lo que dice el título de cada tienda ("for Him", "Homme", "Men" → la de hombre):
 
 ```
 Jean Paul Gaultier | Scandal EDP Intense => Scandal Intense
@@ -143,10 +143,10 @@ No importa el orden de las palabras ni si repetís la marca. Si ponés la concen
 (`Jean Paul Gaultier | Le Male EDP => Le Male Le Parfum`), solo se aplica a esa; si no la ponés, a todas.
 
 Si una tienda dice en el título que es la versión de mujer ("Code Woman", "Scandal Elixir for Her") de un
-perfume de hombre, Fraganza la separa sola y la muestra con "for Her" al final. Las correcciones que llevan a un
+perfume de hombre, Perfúmetro la separa sola y la muestra con "for Her" al final. Las correcciones que llevan a un
 nombre de hombre ("... => Scandal Pour Homme Absolu") no se aplican a esas publicaciones de mujer.
 
-Fraganza ya une sola las variantes que solo difieren en "Homme", "pour Homme", "Uomo" o "Femme"
+Perfúmetro ya une sola las variantes que solo difieren en "Homme", "pour Homme", "Uomo" o "Femme"
 cuando son del mismo género (Eros EDT = Eros pour Homme EDT), y las deja separadas si uno es
 de hombre y otro de mujer (Light Blue ≠ Light Blue pour Homme). Después corré `python3 actualizar.py --solo-pagina`.
 
@@ -173,7 +173,7 @@ o unisex, marcá esa casilla en Perfumes o Descuentos; **Limpiar** vuelve a deja
 Los perfumes sin género informado (por ejemplo, Mancera) se muestran siempre.
 
 La página sigue la estructura de AlPerfume (inicio, listado con filtros a la izquierda y ficha), con los colores
-y el nombre de Fraganza, más los accesos a perfumes y descuentos. Siempre hay **una tarjeta por perfume**, aunque cada
+y el nombre de Perfúmetro, más los accesos a perfumes y descuentos. Siempre hay **una tarjeta por perfume**, aunque cada
 tienda lo publique con otro nombre.
 
 - **Inicio** (`#/`):
@@ -207,12 +207,12 @@ tienda lo publique con otro nombre.
 - **Mi lista**: en la ficha tocá **Seguir este perfume** (o la ☆ de una tarjeta). Muestra el precio de hoy y
   cuánto bajó desde la actualización anterior.
 - **Marcas**:
-  - **mínimo**: el precio más bajo que registró Fraganza.
+  - **mínimo**: el precio más bajo que registró Perfúmetro.
   - **set más barato**: hay un set del mismo tamaño que cuesta menos que la botella sola.
     En la ficha figura el link al set.
 - **Nombres**: la concentración (EDT, EDP, Parfum) aparece en el nombre solo si ese perfume existe en varias
   (Sauvage EDT / Sauvage EDP). Elixir y Extrait siempre aparecen. Los nombres salen de `referencia.txt`
-  cuando el perfume está ahí; si una tienda lo escribe con un error de tipeo, Fraganza lo corrige solo.
+  cuando el perfume está ahí; si una tienda lo escribe con un error de tipeo, Perfúmetro lo corrige solo.
 - **Atajos**: `/` para buscar, `Esc` para borrar la búsqueda o volver desde una ficha.
 - **Tema**: la página arranca siempre en oscuro (Ink Navy). Al cambiar de tema, los colores se funden suavemente. El botón de arriba a la derecha alterna entre claro y oscuro, y se acuerda de lo que elegiste.
 
@@ -226,7 +226,7 @@ Desde el 6/12/2026 la página se actualiza sola, sin tu Mac:
 - El proyecto está guardado en **https://github.com/skyressito/fraganza**. Es **público** a propósito: con el plan gratis de Netlify, si el proyecto es privado Netlify solo publica los cambios del robot de GitHub y frena los que se hacen desde la Mac ("Unrecognized Git contributor"). No hay nada secreto en él, y los cambios se firman con la dirección anónima de GitHub, no con tu mail.
 - **Todos los días a las 7:00 y a las 19:00** (hora de Argentina) GitHub corre "Actualizar precios" y guarda los precios nuevos.
 - Netlify está conectado a ese proyecto: cuando cambia, **publica la página sola** en
-  https://fraganzadescuentos.netlify.app (ya no hace falta arrastrar la carpeta).
+  https://perfumetro.netlify.app (ya no hace falta arrastrar la carpeta).
 - Para actualizar en otro momento: en GitHub, pestaña **Actions** → **Actualizar precios** → **Run workflow**.
   O doble clic en **Actualizar precios.command** en la Mac: trae lo último de GitHub, actualiza y lo sube.
 - Si una tienda falla, la página muestra sus últimos precios conocidos; en **Actions** se ve el detalle de cada día.
@@ -267,4 +267,4 @@ La carpeta tiene un historial (git) guardado en tu Mac. Cada cambio al programa 
 
 - La carpeta también está en GitHub (pública, ver arriba): los precios se guardan ahí solos dos veces por día.
 - No hace falta que hagas nada: pedile a Claude "guardá esta versión", "qué cambió la última vez" o "volvé a la versión de antes del diseño nuevo".
-- Si querés verlo vos, en la Terminal, dentro de la carpeta fraganza: `git log --oneline` muestra la lista de versiones.
+- Si querés verlo vos, en la Terminal, dentro de la carpeta perfumetro: `git log --oneline` muestra la lista de versiones.

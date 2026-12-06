@@ -2,10 +2,10 @@
 
 Tiendanube no tiene una "puerta" pública de datos como VTEX, pero cada página de
 productos trae adentro un bloque ordenado con los productos completos (el que usa
-la propia tienda para funcionar). Fraganza lee ese bloque.
+la propia tienda para funcionar). Perfúmetro lee ese bloque.
 
 IMPORTANTE: las tiendas Tiendanube prohíben en su robots.txt usar el buscador
-(/search/), así que Fraganza NO lo usa. En su lugar:
+(/search/), así que Perfúmetro NO lo usa. En su lugar:
   1. Lee la página de marcas (/marcas/) y entra a la página de cada marca que sigue:
        /marcas/dior/?page=1, 2, 3...
   2. Si la tienda no tiene página de marcas (o falta alguna marca), recorre su sección

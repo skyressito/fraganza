@@ -1,4 +1,4 @@
-"""Cómo Fraganza se conecta a internet: despacio y con buenos modales.
+"""Cómo Perfúmetro se conecta a internet: despacio y con buenos modales.
 
 - Se presenta con un nombre honesto (no se hace pasar por un navegador).
 - Espera PAUSA_SEGUNDOS entre una consulta y otra, para no molestar a la tienda.
@@ -13,7 +13,7 @@ import urllib.request
 
 PAUSA_SEGUNDOS = 1.5
 REINTENTOS = 2
-IDENTIDAD = "Fraganza/1.0 (comparador personal de precios, 1-2 consultas por dia)"
+IDENTIDAD = "Perfumetro/1.0 (comparador personal de precios, 1-2 consultas por dia)"
 
 _ultima_consulta = 0.0
 
