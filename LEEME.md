@@ -152,34 +152,39 @@ Por defecto se ven **solo perfumes de hombre** (la casilla *Masculino* viene mar
 o unisex, marcá esa casilla en Perfumes o Descuentos; **Limpiar** vuelve a dejar solo Masculino.
 Los perfumes sin género informado (por ejemplo, Mancera) se muestran siempre.
 
-- **Inicio**:
-  - Un **buscador** grande. Al escribir, los resultados aparecen ahí mismo.
-  - **Mi lista**.
-  - **Cambios desde la última actualización**: lo que bajó y lo que subió, con botones para elegir.
-    Aparece desde la segunda actualización en un día distinto.
-  - **Mejores ofertas de hoy**: las 5 con mayor descuento.
-  - Todo en tarjetas con foto grande. La ☆ de cada tarjeta suma ese perfume a Mi lista.
-  - **Dónde conviene**: el mismo frasco con la mayor diferencia de precio entre tiendas.
-    Aparece cuando hay más de una tienda conectada.
-- **Perfumes**: una tarjeta por perfume, con sus tamaños y el precio más barato ("desde").
-- **Descuentos**: una tarjeta por oferta (perfume y tamaño), ordenada por mayor descuento, mayor ahorro o menor precio.
-- **Detalle**: tocá cualquier tarjeta y se abre un panel encima de la página (se cierra con la ✕, con `Esc`
-  o tocando afuera). Tiene:
-  - Los tamaños. Los que no tienen stock en ninguna tienda aparecen tachados.
+La página copia lo que más te gusta de AlPerfume (inicio, listado y ficha) y suma la sección de descuentos de Perfumetto.
+Siempre hay **una tarjeta por perfume**, aunque cada tienda lo publique con otro nombre.
+
+- **Inicio** (`#/`):
+  - Arriba, el **buscador**. Al escribir, los resultados aparecen ahí mismo (sin usar el filtro de marcas del listado).
+  - Dos accesos: **Ver todos los descuentos** y **Explorar perfumes**.
+  - **Bajaron desde ayer**: solo los que bajaron de precio desde la actualización anterior (los que subieron no se muestran).
+    "Ver los N" lleva a la lista completa, ordenada por mayor baja en %. Si nada bajó, se ven los descuentos más grandes.
+  - **Mi lista**, si tenés perfumes guardados.
+- **Listado**: un solo lugar con tres pestañas y los mismos filtros (marcas, género):
+  - **Todos** (`#/perfumes`): cada perfume con sus tamaños y el precio más barato ("desde").
+  - **En descuento** (`#/descuentos`): todos los perfumes rebajados hoy, con el tamaño que tiene más descuento.
+  - **Bajaron** (`#/bajaron`): lo que bajó desde la actualización anterior, con el tamaño que más bajó.
+  - **Ordenar por**: mayor baja en % o en $, mayor descuento, mayor ahorro en $, precio de menor a mayor o al revés,
+    menor precio por ml y marca (A–Z). Cada pestaña se acuerda de cómo la ordenaste.
+- **Ficha del perfume** (`#/perfume/...`): es una página propia, con su link para mandarle a un amigo.
+  "Volver" (o `Esc`, o el botón atrás del celular) te deja donde estabas. Tiene:
+  - Los tamaños arriba. Los que no tienen stock en ninguna tienda aparecen tachados.
   - Una frase con cuánto ahorrás y dónde.
-  - El precio en cada tienda, con sus **cuotas sin interés**.
+  - **Dónde comprarlo**: cada tienda, de la más barata a la más cara, con el sello **mejor precio**, las
+    cuotas sin interés, el **precio por ml** y el botón **Ir a la tienda**.
   - El gráfico del mejor precio de los últimos 6 meses.
-- **Mi lista**: en el detalle tocá **Seguir** y poné un precio en "Avisame si baja de". Cuando algún
-  precio llega a ese valor, la fila de Mi lista se pone verde. También muestra cuánto subió o bajó
-  desde la actualización anterior.
+  - **Más de la línea** (ej. Sauvage EDT, EDP, Parfum, Elixir) y **Más de la marca**.
+- **Mi lista**: en la ficha tocá **Seguir este perfume** (o la ☆ de una tarjeta). Muestra el precio de hoy y
+  cuánto subió o bajó desde la actualización anterior.
 - **Marcas**:
   - **mínimo**: el precio más bajo que registró Fraganza.
   - **set más barato**: hay un set del mismo tamaño que cuesta menos que la botella sola.
-    En el detalle figura el link al set.
+    En la ficha figura el link al set.
 - **Nombres**: la concentración (EDT, EDP, Parfum) aparece en el nombre solo si ese perfume existe en varias
   (Sauvage EDT / Sauvage EDP). Elixir y Extrait siempre aparecen. Los nombres salen de `referencia.txt`
   cuando el perfume está ahí; si una tienda lo escribe con un error de tipeo, Fraganza lo corrige solo.
-- **Atajos**: `/` para buscar, `Esc` para cerrar.
+- **Atajos**: `/` para buscar, `Esc` para borrar la búsqueda o volver desde una ficha.
 - **Tema**: la página arranca siempre en oscuro (azul medianoche). El botón de arriba a la derecha alterna entre claro y oscuro, y se acuerda de lo que elegiste.
 
 Mi lista y los filtros que elegiste se guardan en tu navegador. Si cambiás de navegador
@@ -196,19 +201,14 @@ En internet se esconden solas las instrucciones que solo sirven en tu Mac. Cada 
 
 ## Diseño
 
-Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de Bleu de Chanel (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo naranja liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
-
-## Inicio
-
-Arriba, una frase grande con cuántos perfumes hay en oferta hoy; debajo del buscador, la oferta más grande del día en primer plano. Las ofertas y "Dónde conviene" son filas que se deslizan de costado con las flechas (o con el dedo en el celular). Al final, todas las marcas: tocás una y te lleva a sus perfumes. Si Mi lista o Cambios están vacíos, van al final.
+Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de Bleu de Chanel (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo color de acento liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
 
 ## Detalles de uso
 
-- Al abrir un perfume, el frasco "crece" de la tarjeta al panel (y vuelve al cerrar).
-- En el celular, el panel se cierra arrastrándolo hacia abajo desde arriba.
+- Al abrir un perfume, el frasco "crece" de la tarjeta a la ficha (y vuelve al volver).
 - Al quitar algo de Mi lista aparece "Deshacer" durante 5 segundos.
 - En pantallas táctiles los botones chicos tienen zona de toque de 44 px; se respeta la isla y la barra del iPhone.
-- Mientras carga una foto se ve una gotita gris; el panel arranca con la foto chica y la cambia por la grande cuando llega.
+- Mientras carga una foto se ve una gotita gris; la ficha arranca con la foto chica y la cambia por la grande cuando llega.
 
 ## Historial de versiones
 
