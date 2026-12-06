@@ -838,15 +838,17 @@ img.sin-medir { opacity: 0; }
 :root[data-theme="dark"] .barra-sup :is(.marca-app, .nav a, .estado > summary) { text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .barra-sup :is(.marca-app, .nav a, .estado > summary) { text-shadow: 0 1px 3px rgba(0, 0, 0, .45); } }
 
-/* ── PRUEBA · Fondo punteado (como una pantalla de puntitos). Para sacarlo: borrar este bloque ── */
+/* ── PRUEBA · Fondo cuadriculado (líneas finas, como papel milimetrado). Para sacarlo: borrar este bloque ── */
 body {
   background-color: var(--fondo);
-  background-image: radial-gradient(circle at center, var(--punto-fondo) 1px, transparent 1.4px);
-  background-size: 16px 16px;
+  background-image:
+    linear-gradient(to right, var(--punto-fondo) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--punto-fondo) 1px, transparent 1px);
+  background-size: 32px 32px;
   background-attachment: fixed;
 }
-:root { --punto-fondo: rgba(20, 27, 45, .16); }
-:root[data-theme="dark"] { --punto-fondo: rgba(244, 241, 234, .13); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --punto-fondo: rgba(244, 241, 234, .13); } }
-/* En la prueba de puntitos, el inicio deja ver los puntos (solo queda el resplandor, sin la franja lisa) */
+:root { --punto-fondo: rgba(20, 27, 45, .06); }
+:root[data-theme="dark"] { --punto-fondo: rgba(244, 241, 234, .05); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --punto-fondo: rgba(244, 241, 234, .05); } }
+/* En la prueba de fondo, el inicio deja ver el dibujo (solo queda el resplandor, sin la franja lisa) */
 .hero::before { background: radial-gradient(ellipse min(720px, 90vw) 300px at 50% 42%, var(--brillo-hero), var(--brillo-hero-2) 72%); }
