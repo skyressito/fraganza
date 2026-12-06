@@ -13,6 +13,7 @@ name: Publicar la página
 on:
   push:
     branches: [main]
+    paths: ["pagina/**"]   # solo si cambió algo de la página
   workflow_run:
     workflows: ["Actualizar precios"]
     types: [completed]
@@ -33,7 +34,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.publicacion.outputs.page_url }}
+      url: ${{ steps.intento1.outputs.page_url || steps.intento2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,5 +43,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pagina
-      - id: publicacion
+      # GitHub Pages a veces falla un momento ("try again later"): si pasa, espera un minuto y prueba otra vez
+      - id: intento1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.intento1.outcome == 'failure'
+        run: sleep 60
+      - id: intento2
+        if: steps.intento1.outcome == 'failure'
         uses: actions/deploy-pages@v4
