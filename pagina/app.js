@@ -308,11 +308,8 @@
   }
   function encuadrar(img) {
     const a = ajustes[claveFoto(img.currentSrc || img.src)];
-    // El encuadre va en una variable (--encuadre) para que el zoom de la tarjeta pueda sumarle su agrandado
-    if (a !== undefined && img.clientWidth && img.clientHeight) img.style.setProperty('--encuadre', encuadre(a, img.clientWidth, img.clientHeight));
+    if (a !== undefined && img.clientWidth && img.clientHeight) img.style.transform = encuadre(a, img.clientWidth, img.clientHeight);
     img.classList.remove('sin-medir');
-    // la animación del zoom se habilita recién después de encuadrar (si no, se vería al frasco "acomodarse")
-    requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('zoom-ok')));
   }
   window.fzFoto = function (img) {
     img.parentNode.classList.add('foto-ok');
@@ -335,7 +332,7 @@
     const t = medida ? encuadre(ajustes[claveFoto(url)], 1, 1) : '';
     if (!medida) medirFoto(url);   // se empieza a medir ya, mientras carga la foto
     // si la foto falla, prueba la foto principal del perfume; si también falla, no muestra nada
-    return `<img src="${esc(url)}"${medida ? '' : ' class="sin-medir"'} ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="--encuadre:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.srcset&&!this.dataset.sinDoble){this.dataset.sinDoble=1;this.removeAttribute('srcset')}else if(this.dataset.respaldo){this.removeAttribute('srcset');this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
+    return `<img src="${esc(url)}"${medida ? '' : ' class="sin-medir"'} ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="transform:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.srcset&&!this.dataset.sinDoble){this.dataset.sinDoble=1;this.removeAttribute('srcset')}else if(this.dataset.respaldo){this.removeAttribute('srcset');this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
   }
 
   const miniatura = (url) => `<span class="miniatura foto-fondo">${foto(url)}</span>`;

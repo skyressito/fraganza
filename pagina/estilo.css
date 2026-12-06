@@ -853,16 +853,3 @@ img.sin-medir { opacity: 0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --punto-fondo: rgba(244, 241, 234, .22); } }
 /* El inicio deja ver los puntitos (solo queda el resplandor, sin la franja lisa) */
 .hero::before { background: radial-gradient(ellipse min(720px, 90vw) 300px at 50% 42%, var(--brillo-hero), var(--brillo-hero-2) 72%); }
-
-/* ── Zoom al pasar el mouse, nítido ──
-   1.º intento: "scale" → el navegador estiraba una copia ya pintada (borroso durante la animación).
-   2.º intento: achicar el margen → se redibujaba en cada cuadro con calidad rápida (efecto muaré).
-   Ahora: el encuadre de cada foto está en la variable --encuadre y el zoom se suma en el mismo "transform".
-   Al animar transform, el navegador pinta la foto de entrada al tamaño más grande de la animación,
-   así que no se estira ni se redibuja a medias. */
-.carta__foto img, .hoja__foto img, .miniatura img, .pub__mini img { transform: var(--encuadre, scale(1)); }
-.carta__foto img.zoom-ok { transition: opacity .18s var(--curva), transform .35s var(--curva); }
-.carta:hover .carta__foto img { scale: none; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .carta:hover .carta__foto img { transform: scale(1.07) var(--encuadre, scale(1)); }
-}
