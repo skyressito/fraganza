@@ -1,9 +1,9 @@
 /* ─────────────────────────────────────────────────────────────
    FRAGANZA — estilos
-   Paleta "Ink Navy + Coral": azul tinta Ink Navy (#141B2D), blanco perla Pearl White (#F4F1EA)
-   y Electric Coral (#FF5A4E) como único color de acento: botones, lo seleccionado, descuentos,
-   "mejor precio", cuotas y envío gratis. Sin brillos ni degradés.
-   Todos los colores están en estas variables.
+   Paleta "Ink Navy + Pearl": azul tinta Ink Navy (#141B2D) y blanco perla Pearl White (#F4F1EA).
+   Los botones y lo seleccionado van en Pearl White (en oscuro) o Ink Navy (en claro).
+   El verde es para lo que conviene: descuentos, "mejor precio", cuotas y envío gratis.
+   Sin brillos ni degradés. Todos los colores están en estas variables.
    ───────────────────────────────────────────────────────────── */
 
 :root {
@@ -16,17 +16,17 @@
   --texto-3: #868b97;
   --linea: #e3ddd0;
   --linea-2: #d0c8b8;
-  --acento: #ff5a4e;          /* Electric Coral */
-  --acento-tinta: #cf3a2f;    /* el mismo coral, más oscuro, para textos chicos sobre el fondo claro */
-  --acento-suave: rgba(255, 90, 78, .1);
-  --sobre-acento: #141b2d;
-  --baja: #cf3a2f;
-  --baja-suave: rgba(255, 90, 78, .1);
-  --sube: #b7791f;
-  --verde: #ff5a4e;
-  --verde-tinta: #c9362c;
-  --sobre-verde: #141b2d;
-  --verde-suave: rgba(255, 90, 78, .08);
+  --acento: #141b2d;          /* botones y lo seleccionado: Ink Navy */
+  --acento-tinta: #2f4a8a;    /* enlaces */
+  --acento-suave: rgba(20, 27, 45, .07);
+  --sobre-acento: #f4f1ea;
+  --baja: #1a7f52;
+  --baja-suave: rgba(26, 127, 82, .09);
+  --sube: #c93b3b;
+  --verde: #17944f;
+  --verde-tinta: #137a42;
+  --sobre-verde: #ffffff;
+  --verde-suave: rgba(23, 148, 79, .08);
   --sombra: 0 1px 2px rgba(20, 27, 45, .05), 0 8px 24px rgba(20, 27, 45, .08);
   --radio: 12px;
   --curva: cubic-bezier(0.22, 1, 0.36, 1);
@@ -34,7 +34,7 @@
   --mono: var(--sans); /* los precios usan la misma letra, con números del mismo ancho */
 }
 
-/* Oscuro (la página arranca así): fondo Ink Navy, letras Pearl White, acento Electric Coral */
+/* Oscuro (la página arranca así): fondo Ink Navy, letras Pearl White */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
@@ -46,17 +46,17 @@
     --texto-3: #737a8c;
     --linea: #262f47;
     --linea-2: #36405c;
-    --acento: #ff5a4e;          /* Electric Coral: botones, lo seleccionado, descuentos, mejor precio */
-    --acento-tinta: #ff7d73;    /* el mismo coral, más claro, para textos chicos */
-    --acento-suave: rgba(255, 90, 78, .14);
-    --sobre-acento: #141b2d;    /* letras sobre el coral: Ink Navy (se lee mejor que el blanco) */
-    --baja: #ff7d73;
-    --baja-suave: rgba(255, 90, 78, .1);
-    --sube: #f2b84b;
-    --verde: #ff5a4e;           /* lo que antes era verde (descuentos, mejor precio, cuotas) ahora es coral */
-    --verde-tinta: #ff7d73;
-    --sobre-verde: #141b2d;
-    --verde-suave: rgba(255, 90, 78, .1);
+    --acento: #f4f1ea;          /* botones y lo seleccionado: Pearl White */
+    --acento-tinta: #9db4ff;    /* enlaces: un azul claro de la misma familia */
+    --acento-suave: rgba(244, 241, 234, .08);
+    --sobre-acento: #141b2d;
+    --baja: #4cc38a;
+    --baja-suave: rgba(76, 195, 138, .1);
+    --sube: #f2777a;
+    --verde: #3ec47a;           /* descuentos, mejor precio, cuotas y envío gratis */
+    --verde-tinta: #5fd393;
+    --sobre-verde: #052914;
+    --verde-suave: rgba(62, 196, 122, .08);
     --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
   }
 }
@@ -70,17 +70,17 @@
   --texto-3: #737a8c;
   --linea: #262f47;
   --linea-2: #36405c;
-  --acento: #ff5a4e;          /* Electric Coral: botones, lo seleccionado, descuentos, mejor precio */
-  --acento-tinta: #ff7d73;    /* el mismo coral, más claro, para textos chicos */
-  --acento-suave: rgba(255, 90, 78, .14);
-  --sobre-acento: #141b2d;    /* letras sobre el coral: Ink Navy (se lee mejor que el blanco) */
-  --baja: #ff7d73;
-  --baja-suave: rgba(255, 90, 78, .1);
-  --sube: #f2b84b;
-  --verde: #ff5a4e;           /* lo que antes era verde (descuentos, mejor precio, cuotas) ahora es coral */
-  --verde-tinta: #ff7d73;
-  --sobre-verde: #141b2d;
-  --verde-suave: rgba(255, 90, 78, .1);
+  --acento: #f4f1ea;          /* botones y lo seleccionado: Pearl White */
+  --acento-tinta: #9db4ff;    /* enlaces: un azul claro de la misma familia */
+  --acento-suave: rgba(244, 241, 234, .08);
+  --sobre-acento: #141b2d;
+  --baja: #4cc38a;
+  --baja-suave: rgba(76, 195, 138, .1);
+  --sube: #f2777a;
+  --verde: #3ec47a;           /* descuentos, mejor precio, cuotas y envío gratis */
+  --verde-tinta: #5fd393;
+  --sobre-verde: #052914;
+  --verde-suave: rgba(62, 196, 122, .08);
   --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .45);
 }
 
@@ -278,11 +278,11 @@ kbd { font: 11px var(--mono); border: 1px solid var(--linea-2); border-bottom-wi
 .carta__foto img { width: 100%; height: 100%; object-fit: contain; }
 .insignia { position: absolute; top: 8px; left: 8px; background: #fff; color: #0b0b0c; border: 1px solid rgba(10, 20, 40, .1); font: 500 12px var(--mono); letter-spacing: -0.02em; padding: 2px 6px; border-radius: 6px; }
 .insignia span { color: #6b7380; }
-.insignia--sube { color: #141b2d; }
-.insignia--baja { color: #141b2d; }
+.insignia--sube { color: #fff; }
+.insignia--baja { color: #fff; }
 .carta__estrella { position: absolute; top: 6px; right: 6px; background: rgba(255, 255, 255, .85); color: #8a939c; }
-.carta__estrella:hover { background: #fff; color: #ff5a4e; }
-.carta__estrella.on { color: #ff5a4e; }
+.carta__estrella:hover { background: #fff; color: #141b2d; }
+.carta__estrella.on { color: #141b2d; }
 .carta__cuerpo { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
 .carta__nombre { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
 .carta__detalle { font-size: 13px; color: var(--texto-2); }
@@ -442,11 +442,11 @@ a.pestana { text-decoration: none; }
 .chip.activo, .nav a.activo { color: var(--texto); }
 .chip.activo { border-color: var(--acento); }
 
-/* ── Lo que conviene (descuentos, "mejor precio", cuotas): en coral, con las variables --verde de arriba ── */
+/* ── Lo que conviene (descuentos, "mejor precio", cuotas): en verde, con las variables --verde de arriba ── */
 
-/* Cartel de descuento en las tarjetas: pastilla coral sobre la foto (la foto siempre es blanca) */
-.insignia, .insignia--baja, .insignia--sube { background: #ff5a4e; color: #141b2d; border: 0; font-weight: 500; padding: 3px 8px; border-radius: 6px; }
-.insignia span { color: rgba(20, 27, 45, .72); }
+/* Cartel de descuento en las tarjetas: pastilla verde sobre la foto (la foto siempre es blanca) */
+.insignia, .insignia--baja, .insignia--sube { background: #17944f; color: #fff; border: 0; font-weight: 500; padding: 3px 8px; border-radius: 6px; }
+.insignia span { color: rgba(255, 255, 255, .85); }
 .carta__linea--baja { color: var(--verde-tinta); font-weight: 500; }
 
 /* Al pasar el mouse por una tarjeta, la foto se acerca un poquito */
@@ -653,7 +653,7 @@ img.sin-medir { opacity: 0; }
   .hero .buscador--grande .buscador__boton { padding: 0 18px; font-size: 15px; height: calc(100% - 14px); right: 7px; }
 }
 
-/* Los precios van en el color del texto (el coral es para acciones, lo seleccionado y lo que conviene) */
+/* Los precios van en el color del texto (el verde es para lo que conviene) */
 .carta__precio b { color: var(--texto); }
 .marca-app svg { color: var(--acento); }
-.boton--acento:hover { background: #ff7d73; }
+.boton--acento:hover { opacity: .88; }

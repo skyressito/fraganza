@@ -177,13 +177,13 @@ tienda lo publique con otro nombre.
     cada una se saca con su ✕, o todas con **Borrar todo**.
   - **Ordenar por**: mayor baja en % o en $, mayor descuento, mayor ahorro en $, precio de menor a mayor o al revés,
     menor precio por ml y marca (A–Z). Cada pestaña se acuerda de cómo la ordenaste.
-  - Las tarjetas muestran las cuotas sin interés y el envío gratis en coral, debajo del precio.
+  - Las tarjetas muestran las cuotas sin interés y el envío gratis en verde, debajo del precio.
 - **Ficha del perfume** (`#/perfume/...`): es una página propia, con su link para mandarle a un amigo.
   Arriba está el camino (Inicio › Marca › Perfume); el botón atrás o `Esc` te dejan donde estabas. Tiene:
   - A la izquierda, la foto y **Seguir este perfume**.
   - A la derecha, los tamaños (los sin stock, tachados; **Set** si hay sets en stock) y una frase con cuánto ahorrás.
   - Las 3 perfumerías más baratas, cada una en su recuadro, con cuotas, **Envío gratis**, **precio por ml** y el botón
-    **Ir a [tienda]**. Las más baratas van en coral con el sello **mejor precio** (todas las que empatan; si todas
+    **Ir a [tienda]**. Las más baratas van en verde con el sello **mejor precio** (todas las que empatan; si todas
     cuestan lo mismo, ninguna). El resto se ve con **Ver otras N perfumerías**.
   - **Historial de precios** del tamaño elegido, con 30 días, 90 días o todo.
   - **Otras versiones** (ej. Sauvage EDT, EDP, Parfum, Elixir) y **Más de la marca**.
@@ -215,7 +215,7 @@ En internet se esconden solas las instrucciones que solo sirven en tu Mac. Cada 
 
 ## Diseño
 
-Colores: paleta "Ink Navy + Coral": azul tinta Ink Navy (#141B2D), blanco perla Pearl White (#F4F1EA) y Electric Coral (#FF5A4E) como único acento, también para descuentos, "mejor precio", cuotas y envío gratis (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo color de acento liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
+Colores: paleta "Ink Navy + Pearl": azul tinta Ink Navy (#141B2D) y blanco perla Pearl White (#F4F1EA); los botones van en Pearl White (oscuro) o Ink Navy (claro) y el verde es para descuentos, "mejor precio", cuotas y envío gratis (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo color de acento liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
 
 ## Detalles de uso
 
@@ -226,7 +226,7 @@ Colores: paleta "Ink Navy + Coral": azul tinta Ink Navy (#141B2D), blanco perla 
 - **Fotos parejas**: cada tienda saca la foto con distinto margen blanco. La página mide dónde está el frasco
   en cada foto y lo agranda y centra para que todos ocupen lo mismo (la foto original no se toca). Qué tan
   grande queda se cambia en `LLENO`, en `pagina/app.js`. Cada foto aparece recién cuando ya está acomodada,
-  así no se ve "chica y después grande". El descuento va en un cartel coral sobre la foto.
+  así no se ve "chica y después grande". El descuento va en un cartel verde sobre la foto.
 - Al quitar algo de Mi lista aparece "Deshacer" durante 5 segundos.
 - En pantallas táctiles los botones chicos tienen zona de toque de 44 px; se respeta la isla y la barra del iPhone.
 - Mientras carga una foto se ve una gotita gris; la ficha arranca con la foto chica y la cambia por la grande cuando llega.
