@@ -524,3 +524,8 @@ a.pestana { text-decoration: none; }
 /* La foto aparece recién cuando ya está encuadrada (ver "Equilibrar el tamaño de los frascos" en app.js) */
 img.sin-medir { opacity: 0; }
 .carta__foto img, .hoja__foto img, .miniatura img, .pub__mini img { transition: opacity .18s var(--curva), scale .35s var(--curva); }
+
+/* Aviso de líneas mal escritas en fotos.js (solo en la Mac) */
+.aviso-fotos { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--sube); background: color-mix(in srgb, var(--sube) 8%, transparent); font-size: 13px; color: var(--texto-2); }
+.aviso-fotos b { color: var(--texto); font-weight: 500; }
+.aviso-fotos ul { margin: 6px 0 0; padding-left: 18px; }
