@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 if [ -x "$HOME/.local/bin/python3.12" ]; then PY="$HOME/.local/bin/python3.12"; else PY="python3"; fi
 # Si el proyecto está en GitHub: primero trae lo último (lo que actualizó GitHub),
-# y al terminar sube los precios nuevos para que Netlify los publique.
+# y al terminar sube los precios nuevos para que GitHub Pages los publique.
 EN_GITHUB=$(git remote 2>/dev/null)
 if [ -n "$EN_GITHUB" ]; then git pull --quiet --no-rebase || echo "⚠️  No pude traer lo último de GitHub."; fi
 "$PY" actualizar.py

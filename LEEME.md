@@ -219,25 +219,24 @@ tienda lo publique con otro nombre.
 Mi lista y los filtros que elegiste se guardan en tu navegador. Si cambiás de navegador
 o borrás los datos de navegación, se pierden.
 
-## Actualización automática (GitHub + Netlify)
+## Actualización automática y link de la página (GitHub)
 
-Desde el 6/12/2026 la página se actualiza sola, sin tu Mac:
+Desde el 6/12/2026 la página está en internet y se actualiza sola, sin tu Mac:
 
-- El proyecto está guardado en **https://github.com/skyressito/fraganza**. Es **público** a propósito: con el plan gratis de Netlify, si el proyecto es privado Netlify solo publica los cambios del robot de GitHub y frena los que se hacen desde la Mac ("Unrecognized Git contributor"). No hay nada secreto en él, y los cambios se firman con la dirección anónima de GitHub, no con tu mail.
-- **Todos los días a las 7:00 y a las 19:00** (hora de Argentina) GitHub corre "Actualizar precios" y guarda los precios nuevos.
-- Netlify está conectado a ese proyecto: cuando cambia, **publica la página sola** en
-  https://perfumetro.netlify.app (ya no hace falta arrastrar la carpeta).
+- **Link para compartir: https://skyressito.github.io/perfumetro/**
+- El proyecto está guardado en **https://github.com/skyressito/perfumetro**. Es **público** (no tiene nada secreto; los
+  cambios se firman con la dirección anónima de GitHub, no con tu mail). Al ser público, GitHub Pages es gratis y sin límite.
+- **Todos los días a las 7:00 y a las 19:00** (hora de Argentina) GitHub corre "Actualizar precios" y guarda los precios
+  nuevos. Al terminar, "Publicar la página" sube la carpeta **pagina** a GitHub Pages. También publica solo cada vez que
+  se sube un cambio de la página desde la Mac. Si GitHub Pages falla un momento, reintenta solo al minuto.
 - Para actualizar en otro momento: en GitHub, pestaña **Actions** → **Actualizar precios** → **Run workflow**.
   O doble clic en **Actualizar precios.command** en la Mac: trae lo último de GitHub, actualiza y lo sube.
 - Si una tienda falla, la página muestra sus últimos precios conocidos; en **Actions** se ve el detalle de cada día.
 - Cuesta $0: GitHub regala 2000 minutos por mes y cada actualización usa unos 20.
 
-## Compartir la página con amigos (Netlify Drop)
-
-1. Traé precios nuevos (doble clic en **Actualizar precios.command**).
-2. Entrá a https://app.netlify.com/drop con tu cuenta.
-3. Arrastrá la carpeta **pagina** entera al recuadro "Drop here".
-4. Para actualizar: en tu sitio de Netlify, pestaña **Deploys**, volvé a arrastrar la carpeta **pagina**. El link no cambia.
+**Por qué no Netlify:** al principio estaba en Netlify (perfumetro.netlify.app), pero su plan gratis da 300 créditos y
+cada publicación gasta 15: con 2 actualizaciones por día se acababan en unos 10 días. El link viejo de Netlify
+ahora manda solo al nuevo, y `netlify.toml` le dice a Netlify que no vuelva a publicar (`ignore = "exit 0"`).
 
 En internet se esconden solas las instrucciones que solo sirven en tu Mac. Cada amigo tiene su propia "Mi lista".
 
