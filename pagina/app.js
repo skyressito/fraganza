@@ -142,13 +142,15 @@
     marcas: g.marcas || [],
     generos: g.generos || GENEROS_POR_DEFECTO.slice(),
     tamanos: g.tamanos || [],   // filtro de tamaño del listado (ej. [100])
+    precioMin: g.precioMin || null,   // filtro de precio del listado (null = sin límite)
+    precioMax: g.precioMax || null,
     orden: g.orden || {},   // cómo ordenaste cada pestaña del listado
     limite: POR_PAGINA,
     filtrosAbiertos: false,   // en el celular, si se ven los filtros
     todasLasTiendas: false,   // en la ficha, si se ven todas las perfumerías o solo las 3 más baratas
     rango: 'todo',            // en la ficha, cuánto tiempo muestra el gráfico
   };
-  const guardarFiltros = () => memoria.escribir('filtros3', { marcas: est.marcas, generos: est.generos, tamanos: est.tamanos, orden: est.orden });
+  const guardarFiltros = () => memoria.escribir('filtros3', { marcas: est.marcas, generos: est.generos, tamanos: est.tamanos, precioMin: est.precioMin, precioMax: est.precioMax, orden: est.orden });
 
   // Mi lista: [{clave}] — clave = "perfume::ml|Botella"
   let lista = memoria.leer('lista', []);
@@ -513,7 +515,25 @@
   };
   const GENEROS = ['Masculino', 'Femenino', 'Unisex'];
   const TAMANOS = [...new Set(botellas.map((b) => b.ml))].filter((ml) => botellas.filter((b) => b.ml === ml).length >= 5).sort((a, b) => a - b);
-  const cuantosFiltros = () => est.marcas.length + est.tamanos.length + (est.generos.join() !== GENEROS_POR_DEFECTO.join() ? 1 : 0);
+  const cuantosFiltros = () => est.marcas.length + est.tamanos.length + (est.precioMin || est.precioMax ? 1 : 0) + (est.generos.join() !== GENEROS_POR_DEFECTO.join() ? 1 : 0);
+
+  /* ── Filtro de precio: un slider con dos puntas y los casilleros "Desde" / "Hasta" (como Perfumetto) ── */
+  const PASO_PRECIO = 5000;
+  const PRECIO_TOPE = Math.ceil(Math.max(0, ...botellas.map((b) => b.actual)) / 50000) * 50000 || 1000000;
+  const enRangoDePrecio = (it) => (!est.precioMin || it.rep.actual >= est.precioMin) && (!est.precioMax || it.rep.actual <= est.precioMax);
+  function filtroPrecio() {
+    const min = est.precioMin || 0, max = est.precioMax || PRECIO_TOPE;
+    return `<div class="rango-precio" style="--desde:${(min / PRECIO_TOPE) * 100}%;--hasta:${(max / PRECIO_TOPE) * 100}%">
+        <div class="rango-precio__pista">
+          <input type="range" min="0" max="${PRECIO_TOPE}" step="${PASO_PRECIO}" value="${min}" data-precio="min" aria-label="Precio mínimo">
+          <input type="range" min="0" max="${PRECIO_TOPE}" step="${PASO_PRECIO}" value="${max}" data-precio="max" aria-label="Precio máximo">
+        </div>
+        <div class="rango-precio__campos">
+          <label><span>Desde</span><input type="text" inputmode="numeric" data-precio-campo="min" value="${plata(min)}"></label>
+          <label><span>Hasta</span><input type="text" inputmode="numeric" data-precio-campo="max" value="${plata(max)}"></label>
+        </div>
+      </div>`;
+  }
 
   function lateral(ver, cuentas) {
     const caja = (grupo, v, etiqueta, act) => `<label class="casilla"><input type="checkbox" data-grupo="${grupo}" data-valor="${esc(v)}" ${act ? 'checked' : ''}><span>${esc(etiqueta)}</span></label>`;
@@ -521,6 +541,7 @@
     return `<aside class="lateral ${est.filtrosAbiertos ? 'abierto' : ''}" aria-label="Filtros">
       ${grupo('Mostrar', Object.entries(VISTAS).map(([v, x]) => `<a class="opcion ${v === ver ? 'activa' : ''}" href="#/${x.ruta}">${x.pestana}<span class="cuenta">${nf.format(cuentas[v])}</span></a>`).join(''))}
       ${grupo('Género', GENEROS.map((x) => caja('generos', x, x, est.generos.includes(x))).join(''))}
+      ${grupo('Precio', filtroPrecio())}
       ${grupo(`Marca${est.marcas.length ? ` <span class="cuenta">${est.marcas.length}</span>` : ''}`, `<div class="filtro__lista">${marcas.map((m) => caja('marcas', m, m, est.marcas.includes(m))).join('')}</div>`)}
       ${grupo(`Tamaño${est.tamanos.length ? ` <span class="cuenta">${est.tamanos.length}</span>` : ''}`, `<div class="filtro__chips">${TAMANOS.map((ml) => `<button class="chip ${est.tamanos.includes(ml) ? 'activo' : ''}" data-grupo="tamanos" data-valor="${ml}">${ml} ml</button>`).join('')}</div>`, est.tamanos.length > 0)}
     </aside>`;
@@ -528,8 +549,8 @@
 
   function vistaListado(ver) {
     const base = perfumes.filter((p) => pasaFiltros(p.perf, p.buscar));
-    const cuentas = Object.fromEntries(Object.keys(VISTAS).map((v) => [v, itemsDe(v, base, est.tamanos).length]));
-    const items = itemsDe(ver, base, est.tamanos).sort(ORDENES[ordenDe(ver)][1]);
+    const cuentas = Object.fromEntries(Object.keys(VISTAS).map((v) => [v, itemsDe(v, base, est.tamanos).filter(enRangoDePrecio).length]));
+    const items = itemsDe(ver, base, est.tamanos).filter(enRangoDePrecio).sort(ORDENES[ordenDe(ver)][1]);
     const orden = `<label class="ordenar"><span>Ordenar por</span><select class="selector" data-ordenar="${ver}">
       ${ORDENES_DE[ver].map((k) => `<option value="${k}" ${ordenDe(ver) === k ? 'selected' : ''}>${ORDENES[k][0]}</option>`).join('')}</select></label>`;
     // Los filtros que están puestos, como pastillas que se sacan con la ✕
@@ -538,6 +559,7 @@
       ...(est.generos.join() !== GENEROS_POR_DEFECTO.join() ? est.generos.map((x) => `<button class="pastilla" data-grupo="generos" data-valor="${esc(x)}">${esc(x)} ${I.x}</button>`) : []),
       ...est.marcas.map((m) => `<button class="pastilla" data-grupo="marcas" data-valor="${esc(m)}">${esc(m)} ${I.x}</button>`),
       ...est.tamanos.map((ml) => `<button class="pastilla" data-grupo="tamanos" data-valor="${ml}">${ml} ml ${I.x}</button>`),
+      ...(est.precioMin || est.precioMax ? [`<button class="pastilla" data-borrar-precio>${plata(est.precioMin || 0)} – ${plata(est.precioMax || PRECIO_TOPE)} ${I.x}</button>`] : []),
     ];
     app.innerHTML = `
       <div class="titulo"><h1>${VISTAS[ver].titulo}</h1></div>
@@ -861,7 +883,8 @@
     if ('borrarBusqueda' in d) { est.q = ''; est.limite = POR_PAGINA; dibujar(); return; }
     if ('volver' in d) { volver(); return; }
     if (d.grupo) { alternarFiltro(d.grupo, d.valor); return; }
-    if ('limpiar' in d) { est.marcas = []; est.tamanos = []; est.q = ''; est.generos = GENEROS_POR_DEFECTO.slice(); guardarFiltros(); dibujar(); return; }
+    if ('borrarPrecio' in d) { est.precioMin = est.precioMax = null; est.limite = POR_PAGINA; guardarFiltros(); dibujar(); return; }
+    if ('limpiar' in d) { est.marcas = []; est.tamanos = []; est.precioMin = est.precioMax = null; est.q = ''; est.generos = GENEROS_POR_DEFECTO.slice(); guardarFiltros(); dibujar(); return; }
     if ('todosGeneros' in d) { est.generos = []; guardarFiltros(); dibujar(); return; }
     if ('mas' in d) { est.limite += POR_PAGINA; dibujar(); return; }
     if (d.irMarca) { est.marcas = [d.irMarca]; est.q = ''; guardarFiltros(); location.hash = '#/perfumes'; return; }
@@ -873,7 +896,32 @@
     const d = e.target.dataset;
     if (d.ordenar) { est.orden[d.ordenar] = e.target.value; est.limite = POR_PAGINA; guardarFiltros(); dibujar(); }
     if (d.grupo && e.target.type === 'checkbox') alternarFiltro(d.grupo, d.valor);
+    // Precio: se aplica al soltar el slider o al terminar de escribir en "Desde" / "Hasta"
+    if (d.precio || d.precioCampo) {
+      const caja = e.target.closest('.rango-precio');
+      let min = Number(caja.querySelector('[data-precio="min"]').value), max = Number(caja.querySelector('[data-precio="max"]').value);
+      if (d.precioCampo) {
+        const v = Number(String(e.target.value).replace(/\D/g, '')) || 0;
+        if (d.precioCampo === 'min') min = v; else max = v || PRECIO_TOPE;
+        if (min > max) [min, max] = [max, min];
+      }
+      est.precioMin = min > 0 ? min : null;
+      est.precioMax = max < PRECIO_TOPE ? max : null;
+      est.limite = POR_PAGINA; guardarFiltros(); dibujar();
+    }
   });
+  // Mientras se arrastra el slider se actualizan los números, sin redibujar la página
+  app.addEventListener('input', (e) => {
+    if (!e.target.dataset.precio) return;
+    const caja = e.target.closest('.rango-precio');
+    const a = caja.querySelector('[data-precio="min"]'), b = caja.querySelector('[data-precio="max"]');
+    if (Number(a.value) > Number(b.value)) { if (e.target === a) a.value = b.value; else b.value = a.value; }
+    caja.style.setProperty('--desde', (a.value / PRECIO_TOPE) * 100 + '%');
+    caja.style.setProperty('--hasta', (b.value / PRECIO_TOPE) * 100 + '%');
+    caja.querySelector('[data-precio-campo="min"]').value = plata(Number(a.value));
+    caja.querySelector('[data-precio-campo="max"]').value = plata(Number(b.value));
+  });
+  app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.precioCampo) e.target.blur(); });
   // Buscar: recién al tocar "Buscar" o apretar Enter
   app.addEventListener('submit', (e) => {
     if (!e.target.matches('[data-buscar]')) return;

@@ -739,3 +739,20 @@ img.sin-medir { opacity: 0; }
 @media (max-width: 560px) {
   .carta__precio small { flex-basis: 100%; margin-top: -2px; }
 }
+
+/* ── Filtro de precio: slider con dos puntas ── */
+.rango-precio { padding: 4px 2px 0; }
+.rango-precio__pista { position: relative; height: 24px; }
+.rango-precio__pista::before, .rango-precio__pista::after { content: ""; position: absolute; top: 10px; height: 4px; border-radius: 2px; }
+.rango-precio__pista::before { left: 0; right: 0; background: var(--linea-2); }
+.rango-precio__pista::after { left: var(--desde); right: calc(100% - var(--hasta)); background: var(--texto); }
+.rango-precio input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; background: none; -webkit-appearance: none; appearance: none; pointer-events: none; z-index: 1; }
+.rango-precio input[type=range]::-webkit-slider-runnable-track { height: 24px; background: none; }
+.rango-precio input[type=range]::-moz-range-track { height: 24px; background: none; }
+.rango-precio input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--capa); border: 2px solid var(--texto); cursor: grab; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.rango-precio input[type=range]::-moz-range-thumb { pointer-events: auto; width: 16px; height: 16px; border-radius: 50%; background: var(--capa); border: 2px solid var(--texto); cursor: grab; }
+.rango-precio input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--acento-tinta); outline-offset: 2px; }
+.rango-precio__campos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.rango-precio__campos label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--texto-3); }
+.rango-precio__campos input { color: var(--texto); width: 100%; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--linea-2); background: var(--capa); font-size: 13px; font-variant-numeric: tabular-nums; }
+.rango-precio__campos input:focus { outline: none; border-color: var(--texto-3); }

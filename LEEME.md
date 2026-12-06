@@ -186,7 +186,8 @@ tienda lo publique con otro nombre.
   - **Mi lista**, si tenés perfumes guardados.
 - **Listado**: filtros a la izquierda (en el celular, con el botón **Filtros**):
   - **Mostrar**: Todos (`#/perfumes`), En descuento (`#/descuentos`) o Bajaron de precio (`#/bajaron`).
-  - **Género**, **Marca** y **Tamaño**. Los filtros puestos aparecen arriba como pastillas;
+  - **Género**, **Precio** (un slider con dos puntas, o escribiendo en "Desde" y "Hasta"), **Marca** y **Tamaño**.
+    El precio que se compara es el que muestra la tarjeta. Los filtros puestos aparecen arriba como pastillas;
     cada una se saca con su ✕, o todas con **Borrar todo**.
   - **Ordenar por**: mayor baja en % o en $, mayor descuento, mayor ahorro en $, precio de menor a mayor o al revés,
     menor precio por ml y marca (A–Z). Cada pestaña se acuerda de cómo la ordenaste.
