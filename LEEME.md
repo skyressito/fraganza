@@ -131,6 +131,14 @@ El nombre de la derecha es el que se muestra. Tres formas:
 | `Jean Paul Gaultier \| Le Male EDP => Le Male Le Parfum` | Solo para esa concentración |
 | `Azzaro \| Wanted EDT => Wanted` | Junta todo en UN perfume y lo muestra exactamente así |
 
+Si un mismo nombre corresponde a un perfume de hombre y a otro de mujer, podés poner las dos líneas y
+Fraganza elige según lo que dice el título de cada tienda ("for Him", "Homme", "Men" → la de hombre):
+
+```
+Jean Paul Gaultier | Scandal EDP Intense => Scandal Intense
+Jean Paul Gaultier | Scandal EDP Intense => Scandal Pour Homme Intense
+```
+
 No importa el orden de las palabras ni si repetís la marca. Si ponés la concentración
 (`Jean Paul Gaultier | Le Male EDP => Le Male Le Parfum`), solo se aplica a esa; si no la ponés, a todas.
 

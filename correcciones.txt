@@ -199,3 +199,120 @@ Valentino | Born in Roma Uomo Parfum => Born in Roma Uomo EDT
 # Versace: QPoint lo escribe "Eros Najim Pour Homme"
 Versace | Eros Najim pour Homme Parfum => Eros Najim
 Versace | Dylan Blue Versace Ph Dylan Blue => Versace Pour Homme Dylan Blue EDT
+
+# ── Lista de repetidos de mujer (6/12) ──
+# Armani
+Armani | Emporio Because It S You => Because It’s You
+Armani | Si Fiori x Giorgio Armani Si Fiori => Si Fiori
+Armani | My Way Sunny Vainilla => My Way Sunny Vanilla
+Armani | My Way Yellow Sunny Vanilla => My Way Sunny Vanilla
+# Dior
+Dior | Miss Dior Blooming B => Miss Dior Blooming Bouquet
+Dior | Miss Dior Rose N Rose => Miss Dior Rose N'Roses
+Dior | Miss Dior Roses N Roses => Miss Dior Rose N'Roses
+Dior | J'adore D'Eau Dior J'adore D'Eau => J'adore d'Eau
+ignorar: hair mist
+ignorar: hair spray
+# Dolce & Gabbana
+Dolce & Gabbana | Classic Dolce Gabbana => Classic pour Femme
+Dolce & Gabbana | Classic pour Femme Parf Dolce Gabbana => Classic pour Femme
+Dolce & Gabbana | Dolce Gabanna Classic pour Femme => Classic pour Femme
+Dolce & Gabbana | Dolce Gab Q By => Q by Dolce & Gabbana EDP
+Dolce & Gabbana | Dolce Gab the One Gold => The One Gold EDP
+Dolce & Gabbana | Light Blue Edicion 2025 => Light Blue EDT
+Dolce & Gabbana | Light Blue Vap => Light Blue EDT
+Dolce & Gabbana | Your Devotion Intesne Dolce Gabbana Your Devotion => Your Devotion
+# Givenchy
+Givenchy | Ange O Demon => Ange ou Démon
+Givenchy | Angel O Demonio Givenchy Angel O Demonio => Ange ou Démon
+Givenchy | Ange ou Demon => Ange ou Démon
+Givenchy | Ange O Demon le Secret => Ange ou Démon Le Secret
+Givenchy | Ange ou Demon le Secret => Ange ou Démon Le Secret
+Givenchy | Angel O Demon le Secret Givenchy Angel Demon le Secret => Ange ou Démon Le Secret
+Givenchy | Angel O Demonio le Secret Givenchy Angel Demon le Secret => Ange ou Démon Le Secret
+Givenchy | Irresistible Givenchy => Irresistible
+Givenchy | Irresistible Givenchy Very Floral => Irresistible Very Floral
+Givenchy | Irresistible Givenchy Fraiche => Irresistible Fraîche
+Givenchy | Irresistible Fraiche Givenchy Irresistibl Fraiche => Irresistible Fraîche
+Givenchy | Irresistible Givenchy Rose Velvet => Irresistible Rose Velvet
+Givenchy | Irresistible R Velvet => Irresistible Rose Velvet
+Givenchy | Irresistible Nectar Givenchy Irresistible Nectar Talla => Irresistible Nectar
+Givenchy | Irresistible Nectar => Irresistible Nectar
+Givenchy | Very Irresistible x Givenchy Very Irresistible => Very Irresistible
+Givenchy | L'Interdit Givenchy L'Interdit Int => L'Interdit EDP Intense
+Givenchy | L'Interdit Burning Neroli Edicion Millesime => L'Interdit Millésime Burning Neroli
+Givenchy | L'Interdit Millesime Burning Neroli => L'Interdit Millésime Burning Neroli
+Givenchy | L'Interdit Millesime => L'Interdit Millésime Burning Neroli
+# Hugo Boss
+Hugo Boss | Ladies the Scent => The Scent for Her
+Hugo Boss | The Scent Elx => Boss The Scent Elixir
+# Jean Paul Gaultier
+Jean Paul Gaultier | Classique J P Gaultier Classique => Classique
+Jean Paul Gaultier | Gaultier Divine => Divine
+Jean Paul Gaultier | Divine J P Gaultier Divine => Divine EDP
+Jean Paul Gaultier | Divine J P Gaultier Divine Parfu Elixir => Divine Elixir
+Jean Paul Gaultier | Divine Le Parfum J P Gaultier Divine Le Parfum => Divine Le Parfum
+Jean Paul Gaultier | Jean Pau Gaultier Divine Couture => Divine Couture
+Jean Paul Gaultier | La Belle J P Gaultier La Belle => La Belle
+Jean Paul Gaultier | La Belle Paradise => La Belle Paradise Garden EDP
+Jean Paul Gaultier | La Belle Paradise pour Femme => La Belle Paradise Garden EDP
+Jean Paul Gaultier | La Belle Paradise Garden J P Gaultier Belle Paradise Gard => La Belle Paradise Garden EDP
+# Scandal de mujer: Scandal (EDP), Le Parfum (EDP Intense), Absolu, Elixir, So Scandal, by Night y à Paris
+Jean Paul Gaultier | Scandal EDP Intense => Scandal Intense
+Jean Paul Gaultier | Scandal EDP Intense => Scandal Pour Homme Intense
+Jean Paul Gaultier | Scandal Her EDP Intense => Scandal Intense
+Jean Paul Gaultier | Scandal Le Parfum => Scandal Le Parfum
+Jean Paul Gaultier | Scandal Le Parfum => Scandal Pour Homme Le Parfum
+Jean Paul Gaultier | Scandal J P Gaultier Scandal EDP Intense => Scandal Intense
+Jean Paul Gaultier | Scandal J P Gaultier Scandal => Scandal EDP
+Jean Paul Gaultier | Scandal Absolu Her EDP => Scandal Absolu
+Jean Paul Gaultier | Scandal Absolu Her Parfum => Scandal Absolu
+Jean Paul Gaultier | Jpg Scandal Her Parfum => Scandal Absolu
+Jean Paul Gaultier | Scandal Absolu EDP => Scandal Absolu
+Jean Paul Gaultier | Scandal Absolu Parfum => Scandal Absolu
+Jean Paul Gaultier | Scandal Absolu Concentre Parfum => Scandal Absolu
+Jean Paul Gaultier | Scandal Absolu J Paul Gaultier Scandal Absolu Parfum => Scandal Absolu
+Jean Paul Gaultier | Scandal Her Elixir => Scandal Elixir
+Jean Paul Gaultier | Scandal Parum Elixir => Scandal Elixir
+Jean Paul Gaultier | Scandal By Nighy J P Gaultier Scandal By Nighy => Scandal by Night
+Jean Paul Gaultier | Scandal a Paris J P Gaultier Scandal a Paris => Scandal à Paris EDT
+Jean Paul Gaultier | Scandal a Paris => Scandal à Paris EDT
+Jean Paul Gaultier | So Scandal J P Gaultier So Scandal => So Scandal EDP
+Jean Paul Gaultier | So Scandal Jean Paul Gaultier => So Scandal EDP
+# Prada
+Prada | Le Femme => La Femme
+# Valentino
+Valentino | Born in Roma Coral EDP => Born in Roma Coral Fantasy Donna EDP
+Valentino | Donna Born in Roma Coral EDP => Born in Roma Coral Fantasy Donna EDP
+Valentino | Born in Roma Coral Fantasy Donna => Born in Roma Coral Fantasy Donna
+Valentino | Donna Coral Fantasy => Born in Roma Coral Fantasy Donna EDP
+Valentino | Born in Roma Extradose Donna EDP => Born in Roma Extradose Donna
+Valentino | Born in Roma Extradose Donna Parfum => Born in Roma Extradose Donna
+Valentino | Born in Roma Green EDP => Born in Roma Green Stravaganza Donna EDP
+Valentino | Born in Roma Green Stravaganza => Born in Roma Green Stravaganza Donna
+Valentino | Donna Green Stravaganza => Born in Roma Green Stravaganza Donna EDP
+Valentino | Born in Roma Purple => Born in Roma Purple Melancholia Donna EDP
+Valentino | Donna Born in Roma Purple EDP => Born in Roma Purple Melancholia Donna EDP
+Valentino | Valentino Donna Born in Roma Purple Melancholia => Born in Roma Purple Melancholia Donna EDP
+Valentino | Born in Roma Rendez Vous Ruby => Born in Roma Ruby Donna
+Valentino | Donna Born in Roma Ruby => Born in Roma Ruby Donna
+Valentino | Valentino Donna Born in Roma => Born in Roma Donna
+# Versace
+Versace | Dylan Blue Turquoise => Versace Pour Femme Dylan Turquoise
+Versace | Dylan Turqoise pour Femme => Versace Pour Femme Dylan Turquoise
+Versace | Dylan Turquoise Versace Pf Dylan Turquoise => Versace Pour Femme Dylan Turquoise
+Versace | Pf Dylan Turquoise => Versace Pour Femme Dylan Turquoise
+Versace | Dylan Blue Versace Pf Dylan Blue => Versace Pour Femme Dylan Blue
+Versace | P Femme Dylan Blue => Versace Pour Femme Dylan Blue
+Versace | Dylan Purple pour Femme => Versace Pour Femme Dylan Purple
+Versace | Bright Absolu Versace => Bright Crystal Absolu
+Versace | Versus Red Jeans => Red Jeans
+# YSL
+YSL | Black Opium Yves Saint Lauren Black Opium 090 => Black Opium
+YSL | Yves Sait Laurent Black Opium Pink Glaze => Black Opium Pink Glaze
+YSL | Yves Sanit Laurent Libre => Libre EDP
+YSL | Yves Sanit Laurent Opium Black Neon => Black Opium Neon
+YSL | Libre Leau Nue => Libre L'Eau Nue
+YSL | Libre L'Eau Nue de Peau => Libre L'Eau Nue
+YSL | Libre Berry Crush Fruitee => Libre Berry Crush
+

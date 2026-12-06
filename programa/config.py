@@ -45,7 +45,9 @@ class Tienda:
 
 @dataclass
 class Correcciones:
-    unir: dict = field(default_factory=dict)      # (marca, nombre) -> nombre correcto
+    # [((marca, nombre), nombre correcto)]: una lista, porque el mismo nombre puede tener una corrección
+    # para la versión de hombre y otra para la de mujer
+    unir: list = field(default_factory=list)
     ignorar: List[str] = field(default_factory=list)
 
 
@@ -80,5 +82,5 @@ def leer_correcciones() -> Correcciones:
         elif "=>" in r and "|" in r:
             izq, correcto = r.split("=>", 1)
             marca, nombre = izq.split("|", 1)
-            c.unir[(comparable(marca), comparable(nombre))] = correcto.strip()
+            c.unir.append(((comparable(marca), comparable(nombre)), correcto.strip()))
     return c

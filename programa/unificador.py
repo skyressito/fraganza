@@ -281,6 +281,7 @@ DICE_MUJER = re.compile(r"\b(for her|her|woman|women|femme|mujer|donna|pour elle
 # Una corrección que lleva a un nombre de hombre ("Scandal Pour Homme Absolu") no se aplica
 # a lo que el título dice que es de mujer ("Scandal Absolu Her"): son perfumes distintos.
 NOMBRE_DE_HOMBRE = re.compile(r"\b(homme|uomo|men|him|man)\b")
+DICE_HOMBRE = re.compile(r"\b(for him|him|homme|men|man|uomo|hombre|masculino|m (?:edp|edt|parfum|elixir))\b")
 
 PALABRAS_GENERO = {"homme", "pour", "uomo", "man", "men", "him", "for", "femme", "donna", "woman", "her", "elle"}
 
@@ -457,7 +458,7 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
     # · Si la izquierda dice concentración y la derecha no ("Wanted EDT => Wanted"), todo lo
     #   que coincida pasa a ser UN perfume, que se muestra exactamente como lo escribiste.
     unir = {}
-    for (marca_txt, izquierda), correcto in corr.unir.items():
+    for (marca_txt, izquierda), correcto in corr.unir:
         m = next((m for m in marcas if marca_txt in m.todas()), None)
         if m:
             nombre_izq, conc_izq = _separar(izquierda)
@@ -483,8 +484,16 @@ def agrupar(pubs: List[dict], marcas: List[Marca], corr: Correcciones) -> Dict[s
         mostrar = None
         if not a["nombre"]:
             a["nombre"] = minusculas(marca.nombre)   # "Intenso EDP": el nombre es la marca
-        for conc_izq, nombre_der, conc_der, texto, fijo in unir.get((comparable(marca.nombre), _palabras_clave(marca, a["nombre"])), []):
-            if NOMBRE_DE_HOMBRE.search(comparable(texto)) and DICE_MUJER.search(comparable(pub["titulo"])):
+        candidatas = [e for e in unir.get((comparable(marca.nombre), _palabras_clave(marca, a["nombre"])), [])
+                      if e[0] is None or e[0] == a["concentracion"]]
+        titulo_c = comparable(pub["titulo"])
+        if len({bool(NOMBRE_DE_HOMBRE.search(comparable(e[3]))) for e in candidatas}) > 1:
+            # Hay una corrección para la versión de hombre y otra para la de mujer del mismo nombre
+            # ("Scandal EDP Intense" → Scandal Intense / Scandal Pour Homme Intense): decide el título.
+            de_hombre = bool(DICE_HOMBRE.search(titulo_c))
+            candidatas = [e for e in candidatas if bool(NOMBRE_DE_HOMBRE.search(comparable(e[3]))) == de_hombre]
+        for conc_izq, nombre_der, conc_der, texto, fijo in candidatas:
+            if NOMBRE_DE_HOMBRE.search(comparable(texto)) and DICE_MUJER.search(titulo_c):
                 continue
             if conc_izq is None or conc_izq == a["concentracion"]:
                 a["nombre"] = nombre_der
