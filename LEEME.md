@@ -157,9 +157,10 @@ Siempre hay **una tarjeta por perfume**, aunque cada tienda lo publique con otro
 
 - **Inicio** (`#/`):
   - Arriba, el **buscador**. Al escribir, los resultados aparecen ahí mismo (sin usar el filtro de marcas del listado).
-  - Dos accesos: **Ver todos los descuentos** y **Explorar perfumes**.
-  - **Bajaron desde ayer**: solo los que bajaron de precio desde la actualización anterior (los que subieron no se muestran).
-    "Ver los N" lleva a la lista completa, ordenada por mayor baja en %. Si nada bajó, se ven los descuentos más grandes.
+  - Dos accesos: **Explorar perfumes** y **Ver todos los descuentos**.
+  - **Bajaron hoy**: solo los que bajaron de precio desde la actualización anterior (los que subieron no se muestran).
+    "Ver los N" lleva a la lista completa, ordenada por mayor baja en %. Si nada bajó (o todavía hay un solo día
+    de precios), en su lugar se ven los descuentos más grandes de hoy.
   - **Mi lista**, si tenés perfumes guardados.
 - **Listado**: un solo lugar con tres pestañas y los mismos filtros (marcas, género):
   - **Todos** (`#/perfumes`): cada perfume con sus tamaños y el precio más barato ("desde").
@@ -169,10 +170,12 @@ Siempre hay **una tarjeta por perfume**, aunque cada tienda lo publique con otro
     menor precio por ml y marca (A–Z). Cada pestaña se acuerda de cómo la ordenaste.
 - **Ficha del perfume** (`#/perfume/...`): es una página propia, con su link para mandarle a un amigo.
   "Volver" (o `Esc`, o el botón atrás del celular) te deja donde estabas. Tiene:
-  - Los tamaños arriba. Los que no tienen stock en ninguna tienda aparecen tachados.
+  - Los tamaños arriba, grandes. Los que no tienen stock en ninguna tienda aparecen tachados. Si hay sets en stock,
+    a la derecha aparece **Set**: muestra cada set con su foto, la tienda y el nombre que le pone esa tienda.
   - Una frase con cuánto ahorrás y dónde.
-  - **Dónde comprarlo**: cada tienda, de la más barata a la más cara, con el sello **mejor precio**, las
-    cuotas sin interés, el **precio por ml** y el botón **Ir a la tienda**.
+  - Cada tienda en su propio recuadro, de la más barata a la más cara, con las cuotas sin interés, el
+    **precio por ml** y el botón **Ir a [tienda]**. Las más baratas van en verde con el sello **mejor precio**
+    (todas las que empatan; si todas cuestan lo mismo, ninguna lleva el sello).
   - El gráfico del mejor precio de los últimos 6 meses.
   - **Más de la línea** (ej. Sauvage EDT, EDP, Parfum, Elixir) y **Más de la marca**.
 - **Mi lista**: en la ficha tocá **Seguir este perfume** (o la ☆ de una tarjeta). Muestra el precio de hoy y
@@ -206,6 +209,7 @@ Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de 
 ## Detalles de uso
 
 - Al abrir un perfume, el frasco "crece" de la tarjeta a la ficha (y vuelve al volver).
+- Al pasar el mouse por una tarjeta, la foto se acerca un poquito. El descuento va en un cartel verde sobre la foto.
 - Al quitar algo de Mi lista aparece "Deshacer" durante 5 segundos.
 - En pantallas táctiles los botones chicos tienen zona de toque de 44 px; se respeta la isla y la barra del iPhone.
 - Mientras carga una foto se ve una gotita gris; la ficha arranca con la foto chica y la cambia por la grande cuando llega.

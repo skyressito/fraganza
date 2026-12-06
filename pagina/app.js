@@ -295,7 +295,7 @@
       perf: p.perf, ml: rep.ml, imagen: rep.imagen, estrellaDe: rep.clave,
       insignia: `▼ ${pct(rep.cambio)} <span>(${plata(rep.anterior - rep.actual)})</span>`, insigniaClase: 'insignia--baja',
       detalleTxt: tamanosDe(p),
-      extra: `<div class="carta__linea"><span class="baja">Bajó</span> · ${rep.ml} ml · ${esc(rep.mejor.tienda)}</div>`,
+      extra: `<div class="carta__linea carta__linea--baja">Bajó ${cuandoBajo()} · ${rep.ml} ml · ${esc(rep.mejor.tienda)}</div>`,
       precio: plata(rep.actual), debajo: `antes ${plata(rep.anterior)}`,
     });
   }
@@ -324,6 +324,8 @@
   // "ayer" si la actualización anterior fue ayer; si no, la fecha (ej. "el 3 dic")
   const FECHA_ANTERIOR = todasLasFechas.length > 1 ? todasLasFechas[todasLasFechas.length - 2] : null;
   const desdeCuando = () => (!FECHA_ANTERIOR ? 'la última actualización' : FECHA_ANTERIOR === restarDias(HOY, 1) ? 'ayer' : `el ${fechaCorta(FECHA_ANTERIOR)}`);
+  // "hoy" cuando se compara con ayer (lo normal); si no, "desde el 3 dic"
+  const cuandoBajo = () => (desdeCuando() === 'ayer' ? 'hoy' : `desde ${desdeCuando()}`);
 
   /* ══════════════ INICIO: buscador arriba y lo que bajó desde ayer abajo ══════════════ */
   const EN_INICIO_BAJARON = 8;
@@ -341,16 +343,13 @@
       let secBajaron;
       if (bajaronI.length) {
         secBajaron = `<section class="bloque">
-          <div class="seccion-cabeza"><h2>Bajaron desde ${desdeCuando()}${etiquetaGenero}</h2>
+          <div class="seccion-cabeza"><h2>Bajaron ${cuandoBajo()}${etiquetaGenero}</h2>
             <a class="ver-todos" href="#/bajaron">Ver los ${bajaronI.length} ${I.flecha}</a></div>
           ${gridItems(bajaronI.slice(0, EN_INICIO_BAJARON), 'bajaron')}</section>`;
       } else {
-        // Si nada bajó, se muestran los descuentos más grandes para que el inicio no quede vacío
+        // Si nada bajó (o todavía hay un solo día de precios), van directo los descuentos más grandes
         const top = itemsDe('descuento', deGenero).sort(ORDENES.desc[1]);
-        secBajaron = `<section class="bloque">
-          <div class="seccion-cabeza"><h2>Bajaron desde ${desdeCuando()}</h2></div>
-          <p class="nota-suave">${FECHA_ANTERIOR ? 'Nada bajó desde la actualización anterior.' : 'Cuando actualices los precios otro día, acá vas a ver lo que bajó.'}</p></section>
-          ${top.length ? `<section class="bloque"><div class="seccion-cabeza"><h2>Descuentos más grandes de hoy${etiquetaGenero}</h2>
+        secBajaron = `${top.length ? `<section class="bloque"><div class="seccion-cabeza"><h2>Descuentos más grandes de hoy${etiquetaGenero}</h2>
             <a class="ver-todos" href="#/descuentos">Ver los ${top.length} ${I.flecha}</a></div>
             ${gridItems(top.slice(0, EN_INICIO_BAJARON), 'descuento')}</section>` : ''}`;
       }
@@ -362,8 +361,8 @@
       <div class="portada">
         ${buscador('¿Qué perfume buscás?', true)}
         ${q ? '' : `<div class="accesos">
-          <a class="acceso" href="#/descuentos"><b>Ver todos los descuentos</b><span>${nf.format(nDesc)} perfumes rebajados hoy</span>${I.flecha}</a>
           <a class="acceso" href="#/perfumes"><b>Explorar perfumes</b><span>${nf.format(nPerf)} con stock en ${tiendasConDatos.length} tiendas</span>${I.flecha}</a>
+          <a class="acceso" href="#/descuentos"><b>Ver todos los descuentos</b><span>${nf.format(nDesc)} perfumes rebajados hoy</span>${I.flecha}</a>
         </div>`}
       </div>
       ${cuerpo}`;
@@ -399,7 +398,7 @@
     const items = itemsDe(ver, base).sort(ORDENES[ordenDe(ver)][1]);
     const orden = `<select class="selector" data-ordenar="${ver}" aria-label="Ordenar por">
       ${ORDENES_DE[ver].map((k) => `<option value="${k}" ${ordenDe(ver) === k ? 'selected' : ''}>${ORDENES[k][0]}</option>`).join('')}</select>`;
-    const sub = ver === 'bajaron' ? `desde ${desdeCuando()}` : ver === 'descuento' ? 'el mejor descuento de cada perfume' : 'con stock';
+    const sub = ver === 'bajaron' ? `bajaron ${cuandoBajo()}` : ver === 'descuento' ? 'el mejor descuento de cada perfume' : 'con stock';
     app.innerHTML = `
       <div class="titulo"><h1>${VISTAS[ver].titulo}</h1><span class="suave">${nf.format(items.length)} ${sub}</span></div>
       <div class="pestanas pestanas--vistas">${Object.entries(VISTAS).map(([v, x]) =>
@@ -428,30 +427,56 @@
   const unaPorTienda = (pubs) => Object.values(pubs.reduce((m, x) => { if (!m[x.tienda] || x.final < m[x.tienda].final) m[x.tienda] = x; return m; }, {})).sort((x, y) => x.final - y.final);
   const porMl = (precio, ml) => `$ ${nf.format(Math.round(precio / ml))} el ml`;
 
+  const unir = (lst) => (lst.length < 2 ? lst.join('') : `${lst.slice(0, -1).join(', ')} y ${lst[lst.length - 1]}`);
+  const botonTienda = (x, verde) => `<a class="boton ir-tienda ${verde ? 'ir-tienda--mejor' : ''}" href="${esc(x.link)}" target="_blank" rel="noopener">Ir a ${esc(x.tienda)} ${I.flecha}</a>`;
+  // Sets en stock de un perfume (una por tienda, la más barata), del más barato al más caro
+  const setsDe = (p) => unaPorTienda(p.perf.pubs.filter((x) => x.presentacion === 'Set' && x.disponible));
+
+  // Botones de tamaño (y "Set" a la derecha del todo, si hay sets en stock)
+  function tamanos(p, elegido, haySets) {
+    const t = [...p.botellas.map((o) => ({ ml: o.ml, o })), ...p.agotados.map((ml) => ({ ml, o: null }))].sort((x, y) => x.ml - y.ml);
+    return `<div class="otras tamanos">${t.map(({ ml, o }) => (o
+      ? `<button class="chip ${ml === elegido ? 'activo' : ''}" data-ml="${ml}">${ml} ml</button>`
+      : `<span class="chip chip--agotado" title="Sin stock en ninguna tienda">${ml} ml</span>`)).join('')}
+      ${haySets ? `<button class="chip ${elegido === 'set' ? 'activo' : ''}" data-ml="set">Set</button>` : ''}</div>`;
+  }
+
   function detalle(p, b) {
     const seguido = enLista(b.clave);
-    const tamanos = [...p.botellas.map((o) => ({ ml: o.ml, o })), ...p.agotados.map((ml) => ({ ml, o: null }))].sort((x, y) => x.ml - y.ml);
     const tiendas = unaPorTienda(b.pubs);
+    // "mejor precio" para todas las tiendas que empatan en el precio más bajo (si alguna otra es más cara)
+    const minimo = tiendas[0].final;
+    const hayMasCaras = tiendas.some((x) => x.final > minimo + 1);
+    const mejores = hayMasCaras ? tiendas.filter((x) => x.final <= minimo + 1) : [];
     let resumen = '';
-    if (b.caro && b.caro.final > b.actual) resumen = `En <b>${esc(b.mejor.tienda)}</b> ahorrás <b class="num">${plata(b.caro.final - b.actual)}</b> frente a ${esc(b.caro.tienda)} en el frasco de ${b.ml} ml.`;
-    else if (b.ahorro > 0) resumen = `En <b>${esc(b.mejor.tienda)}</b> ahorrás <b class="num">${plata(b.ahorro)}</b> sobre el precio de lista en el frasco de ${b.ml} ml.`;
+    if (hayMasCaras) resumen = `En <b>${unir(mejores.map((x) => esc(x.tienda)))}</b> ahorrás <b class="num">${plata(tiendas[tiendas.length - 1].final - minimo)}</b> frente a ${esc(tiendas[tiendas.length - 1].tienda)} en el frasco de ${b.ml} ml.`;
+    else if (b.ahorro > 0) resumen = `Ahorrás <b class="num">${plata(b.ahorro)}</b> sobre el precio de lista en el frasco de ${b.ml} ml.`;
     return `
-      <div class="otras">${tamanos.map(({ ml, o }) => (o
-        ? `<button class="chip ${o === b ? 'activo' : ''}" data-ml="${ml}">${ml} ml <span class="cuenta">${plata(o.actual)}</span></button>`
-        : `<span class="chip chip--agotado" title="Sin stock en ninguna tienda">${ml} ml</span>`)).join('')}</div>
       ${resumen ? `<p class="resumen-ahorro">${resumen}</p>` : ''}
-      <h3 class="ficha__sub">Dónde comprarlo <span class="cuenta">${tiendas.length} ${tiendas.length === 1 ? 'tienda' : 'tiendas'}</span></h3>
-      <div class="pubs">${tiendas.map((x, i) => {
-        const d = descuento(x);
-        return `<div class="pub ${i === 0 && tiendas.length > 1 ? 'pub--mejor' : ''}">
-          <span class="pub__tienda">${esc(x.tienda)}${i === 0 && tiendas.length > 1 ? ' <span class="sello sello--acento">mejor precio</span>' : ''}<small>${x.cuotas ? `${x.cuotas} cuotas sin interés` : ''}</small></span>
-          <span class="precio-celda"><b>${plata(x.final)}</b>${d ? `<small><s>${plata(x.lista)}</s> <span class="baja">−${pct(d)}</span></small>` : ''}<small class="por-ml">${porMl(x.final, b.ml)}</small></span>
-          <a class="boton ${i === 0 ? 'boton--acento' : ''} ir-tienda" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="Ir a ${esc(x.tienda)}"><span class="ocultar-movil">Ir a la tienda</span><span class="solo-movil">Ir</span> ${I.externo}</a></div>`;
+      <div class="pubs pubs--tarjetas">${tiendas.map((x) => {
+        const mejor = mejores.includes(x);
+        return `<div class="pub ${mejor ? 'pub--mejor' : ''}">
+          <div class="pub__tienda"><b>${esc(x.tienda)}</b>${mejor ? ' <span class="sello sello--verde">mejor precio</span>' : ''}
+            ${x.cuotas ? `<small class="pub__cuotas">${x.cuotas} cuotas sin interés</small>` : ''}</div>
+          <div class="pub__precio">${descuento(x) ? `<s>${plata(x.lista)}</s>` : ''}<b>${plata(x.final)}</b><small>${porMl(x.final, b.ml)}</small></div>
+          ${botonTienda(x, mejor)}</div>`;
       }).join('')}</div>
-      ${b.setBarato ? `<p class="aviso-set">Ojo: hay un <b>set de ${b.ml} ml</b> más barato, a <b class="num">${plata(b.setBarato.final)}</b> en ${esc(b.setBarato.tienda)}. <a class="abrir" href="${esc(b.setBarato.link)}" target="_blank" rel="noopener">Ver set ${I.externo}</a></p>` : ''}
+      ${b.setBarato ? `<p class="aviso-set">Ojo: hay un <b>set de ${b.ml} ml</b> más barato, a <b class="num">${plata(b.setBarato.final)}</b> en ${esc(b.setBarato.tienda)}. Lo ves en <b>Set</b>, arriba.</p>` : ''}
       <div class="acciones-detalle">
         <button class="boton" data-estrella="${esc(b.clave)}">${I.estrella(seguido)} ${seguido ? 'En Mi lista' : 'Seguir este perfume'}</button>
       </div>`;
+  }
+
+  // Lista de sets: foto, tienda, precio y el nombre que le pone cada tienda
+  function detalleSets(sets) {
+    return `<div class="pubs pubs--tarjetas">${sets.map((x, i) => `
+      <div class="pub pub--set">
+        <span class="pub__mini foto-fondo">${foto(x.imagen)}</span>
+        <div class="pub__tienda"><b>${esc(x.tienda)}</b> <span class="sello sello--gris">set</span>
+          <small class="pub__titulo">${esc(x.titulo)}</small>
+          ${x.cuotas ? `<small class="pub__cuotas">${x.cuotas} cuotas sin interés</small>` : ''}</div>
+        <div class="pub__precio">${descuento(x) ? `<s>${plata(x.lista)}</s>` : ''}<b>${plata(x.final)}</b></div>
+        ${botonTienda(x, false)}</div>`).join('')}</div>`;
   }
 
   function vistaFicha(clave, mlTxt) {
@@ -460,6 +485,8 @@
       app.innerHTML = `<div class="vacio"><b>No encontramos ese perfume</b>Puede que ya no tenga stock en ninguna tienda. <a class="abrir" href="#/">Volver al inicio</a></div>`;
       return;
     }
+    const sets = setsDe(p);
+    const verSets = mlTxt === 'set' && sets.length > 0;
     const pedido = Number(mlTxt) || null;
     const b = p.botellas.find((x) => x.ml === pedido) || p.botellas.find((x) => x.ml === 100) || p.botellas[p.botellas.length - 1];
     const datos = [p.perf.genero, p.perf.concentracion].filter(Boolean).join(' · ');
@@ -472,20 +499,21 @@
       <div class="ficha">
         <button class="volver" data-volver>${I.flecha} Volver</button>
         <div class="hoja__grid">
-          <div class="hoja__foto foto-fondo">${foto(b.imagen, false, true, p.imagen)}</div>
+          <div class="hoja__foto foto-fondo">${verSets ? foto(sets[0].imagen, false, true, p.imagen) : foto(b.imagen, false, true, p.imagen)}</div>
           <div class="hoja__info">
             <button class="fila__marca marca-enlace" data-ir-marca="${esc(p.perf.marca)}">${esc(p.perf.marca)}</button>
             <h1>${esc(nombreCorto(p.perf))}</h1>
             <p class="hoja__datos">${datos ? `<span class="suave">${esc(datos)}</span> · ` : ''}<a class="abrir" href="https://www.fragrantica.es/buscar/?query=${encodeURIComponent(p.perf.marca + ' ' + p.perf.nombre)}" target="_blank" rel="noopener">Notas en Fragrantica ${I.externo}</a></p>
-            ${detalle(p, b)}
+            ${tamanos(p, verSets ? 'set' : b.ml, sets.length > 0)}
+            ${verSets ? detalleSets(sets) : detalle(p, b)}
           </div>
         </div>
-        <div class="hoja__grafico">
+        ${verSets ? '' : `<div class="hoja__grafico">
           <h3>Mejor precio de ${b.ml} ml · últimos 6 meses</h3>
           ${grafico(b)}
           <p class="nota">${b.fechas.length < 2 ? 'Por ahora hay un solo día registrado. Cada actualización suma un punto.' :
             `Mínimo registrado <b class="num">${plata(b.minHist)}</b>${b.prom30 ? ` · Promedio 30 días <b class="num">${plata(b.prom30)}</b>` : ''}`}</p>
-        </div>
+        </div>`}
         ${deLinea.length ? `<section class="bloque"><div class="seccion-cabeza"><h2>Más de la línea ${esc(linea)}</h2></div>${gridPerfumes(deLinea.slice(0, 8))}</section>` : ''}
         ${deMarca.length ? `<section class="bloque"><div class="seccion-cabeza"><h2>Más de ${esc(p.perf.marca)}</h2>
           ${deMarca.length > 8 ? `<button class="ver-todos" data-ir-marca="${esc(p.perf.marca)}">Ver los ${deMarca.length} ${I.flecha}</button>` : ''}</div>${gridPerfumes(deMarca.slice(0, 8))}</section>` : ''}
