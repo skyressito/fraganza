@@ -1,4 +1,4 @@
-"""PERFÚMETRO — junta los precios de hoy y abre la página.
+"""PERFUMETRO — junta los precios de hoy y abre la página.
 
 Cómo usarlo (en la Terminal, dentro de la carpeta perfumetro):
     python3 actualizar.py                 → consulta todas las tiendas y abre la página
@@ -69,7 +69,7 @@ def main():
         pedidas = [x.strip().lower() for x in sys.argv[sys.argv.index("--solo") + 1].split(",")]
         a_consultar = [t for t in tiendas if t.nombre.lower() in pedidas]
         args.discard(sys.argv[sys.argv.index("--solo") + 1])
-    print(f"\nPERFÚMETRO · marcas: {', '.join(m.nombre for m in marcas)}")
+    print(f"\nPERFUMETRO · marcas: {', '.join(m.nombre for m in marcas)}")
     db = historial.conectar()
 
     fallaron = []

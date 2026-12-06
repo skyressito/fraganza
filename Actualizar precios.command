@@ -1,5 +1,5 @@
 #!/bin/bash
-# Doble clic en este archivo = junta los precios de hoy y abre Perfúmetro.
+# Doble clic en este archivo = junta los precios de hoy y abre Perfumetro.
 cd "$(dirname "$0")" || exit 1
 if [ -x "$HOME/.local/bin/python3.12" ]; then PY="$HOME/.local/bin/python3.12"; else PY="python3"; fi
 # Si el proyecto está en GitHub: primero trae lo último (lo que actualizó GitHub),

@@ -37,7 +37,7 @@ jobs:
 
       - name: Guardar los precios nuevos
         run: |
-          git config user.name "Perfúmetro (automático)"
+          git config user.name "Perfumetro (automático)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add datos/precios.db pagina/datos.js
           if git diff --cached --quiet; then

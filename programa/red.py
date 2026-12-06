@@ -1,4 +1,4 @@
-"""Cómo Perfúmetro se conecta a internet: despacio y con buenos modales.
+"""Cómo Perfumetro se conecta a internet: despacio y con buenos modales.
 
 - Se presenta con un nombre honesto (no se hace pasar por un navegador).
 - Espera PAUSA_SEGUNDOS entre una consulta y otra, para no molestar a la tienda.
