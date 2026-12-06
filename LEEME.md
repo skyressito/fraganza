@@ -157,37 +157,38 @@ Por defecto se ven **solo perfumes de hombre** (la casilla *Masculino* viene mar
 o unisex, marcá esa casilla en Perfumes o Descuentos; **Limpiar** vuelve a dejar solo Masculino.
 Los perfumes sin género informado (por ejemplo, Mancera) se muestran siempre.
 
-La página copia lo que más te gusta de AlPerfume (inicio, listado y ficha) y suma la sección de descuentos de Perfumetto.
-Siempre hay **una tarjeta por perfume**, aunque cada tienda lo publique con otro nombre.
+La página sigue la estructura de AlPerfume (inicio, listado con filtros a la izquierda y ficha), con los colores
+y el nombre de Fraganza, más los accesos a perfumes y descuentos. Siempre hay **una tarjeta por perfume**, aunque cada
+tienda lo publique con otro nombre.
 
 - **Inicio** (`#/`):
-  - Arriba, el **buscador**. Al escribir, los resultados aparecen ahí mismo (sin usar el filtro de marcas del listado).
+  - Una franja arriba con el **buscador**: los resultados aparecen recién al tocar **Buscar** (o Enter).
+    Busca en todas las marcas, sin usar los filtros del listado.
   - Dos accesos: **Explorar perfumes** y **Ver todos los descuentos**.
-  - **Bajaron hoy**: solo los que bajaron de precio desde la actualización anterior (los que subieron no se muestran).
-    "Ver los N" lleva a la lista completa, ordenada por mayor baja en %. Si nada bajó (o todavía hay un solo día
-    de precios), en su lugar se ven los descuentos más grandes de hoy.
+  - **Bajaron hoy**: los que más bajaron de precio desde la actualización anterior (los que subieron no se muestran).
+    Aparece desde que hay dos días de precios. "Ver todos los que bajaron" lleva a la lista completa.
+  - **Ofertas de hoy**: los descuentos más grandes. "Ver todas las ofertas" lleva al listado de descuentos.
   - **Mi lista**, si tenés perfumes guardados.
-- **Listado**: un solo lugar con tres pestañas y los mismos filtros (marcas, género):
-  - **Todos** (`#/perfumes`): cada perfume con sus tamaños y el precio más barato ("desde").
-  - **En descuento** (`#/descuentos`): todos los perfumes rebajados hoy, con el tamaño que tiene más descuento.
-  - **Bajaron** (`#/bajaron`): lo que bajó desde la actualización anterior, con el tamaño que más bajó.
+- **Listado**: filtros a la izquierda (en el celular, con el botón **Filtros**):
+  - **Mostrar**: Todos (`#/perfumes`), En descuento (`#/descuentos`) o Bajaron de precio (`#/bajaron`).
+  - **Género**, **Marca**, **Tamaño** y **Concentración**. Los filtros puestos aparecen arriba como pastillas;
+    cada una se saca con su ✕, o todas con **Borrar todo**.
   - **Ordenar por**: mayor baja en % o en $, mayor descuento, mayor ahorro en $, precio de menor a mayor o al revés,
     menor precio por ml y marca (A–Z). Cada pestaña se acuerda de cómo la ordenaste.
+  - Las tarjetas muestran las cuotas sin interés y el envío gratis en verde, debajo del precio.
 - **Ficha del perfume** (`#/perfume/...`): es una página propia, con su link para mandarle a un amigo.
-  "Volver" (o `Esc`, o el botón atrás del celular) te deja donde estabas. Tiene:
-  - Los tamaños arriba, grandes. Los que no tienen stock en ninguna tienda aparecen tachados. Si hay sets en stock,
-    a la derecha aparece **Set**: muestra cada set con su foto, la tienda y el nombre que le pone esa tienda.
-  - Una frase con cuánto ahorrás y dónde.
-  - Cada tienda en su propio recuadro, de la más barata a la más cara, con las cuotas sin interés, **Envío gratis**
-    (si el precio llega al mínimo de esa tienda), el **precio por ml** y el botón **Ir a [tienda]** a la derecha
-    (abajo en el celular). Las más baratas van en verde con el sello **mejor precio**
-    (todas las que empatan; si todas cuestan lo mismo, ninguna lleva el sello).
-  - El gráfico del mejor precio de los últimos 6 meses.
-  - **Más de la línea** (ej. Sauvage EDT, EDP, Parfum, Elixir) y **Más de la marca**.
+  Arriba está el camino (Inicio › Marca › Perfume); el botón atrás o `Esc` te dejan donde estabas. Tiene:
+  - A la izquierda, la foto y **Seguir este perfume**.
+  - A la derecha, los tamaños (los sin stock, tachados; **Set** si hay sets en stock) y una frase con cuánto ahorrás.
+  - Las 3 perfumerías más baratas, cada una en su recuadro, con cuotas, **Envío gratis**, **precio por ml** y el botón
+    **Ir a [tienda]**. Las más baratas van en verde con el sello **mejor precio** (todas las que empatan; si todas
+    cuestan lo mismo, ninguna). El resto se ve con **Ver otras N perfumerías**.
+  - **Historial de precios** del tamaño elegido, con 30 días, 90 días o todo.
+  - **Otras versiones** (ej. Sauvage EDT, EDP, Parfum, Elixir) y **Más de la marca**.
 - **Perfumerías** (`#/perfumerias`): cada tienda con cuántos perfumes tiene, en cuántos frascos es la más barata,
   desde cuánto el envío es gratis, hasta cuántas cuotas y links a la tienda y a su página de beneficios.
 - **Mi lista**: en la ficha tocá **Seguir este perfume** (o la ☆ de una tarjeta). Muestra el precio de hoy y
-  cuánto subió o bajó desde la actualización anterior.
+  cuánto bajó desde la actualización anterior.
 - **Marcas**:
   - **mínimo**: el precio más bajo que registró Fraganza.
   - **set más barato**: hay un set del mismo tamaño que cuesta menos que la botella sola.
@@ -216,7 +217,6 @@ Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de 
 
 ## Detalles de uso
 
-- Al abrir un perfume, el frasco "crece" de la tarjeta a la ficha (y vuelve al volver).
 - Al pasar el mouse por una tarjeta, la foto se acerca un poquito.
 - **Qué foto se muestra**: en las tarjetas, siempre la del tamaño estándar del perfume (el más cercano a 100 ml;
   la botella se diseña para ese tamaño). Entre tiendas se prefiere la foto de Rouge, Beauty24, Juleriaque, etc.,
