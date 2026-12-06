@@ -838,17 +838,18 @@ img.sin-medir { opacity: 0; }
 :root[data-theme="dark"] .barra-sup :is(.marca-app, .nav a, .estado > summary) { text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .barra-sup :is(.marca-app, .nav a, .estado > summary) { text-shadow: 0 1px 3px rgba(0, 0, 0, .45); } }
 
-/* ── PRUEBA · Fondo cuadriculado (líneas finas, como papel milimetrado). Para sacarlo: borrar este bloque ── */
-body {
-  background-color: var(--fondo);
-  background-image:
-    linear-gradient(to right, var(--punto-fondo) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--punto-fondo) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-attachment: fixed;
+/* ── PRUEBA · Puntitos solo arriba, alrededor del buscador, que se desvanecen hacia abajo y a los costados.
+   Más abajo el fondo queda liso para que las tarjetas se lean limpias. Para sacarlo: borrar este bloque ── */
+.hero::after {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: -140px; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background-image: radial-gradient(circle at center, var(--punto-fondo) 1px, transparent 1.4px);
+  background-size: 16px 16px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 85% at 50% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 85% at 50% 0%, #000 30%, transparent 100%);
+  pointer-events: none;
 }
-:root { --punto-fondo: rgba(20, 27, 45, .06); }
-:root[data-theme="dark"] { --punto-fondo: rgba(244, 241, 234, .05); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --punto-fondo: rgba(244, 241, 234, .05); } }
+:root { --punto-fondo: rgba(20, 27, 45, .2); }
+:root[data-theme="dark"] { --punto-fondo: rgba(244, 241, 234, .22); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --punto-fondo: rgba(244, 241, 234, .22); } }
 /* En la prueba de fondo, el inicio deja ver el dibujo (solo queda el resplandor, sin la franja lisa) */
 .hero::before { background: radial-gradient(ellipse min(720px, 90vw) 300px at 50% 42%, var(--brillo-hero), var(--brillo-hero-2) 72%); }
