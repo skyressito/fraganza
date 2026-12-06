@@ -39,12 +39,14 @@ python3 actualizar.py --solo Rouge     # consulta solo esa tienda (o varias: --s
 |---|---|---|
 | Juleriaque, Rouge, Beauty24, Fiorani, El Balcón, Farmacia del Pueblo, La Franco | VTEX | ✅ |
 | Shop Gallery, Farmalife, Get The Look, Pigmento, Simplicity, Farmacity | VTEX | ✅ |
-| Ruiz y Roca, QPoint, Raffe | Tiendanube | ✅ (sin dato de cuotas) |
+| Ruiz y Roca, QPoint, Raffe, Lymage | Tiendanube | ✅ (sin dato de cuotas). Se leen por la página de cada marca: su robots.txt no permite usar el buscador |
 | Edition Privée | Magento (lector propio) | ✅ Perfumería de nicho: Mancera y Parfums de Marly |
 | Bancoperfumes | — | ⏸ Vende sobre todo decants (5-10 ml), queda afuera |
 | Parfumerie | — | ❌ Bloquea las consultas automáticas, queda afuera |
+| Lucatmi | Shopify | ⏸ No vende ninguna de las marcas que seguimos |
 
-Una consulta completa a las 17 tiendas con las 17 marcas tarda unos 15 minutos.
+Una consulta completa a las 18 tiendas con las 17 marcas tarda unos 15 a 20 minutos.
+La lista se revisó contra AlPerfume y Perfumetto el 6/12/2026.
 
 ---
 

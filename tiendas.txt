@@ -6,6 +6,7 @@
 #  Para prenderla, borrá el #.
 #
 #  Plataformas que Fraganza sabe leer: vtex, tiendanube, magento (Edition Privée)
+#  (revisado contra AlPerfume y Perfumetto el 6/12/2026)
 # ─────────────────────────────────────────────────────────────
 
 Juleriaque | vtex | https://www.juleriaque.com.ar
@@ -28,8 +29,11 @@ Farmacity           | vtex | https://www.farmacity.com
 Raffe               | tiendanube | https://raffeperfumerias.com
 Simplicity          | vtex | https://www.simplicity.com.ar
 Edition Privée      | magento | https://www.editionprivee.com
+Lymage              | tiendanube | https://lymage.com.ar
 
 # Bancoperfumes: vende sobre todo decants (frasquitos de 5-10 ml), no frascos enteros. Queda afuera.
 # Bancoperfumes       | tiendanegocio | https://bancoperfumes.tiendanegocio.com
 # Parfumerie: bloquea las consultas automáticas (protección anti-robots), así que queda afuera.
 # Parfumerie          | parfumerie | https://www.parfumerie.com.ar
+# Lucatmi: está en AlPerfume, pero no vende ninguna de las marcas que seguimos (vende Montblanc, Jimmy Choo,
+# Coach, Lacoste, Shiseido...). Si algún día sumás esas marcas, se puede prender (es una tienda Shopify).

@@ -23,4 +23,5 @@ window.PERFUMERIAS = {
   'La Franco':           { envioGratis: null,   beneficios: null },
   'Farmacia del Pueblo': { envioGratis: null,   beneficios: null },
   'Edition Privée':      { envioGratis: null,   beneficios: null },
+  'Lymage':              { envioGratis: null,   beneficios: null },
 };

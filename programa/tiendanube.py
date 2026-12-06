@@ -1,10 +1,15 @@
-"""Lector de tiendas hechas con Tiendanube (Ruiz y Roca, QPoint, ...).
+"""Lector de tiendas hechas con Tiendanube (Ruiz y Roca, QPoint, Raffe, Lymage, ...).
 
 Tiendanube no tiene una "puerta" pública de datos como VTEX, pero cada página de
-búsqueda trae adentro un bloque ordenado con los productos completos (el que usa
-la propia tienda para funcionar). Fraganza busca cada marca y lee ese bloque:
+productos trae adentro un bloque ordenado con los productos completos (el que usa
+la propia tienda para funcionar). Fraganza lee ese bloque.
 
-  /search/?q=<marca>&page=1, 2, 3...
+IMPORTANTE: las tiendas Tiendanube prohíben en su robots.txt usar el buscador
+(/search/), así que Fraganza NO lo usa. En su lugar:
+  1. Lee la página de marcas (/marcas/) y entra a la página de cada marca que sigue:
+       /marcas/dior/?page=1, 2, 3...
+  2. Si la tienda no tiene página de marcas (o falta alguna marca), recorre su sección
+     de perfumes (/perfumes/, o si no existe /productos/) y se queda con las marcas que sigue.
 
 Ese bloque es igual en todas las tiendas Tiendanube, aunque se vean distintas.
 
@@ -20,12 +25,13 @@ import time
 import urllib.error
 import urllib.request
 from typing import List
-from urllib.parse import quote
+from urllib.parse import urljoin
 
 from . import red
 from .config import Marca, Tienda
 
-MAX_PAGINAS = 30
+MAX_PAGINAS = 30          # por marca
+MAX_PAGINAS_SECCION = 120  # al recorrer toda la sección de perfumes
 
 
 def _pedir_html(url: str) -> str:
@@ -86,24 +92,70 @@ def _texto(valor) -> str:
     return valor or ""
 
 
+def _paginas(url_base: str, maximo: int):
+    """Recorre url?page=1, 2, 3... y devuelve los productos de cada página hasta que no haya nuevos."""
+    vistos = set()
+    separador = "&" if "?" in url_base else "?"
+    for pagina in range(1, maximo + 1):
+        try:
+            html = _pedir_html(f"{url_base}{separador}page={pagina}")
+        except RuntimeError:
+            if pagina == 1:
+                return
+            break
+        nuevos = [p for p in _productos_de_la_pagina(html) if p.get("id") not in vistos]
+        if not nuevos:
+            break
+        for p in nuevos:
+            vistos.add(p.get("id"))
+            yield p
+
+
+def _paginas_de_marcas(tienda: Tienda, marcas: List[Marca]) -> dict:
+    """Lee /marcas/ y devuelve {nombre de marca: dirección de su página} para las marcas que seguimos."""
+    try:
+        html = _pedir_html(f"{tienda.url}/marcas/")
+    except RuntimeError:
+        return {}
+    encontradas = {}
+    for href, texto in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>\s*([^<]{2,60}?)\s*<', html):
+        for marca in marcas:
+            if marca.nombre not in encontradas and marca.coincide(texto):
+                url = urljoin(tienda.url + "/", href).split("?")[0].split("#")[0]
+                if url.rstrip("/") != tienda.url.rstrip("/"):
+                    encontradas[marca.nombre] = url
+    return encontradas
+
+
+def _es_de_la_marca(marca: Marca, p: dict, nombre: str) -> bool:
+    return marca.coincide(p.get("brand") or "") or any(
+        nombre.lower().startswith(v + " ") or nombre.lower().startswith(v + " -") for v in marca.todas())
+
+
 def obtener(tienda: Tienda, marcas: List[Marca]) -> List[dict]:
     publicaciones = []
+    # 1) La página de cada marca
+    por_marca = _paginas_de_marcas(tienda, marcas)
     for marca in marcas:
-        vistos = set()
-        # Las siglas (YSL) se buscan por el nombre completo, que es como lo escriben las tiendas.
-        busqueda = marca.variantes[0] if len(marca.nombre) <= 3 and marca.variantes else marca.nombre
-        for pagina in range(1, MAX_PAGINAS + 1):
-            html = _pedir_html(f"{tienda.url}/search/?q={quote(busqueda)}&page={pagina}")
-            productos = _productos_de_la_pagina(html)
-            nuevos = [p for p in productos if p.get("id") not in vistos]
-            if not nuevos:
-                break
-            for p in nuevos:
-                vistos.add(p.get("id"))
+        if marca.nombre not in por_marca:
+            continue
+        for p in _paginas(por_marca[marca.nombre], MAX_PAGINAS):
+            nombre = _texto(p.get("name"))
+            publicaciones.extend(_publicaciones_de(tienda, marca, p, nombre))
+    # 2) Las marcas que no tienen página propia: se recorre la sección de perfumes una sola vez
+    faltan = [m for m in marcas if m.nombre not in por_marca]
+    if faltan:
+        for seccion in ("/perfumes/", "/productos/"):
+            hubo = False
+            for p in _paginas(tienda.url + seccion, MAX_PAGINAS_SECCION):
+                hubo = True
                 nombre = _texto(p.get("name"))
-                if not (marca.coincide(p.get("brand") or "") or any(nombre.lower().startswith(v + " ") or nombre.lower().startswith(v + " -") for v in marca.todas())):
-                    continue
-                publicaciones.extend(_publicaciones_de(tienda, marca, p, nombre))
+                for marca in faltan:
+                    if _es_de_la_marca(marca, p, nombre):
+                        publicaciones.extend(_publicaciones_de(tienda, marca, p, nombre))
+                        break
+            if hubo:
+                break
     return publicaciones
 
 
