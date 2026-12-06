@@ -234,6 +234,10 @@
   // Pide a la tienda la foto en alta resolución (VTEX: /ids/123-400-400/ ; Tiendanube: -480-0)
   const fotoGrande = (url) => (url || '').replace(/\/ids\/(\d+)-400-400\//, '/ids/$1-1000-1000/').replace('-480-0.', '-1024-1024.');
   const grandesListas = new Set();
+  // Versión al doble para las tarjetas: la tarjeta mide ~290 px, la foto se agranda para encuadrar el frasco
+  // y las pantallas Retina tienen el doble de puntos, así que la de 400 se veía borrosa (sobre todo con zoom).
+  // Si la tienda no tiene la grande, se usa la de 400 (está en src).
+  const fotoDoble = (url) => (url || '').replace(/\/ids\/(\d+)-400-400\//, '/ids/$1-800-800/').replace('-480-0.', '-1024-1024.');
 
   /* ── Equilibrar el tamaño de los frascos ──
      Cada tienda saca la foto con distinto margen blanco: en unas el frasco ocupa toda la foto y en otras
@@ -315,19 +319,20 @@
     medirFoto(img.currentSrc || img.src, () => { clearTimeout(reserva); encuadrar(img); });
   };
 
-  function foto(url, perezosa = true, grande = false, respaldo = '') {
+  function foto(url, perezosa = true, grande = false, respaldo = '', nitida = false) {
     if (!url) url = respaldo;
     if (!url) return '';
     // La foto grande arranca con la chica (que ya está cargada) y se cambia cuando llega la de alta resolución.
     if (grande && grandesListas.has(fotoGrande(url))) url = fotoGrande(url);   // ya la bajamos antes: directo la grande
     const g = grande && fotoGrande(url) !== url ? ` data-grande="${esc(fotoGrande(url))}"` : '';
-    const r = (respaldo && respaldo !== url ? `data-respaldo="${esc(respaldo)}"` : '') + g;
+    const doble = nitida && !grande && fotoDoble(url) !== url ? ` srcset="${esc(fotoDoble(url))}"` : '';
+    const r = (respaldo && respaldo !== url ? `data-respaldo="${esc(respaldo)}"` : '') + g + doble;
     // Si ya la medimos antes, el encuadre va desde el principio (así no "salta" al redibujar)
     const medida = claveFoto(url) in ajustes;
     const t = medida ? encuadre(ajustes[claveFoto(url)], 1, 1) : '';
     if (!medida) medirFoto(url);   // se empieza a medir ya, mientras carga la foto
     // si la foto falla, prueba la foto principal del perfume; si también falla, no muestra nada
-    return `<img src="${esc(url)}"${medida ? '' : ' class="sin-medir"'} ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="transform:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
+    return `<img src="${esc(url)}"${medida ? '' : ' class="sin-medir"'} ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="transform:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.srcset&&!this.dataset.sinDoble){this.dataset.sinDoble=1;this.removeAttribute('srcset')}else if(this.dataset.respaldo){this.removeAttribute('srcset');this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
   }
 
   const miniatura = (url) => `<span class="miniatura foto-fondo">${foto(url)}</span>`;
@@ -367,7 +372,7 @@
   function tarjeta({ perf, ml, imagen, insignia, insigniaClase, estrellaDe, detalleTxt, extra, precio, debajo, pie }) {
     return `<article class="carta" data-abrir="${esc(perf.clave + SEP + (ml || ''))}" tabindex="0" role="link" aria-label="${esc(perf.marca + ' ' + perf.nombre)}">
       <div class="carta__foto foto-fondo">
-        ${foto(imagen, true, false, porPerfume.get(perf.clave)?.imagen)}
+        ${foto(imagen, true, false, porPerfume.get(perf.clave)?.imagen, true)}
         ${insignia ? `<span class="insignia ${insigniaClase || ''}">${insignia}</span>` : ''}
         ${estrellaDe ? `<button class="estrella carta__estrella ${enLista(estrellaDe) ? 'on' : ''}" data-estrella="${esc(estrellaDe)}" aria-label="${enLista(estrellaDe) ? 'Quitar de' : 'Agregar a'} Mi lista">${I.estrella(enLista(estrellaDe))}</button>` : ''}
       </div>
