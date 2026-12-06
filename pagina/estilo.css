@@ -821,3 +821,58 @@ img.sin-medir { opacity: 0; }
   box-shadow: var(--vidrio-sombra), var(--vidrio-brillo);
 }
 .hero .acceso:hover { background: var(--vidrio-fuerte); }
+
+/* ── PRUEBA · Look "cristal transparente" (inspirado en Clear Crystal) ──
+   Casi sin tinte ni desenfoque en el medio (se ve lo de atrás nítido), borde blanco fino y marcado,
+   y brillos en los cantos que dan sensación de vidrio grueso. Para volver al vidrio esmerilado: borrar este bloque. */
+:root {
+  --vidrio: rgba(255, 255, 255, .14);
+  --vidrio-fuerte: rgba(255, 255, 255, .26);
+  --vidrio-borde: rgba(255, 255, 255, .95);
+  --vidrio-filtro: blur(3px) saturate(150%) brightness(1.04);
+  --vidrio-brillo:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, .55),
+    inset 3px 0 6px -3px rgba(255, 255, 255, .9),
+    inset -3px 0 6px -3px rgba(255, 255, 255, .9),
+    inset 0 10px 16px -12px rgba(255, 255, 255, .8),
+    inset 0 -10px 16px -12px rgba(20, 27, 45, .18);
+  --vidrio-sombra: 0 10px 30px rgba(20, 27, 45, .14), 0 1px 2px rgba(20, 27, 45, .1);
+}
+:root[data-theme="dark"] {
+  --vidrio: rgba(255, 255, 255, .05);
+  --vidrio-fuerte: rgba(255, 255, 255, .1);
+  --vidrio-borde: rgba(255, 255, 255, .7);
+  --vidrio-filtro: blur(3px) saturate(150%) brightness(1.1);
+  --vidrio-brillo:
+    inset 0 1.5px 0 rgba(255, 255, 255, .85),
+    inset 0 -1px 0 rgba(255, 255, 255, .3),
+    inset 3px 0 6px -3px rgba(255, 255, 255, .55),
+    inset -3px 0 6px -3px rgba(255, 255, 255, .55),
+    inset 0 10px 16px -12px rgba(255, 255, 255, .45),
+    inset 0 -10px 16px -12px rgba(0, 0, 0, .35);
+  --vidrio-sombra: 0 12px 34px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .3);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --vidrio: rgba(255, 255, 255, .05);
+  --vidrio-fuerte: rgba(255, 255, 255, .1);
+  --vidrio-borde: rgba(255, 255, 255, .7);
+  --vidrio-filtro: blur(3px) saturate(150%) brightness(1.1);
+  --vidrio-brillo:
+    inset 0 1.5px 0 rgba(255, 255, 255, .85),
+    inset 0 -1px 0 rgba(255, 255, 255, .3),
+    inset 3px 0 6px -3px rgba(255, 255, 255, .55),
+    inset -3px 0 6px -3px rgba(255, 255, 255, .55),
+    inset 0 10px 16px -12px rgba(255, 255, 255, .45),
+    inset 0 -10px 16px -12px rgba(0, 0, 0, .35);
+  --vidrio-sombra: 0 12px 34px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .3);
+} }
+.barra-sup__fila { border-width: 1.5px; }
+/* La barra lleva letras encima: un tinte apenas del color de fondo para que se lean cuando pasa una foto clara por detrás */
+.barra-sup__fila { background: color-mix(in srgb, var(--fondo) 42%, transparent); --vidrio-filtro: blur(5px) saturate(160%); }
+.carta__estrella { background: rgba(255, 255, 255, .18); border: 1.5px solid rgba(255, 255, 255, .95); backdrop-filter: blur(2px) saturate(150%); -webkit-backdrop-filter: blur(2px) saturate(150%);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -6px 8px -6px rgba(20, 27, 45, .25), 0 4px 10px rgba(20, 27, 45, .14); }
+.carta .insignia { border: 1.5px solid rgba(255, 255, 255, .7); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .6), inset 0 -6px 8px -6px rgba(0, 0, 0, .25), 0 4px 12px rgba(23, 148, 79, .25); }
+/* En oscuro las letras son claras: sobre una foto clara necesitan más tinte para leerse */
+:root[data-theme="dark"] .barra-sup__fila { background: color-mix(in srgb, var(--fondo) 72%, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .barra-sup__fila { background: color-mix(in srgb, var(--fondo) 72%, transparent); } }
