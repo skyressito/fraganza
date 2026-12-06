@@ -199,7 +199,7 @@ tienda lo publique con otro nombre.
   (Sauvage EDT / Sauvage EDP). Elixir y Extrait siempre aparecen. Los nombres salen de `referencia.txt`
   cuando el perfume está ahí; si una tienda lo escribe con un error de tipeo, Fraganza lo corrige solo.
 - **Atajos**: `/` para buscar, `Esc` para borrar la búsqueda o volver desde una ficha.
-- **Tema**: la página arranca siempre en oscuro (azul medianoche). El botón de arriba a la derecha alterna entre claro y oscuro, y se acuerda de lo que elegiste.
+- **Tema**: la página arranca siempre en oscuro (Jet Black). El botón de arriba a la derecha alterna entre claro y oscuro, y se acuerda de lo que elegiste.
 
 Mi lista y los filtros que elegiste se guardan en tu navegador. Si cambiás de navegador
 o borrás los datos de navegación, se pierden.
@@ -215,7 +215,7 @@ En internet se esconden solas las instrucciones que solo sirven en tu Mac. Cada 
 
 ## Diseño
 
-Colores: paleta "Azul puro", azul medianoche y blanco inspirada en el frasco de Bleu de Chanel (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo color de acento liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
+Colores: paleta "Jet Black + Cherry": negro Jet Black (#0B0B0C), gris Smoke Grey (#8A8D93) y rojo Cherry Red (#C8102E) como acento; el verde queda para descuentos y "mejor precio" (se cambian al principio de `pagina/estilo.css`). El estilo sigue la lista "20 UI tricks to fix an AI slop website": un solo color de acento liso (sin degradés ni brillos), esquinas según el tamaño, marcas en texto normal, nada que se mueva solo, medidas en una grilla de 4 px, todo alineado a la izquierda y la letra Instrument Sans (también en los precios). La versión anterior del diseño quedó guardada en el historial de versiones (ver abajo).
 
 ## Detalles de uso
 

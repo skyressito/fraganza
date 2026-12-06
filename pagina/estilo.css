@@ -1,74 +1,75 @@
 /* ─────────────────────────────────────────────────────────────
    FRAGANZA — estilos
-   Paleta "Azul puro": azul medianoche y blanco, inspirada en el frasco de Bleu de Chanel.
-   Todos los colores están en estas variables. Dos azules: uno profundo para botones y lo
-   seleccionado, otro más luminoso para precios y enlaces. Sin brillos ni degradés.
+   Paleta "Jet Black + Cherry": negro Jet Black (#0B0B0C), gris Smoke Grey (#8A8D93)
+   y rojo Cherry Red (#C8102E) como único color de acento (botones, lo seleccionado, el logo).
+   El verde queda solo para descuentos y "mejor precio". Sin brillos ni degradés.
+   Todos los colores están en estas variables.
    ───────────────────────────────────────────────────────────── */
 
 :root {
   color-scheme: light;
-  --fondo: #f3f5f9;
+  --fondo: #f4f4f5;
   --capa: #ffffff;
-  --capa-2: #e8ecf3;
-  --texto: #0d1b33;
-  --texto-2: #4d5b73;
-  --texto-3: #8b96a8;
-  --linea: #dfe4ec;
-  --linea-2: #c9d1de;
-  --acento: #13284d;          /* botones, estrella, lo seleccionado: azul profundo */
-  --acento-tinta: #1f4fa8;    /* precios, enlaces, descuentos: azul más luminoso */
-  --acento-suave: rgba(19, 40, 77, .07);
+  --capa-2: #eaeaec;
+  --texto: #0b0b0c;           /* Jet Black */
+  --texto-2: #5c5f65;         /* Smoke Grey más oscuro, para que se lea sobre blanco */
+  --texto-3: #8a8d93;         /* Smoke Grey */
+  --linea: #e2e2e5;
+  --linea-2: #cdced2;
+  --acento: #c8102e;          /* Cherry Red */
+  --acento-tinta: #a50d26;    /* el mismo rojo, un poco más oscuro, para enlaces chicos sobre blanco */
+  --acento-suave: rgba(200, 16, 46, .07);
   --sobre-acento: #ffffff;
   --baja: #1a7f52;
   --baja-suave: rgba(26, 127, 82, .09);
   --sube: #c93b3b;
-  --sombra: 0 1px 2px rgba(10, 20, 40, .05), 0 8px 24px rgba(10, 20, 40, .08);
+  --sombra: 0 1px 2px rgba(10, 10, 12, .05), 0 8px 24px rgba(10, 10, 12, .08);
   --radio: 12px;
   --curva: cubic-bezier(0.22, 1, 0.36, 1);
   --sans: "Instrument Sans", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --mono: var(--sans); /* los precios usan la misma letra, con números del mismo ancho */
 }
 
-/* Oscuro: azul medianoche con letras blancas, como el frasco. Igual para "sigue a la Mac" y para el botón de tema */
+/* Oscuro (la página arranca así): fondo Jet Black, textos blancos y Smoke Grey, acento Cherry Red */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --fondo: #0b1630;
-    --capa: #11203f;
-    --capa-2: #182a4f;
-    --texto: #f4f6fa;
-    --texto-2: #aab6cc;
-    --texto-3: #6e7e9c;
-    --linea: #1d2e52;
-    --linea-2: #2b3f68;
-    --acento: #f4f6fa;
-    --acento-tinta: #8db0ff;
-    --acento-suave: rgba(244, 246, 250, .08);
-    --sobre-acento: #0b1630;
+    --fondo: #0b0b0c;           /* Jet Black */
+    --capa: #151517;
+    --capa-2: #1e1f22;
+    --texto: #f2f2f3;
+    --texto-2: #8a8d93;         /* Smoke Grey */
+    --texto-3: #63666c;
+    --linea: #232427;
+    --linea-2: #34363b;
+    --acento: #c8102e;          /* Cherry Red: botones, lo seleccionado, el logo */
+    --acento-tinta: #ec4a5f;    /* el mismo rojo, más claro, para enlaces chicos sobre negro */
+    --acento-suave: rgba(200, 16, 46, .16);
+    --sobre-acento: #ffffff;
     --baja: #4cc38a;
     --baja-suave: rgba(76, 195, 138, .1);
     --sube: #f2777a;
-    --sombra: 0 1px 2px rgba(0, 0, 0, .45), 0 8px 24px rgba(0, 0, 0, .5);
+    --sombra: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .55);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --fondo: #0b1630;
-  --capa: #11203f;
-  --capa-2: #182a4f;
-  --texto: #f4f6fa;
-  --texto-2: #aab6cc;
-  --texto-3: #6e7e9c;
-  --linea: #1d2e52;
-  --linea-2: #2b3f68;
-  --acento: #f4f6fa;
-  --acento-tinta: #8db0ff;
-  --acento-suave: rgba(244, 246, 250, .08);
-  --sobre-acento: #0b1630;
+  --fondo: #0b0b0c;           /* Jet Black */
+  --capa: #151517;
+  --capa-2: #1e1f22;
+  --texto: #f2f2f3;
+  --texto-2: #8a8d93;         /* Smoke Grey */
+  --texto-3: #63666c;
+  --linea: #232427;
+  --linea-2: #34363b;
+  --acento: #c8102e;          /* Cherry Red: botones, lo seleccionado, el logo */
+  --acento-tinta: #ec4a5f;    /* el mismo rojo, más claro, para enlaces chicos sobre negro */
+  --acento-suave: rgba(200, 16, 46, .16);
+  --sobre-acento: #ffffff;
   --baja: #4cc38a;
   --baja-suave: rgba(76, 195, 138, .1);
   --sube: #f2777a;
-  --sombra: 0 1px 2px rgba(0, 0, 0, .45), 0 8px 24px rgba(0, 0, 0, .5);
+  --sombra: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .55);
 }
 
 * { box-sizing: border-box; }
@@ -263,13 +264,13 @@ kbd { font: 11px var(--mono); border: 1px solid var(--linea-2); border-bottom-wi
 .carta:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .carta__foto { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 20px; border-bottom: 1px solid var(--linea); }
 .carta__foto img { width: 100%; height: 100%; object-fit: contain; }
-.insignia { position: absolute; top: 8px; left: 8px; background: #fff; color: #1f4fa8; border: 1px solid rgba(10, 20, 40, .1); font: 500 12px var(--mono); letter-spacing: -0.02em; padding: 2px 6px; border-radius: 6px; }
+.insignia { position: absolute; top: 8px; left: 8px; background: #fff; color: #0b0b0c; border: 1px solid rgba(10, 20, 40, .1); font: 500 12px var(--mono); letter-spacing: -0.02em; padding: 2px 6px; border-radius: 6px; }
 .insignia span { color: #6b7380; }
 .insignia--sube { color: #c93b3b; }
 .insignia--baja { color: #1a7f52; }
 .carta__estrella { position: absolute; top: 6px; right: 6px; background: rgba(255, 255, 255, .85); color: #8a939c; }
-.carta__estrella:hover { background: #fff; color: #13284d; }
-.carta__estrella.on { color: #13284d; }
+.carta__estrella:hover { background: #fff; color: #c8102e; }
+.carta__estrella.on { color: #c8102e; }
 .carta__cuerpo { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
 .carta__nombre { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
 .carta__detalle { font-size: 13px; color: var(--texto-2); }
@@ -642,3 +643,8 @@ img.sin-medir { opacity: 0; }
   .hero .buscador--grande svg { left: 18px; }
   .hero .buscador--grande .buscador__boton { padding: 0 18px; font-size: 15px; height: calc(100% - 14px); right: 7px; }
 }
+
+/* Paleta Jet Black + Cherry: los precios van en el color del texto (el rojo es solo para acciones y lo seleccionado) */
+.carta__precio b { color: var(--texto); }
+.marca-app svg { color: var(--acento); }
+.boton--acento:hover { background: #a50d26; }
