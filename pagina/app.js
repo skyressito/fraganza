@@ -233,7 +233,9 @@
     const r = (v) => Math.round(v * 1000) / 1000;
     return [r(x0 / w), r(y0 / h), r((x1 + 1) / w), r((y1 + 1) / h), r(iw / ih)];
   }
-  // Cuánto agrandar y correr la foto dentro de un recuadro de bw × bh
+  // Cuánto agrandar y correr la foto dentro de un recuadro de bw × bh.
+  // Se agranda cambiando el TAMAÑO real de la foto (no estirándola), así el navegador la dibuja nítida.
+  // Devuelve las variables de estilo --k (cuánto más grande) y --tx/--ty (cuánto correrla, en % de la foto ya agrandada).
   function encuadre(a, bw, bh) {
     if (!a) return '';
     const s0 = Math.min(bw / a[4], bh / 1), rw = a[4] * s0, rh = s0, ox = (bw - rw) / 2, oy = (bh - rh) / 2;
@@ -242,7 +244,12 @@
     const k = Math.max(0.8, Math.min(LLENO * bw / (R - L), LLENO * bh / (B - T), 2.6));
     if (Math.abs(k - 1) < 0.03) return '';
     const tx = (bw / 2 - (L + R) / 2) / bw * 100, ty = (bh / 2 - (T + B) / 2) / bh * 100;
-    return `scale(${k.toFixed(3)}) translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%)`;
+    return `--k:${k.toFixed(3)};--tx:${tx.toFixed(2)}%;--ty:${ty.toFixed(2)}%`;
+  }
+  // Forma del recuadro donde va la foto (sin el margen interior)
+  function recuadro(img) {
+    const p = img.parentNode, cs = getComputedStyle(p);
+    return [p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), p.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)];
   }
   // La misma foto en otro tamaño (la chica de la tarjeta y la grande de la ficha) comparte la medida
   const claveFoto = (u) => u.replace(/\/ids\/(\d+)-\d+-\d+\//, '/ids/$1/').replace(/-\d+-\d+\.(webp|jpe?g|png)/, '.$1');
@@ -273,7 +280,8 @@
   }
   function encuadrar(img) {
     const a = ajustes[claveFoto(img.currentSrc || img.src)];
-    if (a !== undefined && img.clientWidth && img.clientHeight) img.style.transform = encuadre(a, img.clientWidth, img.clientHeight);
+    const [bw, bh] = recuadro(img);
+    if (a !== undefined && bw > 0 && bh > 0) img.style.cssText = encuadre(a, bw, bh);
     img.classList.remove('sin-medir');
   }
   window.fzFoto = function (img) {
@@ -297,7 +305,7 @@
     const t = medida ? encuadre(ajustes[claveFoto(url)], 1, 1) : '';
     if (!medida) medirFoto(url);   // se empieza a medir ya, mientras carga la foto
     // si la foto falla, prueba la foto principal del perfume; si también falla, no muestra nada
-    return `<img src="${esc(url)}"${medida ? '' : ' class="sin-medir"'} ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="transform:${t}"` : ''} onload="fzFoto(this)" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
+    return `<img src="${esc(url)}"${medida ? '' : ' class="sin-medir"'} ${r} alt="" ${perezosa ? 'loading="lazy"' : ''}${t ? ` style="${t}"` : ''} onload="fzFoto(this)" onerror="if(this.dataset.respaldo){this.src=this.dataset.respaldo;delete this.dataset.respaldo}else{this.remove()}">`;
   }
 
   const miniatura = (url) => `<span class="miniatura foto-fondo">${foto(url)}</span>`;

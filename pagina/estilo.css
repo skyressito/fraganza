@@ -525,9 +525,20 @@ a.pestana { text-decoration: none; }
 img.sin-medir { opacity: 0; }
 .carta__foto img, .hoja__foto img, .miniatura img, .pub__mini img { transition: opacity .18s var(--curva), scale .35s var(--curva); }
 
-/* Zoom sin borroneo: la foto se dibuja ya en su tamaño "agrandado" y en reposo se muestra achicada.
-   Así, al pasar el mouse, el navegador achica menos en vez de estirar la foto (que es lo que la ponía borrosa un instante). */
-.carta__foto img { width: 107%; height: 107%; max-width: none; scale: .9346; will-change: scale; backface-visibility: hidden; }
+/* ── Encuadre y zoom de las fotos, siempre nítidos ──
+   El encuadre (para que todos los frascos ocupen lo mismo) cambia el TAMAÑO real de la foto: --k la agranda
+   y --tx/--ty la corren. Como el navegador la dibuja ya en ese tamaño, no se ve en baja resolución.
+   En las tarjetas, además, la foto se dibuja un 7 % más grande y en reposo se muestra achicada:
+   al pasar el mouse vuelve a su tamaño, así el zoom nunca estira la foto (que es lo que la ponía borrosa). */
+.carta__foto img, .hoja__foto img, .miniatura img, .pub__mini img {
+  width: calc(var(--k, 1) * 100%); height: calc(var(--k, 1) * 100%); max-width: none; max-height: none;
+  translate: var(--tx, 0) var(--ty, 0); flex: none;
+}
+.carta__foto img { width: calc(var(--k, 1) * 107%); height: calc(var(--k, 1) * 107%); scale: .9346; will-change: scale; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .carta:hover .carta__foto img { scale: 1; }
+}
+@media (max-width: 760px) {
+  .hoja__foto { align-items: center; }
+  .hoja__foto img { height: calc(var(--k, 1) * 200px); }
 }
