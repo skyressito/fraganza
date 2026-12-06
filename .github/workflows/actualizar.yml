@@ -2,14 +2,14 @@
 #  ACTUALIZAR PRECIOS TODOS LOS DÍAS (en GitHub, sin tu Mac)
 #  Corre el mismo "actualizar.py" que usás en la Mac, guarda los precios
 #  nuevos en el proyecto y Netlify publica la página sola.
-#  · Todos los días a las 7:00 de Argentina (10:00 UTC).
+#  · Todos los días a las 7:00 y a las 19:00 de Argentina (10:00 y 22:00 UTC).
 #  · También se puede correr a mano: pestaña "Actions" → "Actualizar precios" → "Run workflow".
 # ─────────────────────────────────────────────────────────────
 name: Actualizar precios
 
 on:
   schedule:
-    - cron: "0 10 * * *"
+    - cron: "0 10,22 * * *"
   workflow_dispatch:
 
 permissions:

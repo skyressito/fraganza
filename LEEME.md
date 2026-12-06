@@ -224,7 +224,7 @@ o borrás los datos de navegación, se pierden.
 Desde el 6/12/2026 la página se actualiza sola, sin tu Mac:
 
 - El proyecto está guardado (privado) en **https://github.com/skyressito/fraganza**.
-- **Todos los días a las 7:00** (hora de Argentina) GitHub corre "Actualizar precios" y guarda los precios nuevos.
+- **Todos los días a las 7:00 y a las 19:00** (hora de Argentina) GitHub corre "Actualizar precios" y guarda los precios nuevos.
 - Netlify está conectado a ese proyecto: cuando cambia, **publica la página sola** en
   https://fraganzadescuentos.netlify.app (ya no hace falta arrastrar la carpeta).
 - Para actualizar en otro momento: en GitHub, pestaña **Actions** → **Actualizar precios** → **Run workflow**.
@@ -265,6 +265,6 @@ Colores: paleta "Ink Navy + Pearl": azul tinta Ink Navy (#141B2D) y blanco perla
 
 La carpeta tiene un historial (git) guardado en tu Mac. Cada cambio al programa o a la página queda guardado como una versión, con una descripción de qué cambió, y se puede volver a cualquiera.
 
-- No se guardan los precios (`datos/` y `pagina/datos.js`): cambian todos los días y se regeneran solos.
+- La carpeta también está en GitHub (privada): los precios se guardan ahí solos dos veces por día.
 - No hace falta que hagas nada: pedile a Claude "guardá esta versión", "qué cambió la última vez" o "volvé a la versión de antes del diseño nuevo".
 - Si querés verlo vos, en la Terminal, dentro de la carpeta fraganza: `git log --oneline` muestra la lista de versiones.
